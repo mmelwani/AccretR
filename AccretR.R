@@ -101,7 +101,7 @@ AccretR_session_restorer <- function(){
 #   bootstrap_n        Number of full-body Monte Carlo realizations to run for statistics.
 #   cores              Number of parallel workers to use.
 #   out_file           Path to write a text summary of the result list. NULL (default) auto-names it from `body`; NA skips writing a file entirely.
-#   seed               Whole number that makes a run repeatable: the same seed and arguments give the same result for any number of `cores`. NULL (default) gives a different result every run. Random numbers drawn while writing the arguments themselves, such as runif() inside material_prob, come from your own session; call set.seed() first to fix those too.
+#   seed               Whole number that makes a run repeatable: the same seed and arguments give the same result for any number of `cores`. NULL (default) gives a different result every run. Random numbers in the arguments themselves, such as runif() inside material_prob, are drawn in the calling session. Call set.seed() before AccretR() to make those repeatable as well.
 AccretR <- function(body = "OceanWorld",
                      material_list = list(list("Ice", Water_ice), list("CI", CI_composition)),
                      material_prob = c(0.5, 0.5),
