@@ -9,7 +9,7 @@ AccretR builds icy moons and planets particle by particle and reports their bulk
 
 ## How changes are made
 
-One Claude thread writes a change, a separate thread that did not write it reviews it, and Mohit merges.
+Every change is reviewed by someone who did not write it, and Mohit merges.
 
 1. **Task note.** Before any code, write the equation, its source, units, limits and expected test result in `notes/`.
 2. **Independent check.** The reviewer works out the expected numbers from the paper before reading the code.
@@ -27,6 +27,7 @@ One Claude thread writes a change, a separate thread that did not write it revie
 - After finding an error, keep reviewing until a complete pass is clean.
 - Keep one short note per task and one summary per stage in `notes/`.
 - Write commit messages, pull request titles and descriptions, and merge messages impersonally: no "I", "we", "you" or "your". For example, "The registry is restored after a run", not "I restored your registry".
+- Development discussions stay private. Commits, pull requests and files do not say who requested a change, and do not link to or mention internal plans, projects, chats, threads or sessions. Leave out the "Requested by" and "Claude-Session" lines.
 
 ## Reference results
 

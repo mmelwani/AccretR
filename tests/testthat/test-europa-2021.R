@@ -1,4 +1,4 @@
-# The planning review ran this recipe on v2.0.0 with 300 unseeded bodies and got 3.57 +- 0.63 wt. % maximal water.
+# This recipe was run on v2.0.0 with 300 unseeded bodies and gave 3.57 +- 0.63 wt. % maximal water.
 # Melwani Daswani et al. (2021) published 3.5 +- 0.6.
 #
 # The limits below are four standard errors of the difference between two 300-body runs, fixed before this test was first run:

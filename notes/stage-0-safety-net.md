@@ -12,9 +12,9 @@
 
 | Check | Expected | Source |
 |---|---|---|
-| Same seed on 1 and 3 cores | Identical | Improvement plan, Stage 0 |
+| Same seed on 1 and 3 cores | Identical | Definition of a repeatable run |
 | Seven small runs against v2.0.0 | Relative error below 1e-9 | Rounding between machines only |
-| 2021 Europa recipe, 300 bodies, maximal water | 3.57 ± 0.21 mean, 0.63 ± 0.15 spread (wt. %) | Plan's v2.0.0 run; limits are four standard errors |
+| 2021 Europa recipe, 300 bodies, maximal water | 3.57 ± 0.21 mean, 0.63 ± 0.15 spread (wt. %) | Separate unseeded v2.0.0 run; limits are four standard errors |
 
 **Measured** (R 4.3.3, seed 2021): 3.55 ± 0.62 wt. %, against 3.5 ± 0.6 in Melwani Daswani et al. (2021). All seven reference runs matched v2.0.0 with zero error.
 
