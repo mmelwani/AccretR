@@ -6,7 +6,7 @@ The default compositions of CI, CM, CV, CO, CK and CR now come from Lodders et a
 
 w_i = 100 × c_i / Σ c_j
 
-c_i is the published concentration of element i by mass, and the sum runs over the 13 elements that AccretR tracks. The result is in wt. % of those 13 elements, rounded to 0.001. The published 13-element totals are 97.4 to 98.7 wt. % of the meteorite. The rest is mostly Ni, Cr, Mn and P, which AccretR does not track.
+c_i is the published concentration of element i by mass, and the sum runs over the 13 elements that AccretR tracks. The result is in wt. % of those 13 elements, rounded to 0.001. The 13 elements add up to between 97.8 and 98.7 wt. % in the published tables. Ni, Cr, Mn and P, which AccretR does not track, add another 1.7 to 2.0 wt. %.
 
 A standard deviation is multiplied by the same factor, 100 / Σ c_j. The factor is treated as exact, so correlations between elements are not included.
 
@@ -66,3 +66,15 @@ The six chondrite compositions of v2.0.0 stay in `AccretR_materials.csv` as CI_2
 |---|---|---|---|---|---|---|
 | v2.0.0 | 17.927 | 12.761 | 2.565 | 0.634 | 2.547 | 2.851 |
 | New | 16.836 | 10.491 | 2.556 | 0.912 | 2.547 | 3.834 |
+
+## Measured results
+
+These results are from R 4.3.3, for Europa with seed 2021 (first two rows, 300 bodies) or seed 1 (last row, 30 bodies).
+
+| Mix | Maximal water, v2.0.0 compositions (wt. %) | Maximal water, new compositions (wt. %) |
+|---|---|---|
+| Recipe `"Europa2021"`, which keeps the v2.0.0 compositions | 3.55 ± 0.62 | does not apply |
+| Same seven materials and fractions | 3.55 ± 0.62 | 3.46 ± 0.50 |
+| CI, CM and comet 67P, as in the README example | 12.82 ± 0.02 | 10.56 ± 0.02 |
+
+The change for the seven-material mix is -0.089, within the limit of -0.098 ± 0.035. All seven v2.0.0 reference runs match. The elements of each material add up to 100 within 0.001 wt. %. The mean surface temperature of the seven-material mix changes from 2105.2 to 2105.7 K.

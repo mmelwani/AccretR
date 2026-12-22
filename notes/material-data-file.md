@@ -2,6 +2,8 @@
 
 The compositions, densities and heat capacities of the eight materials move from `AccretR.R` to `AccretR_materials.csv`. No value changes, and the change adds no equation.
 
+This note describes the file as first written. The chondrite compositions have changed since then, as described in `chondrite-compositions.md`.
+
 ## Format
 
 The file has 120 rows, 15 for each material. The 15 quantities are the elements H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl and N in wt. %, the density in kg/m^3 and the heat capacity in J/(kg K).

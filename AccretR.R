@@ -92,11 +92,13 @@ AccretR_body_presets <- list(
 
 # Complete recipes from published papers. AccretR(recipe = "Europa2021") uses every setting listed here, except those that are also given as arguments.
 AccretR_recipes <- list(
-  # Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, which gives 3.5 +- 0.6 wt. % maximal water. Each material_prob is 1/(distance from Jupiter in AU)^2. The chondrite formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. Runaway growth and the 10 m seed reproduce the published spread. The Supporting Information of the paper describes pebbles instead, which would give a much smaller spread.
+  # Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, which gives 3.5 +- 0.6 wt. % maximal water. The recipe keeps the chondrite compositions of v2.0.0, whose names end in "_2021" in AccretR_materials.csv. Each material_prob is 1/(distance from Jupiter in AU)^2. The chondrite formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. Runaway growth and the 10 m seed reproduce the published spread. The Supporting Information of the paper describes pebbles instead, which would give a much smaller spread.
   "Europa2021" = list(
     body = "Europa",
-    material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition), list("Comet", Comet_67P),
-                         list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition)),
+    material_list = list(list("CI", AccretR_material(AccretR_materials, "CI_2021")), list("CM", AccretR_material(AccretR_materials, "CM_2021")),
+                         list("CV", AccretR_material(AccretR_materials, "CV_2021")), list("Comet", Comet_67P),
+                         list("CO", AccretR_material(AccretR_materials, "CO_2021")), list("CK", AccretR_material(AccretR_materials, "CK_2021")),
+                         list("CR", AccretR_material(AccretR_materials, "CR_2021"))),
     material_prob = c(6.94e-3, 1.73, 2.78, 6.94e-3, 1.93, 2.78, 1.42),
     material_prob_type = "number",
     seed_radius_m = 10,
