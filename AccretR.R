@@ -52,16 +52,24 @@ AccretR_read_materials <- function(file){
   read.csv(text = lines, colClasses = c(value = "numeric", uncertainty = "numeric"))
 }
 
-# Values of one material in the order that AccretR() expects: 13 elements in wt. %, density in kg/m^3 and heat capacity in J/(kg K).
+# Elements that a material may lack. notes/nickel-chromium-manganese-phosphorus.md explains how missing values are treated.
+AccretR_optional_elements <- c("Ni", "Cr", "Mn", "P")
+
+# Values of one material in the order that AccretR() expects: 13 elements in wt. %, density in kg/m^3, heat capacity in J/(kg K), then Ni, Cr, Mn and P in wt. %. The last four are NA if the file has no value for them.
 AccretR_material <- function(materials, name){
   units <- c(H = "wt. %", C = "wt. %", Mg = "wt. %", Al = "wt. %", Si = "wt. %", S = "wt. %", Ca = "wt. %", Fe = "wt. %", O = "wt. %",
-             Na = "wt. %", K = "wt. %", Cl = "wt. %", N = "wt. %", density = "kg/m^3", heat_capacity = "J/(kg K)")
+             Na = "wt. %", K = "wt. %", Cl = "wt. %", N = "wt. %", density = "kg/m^3", heat_capacity = "J/(kg K)",
+             Ni = "wt. %", Cr = "wt. %", Mn = "wt. %", P = "wt. %")
   rows <- materials[materials$material == name, ]
+  optional <- names(units) %in% AccretR_optional_elements
+  complete <- !anyDuplicated(rows$quantity) && all(rows$quantity %in% names(units)) && identical(rows$unit, unname(units[rows$quantity]))
   rows <- rows[match(names(units), rows$quantity), ]
-  if (sum(materials$material == name) != length(units) || anyNA(rows$value) || !identical(rows$unit, unname(units))) {
-    stop("AccretR_materials.csv must give ", name, " exactly one value, in the expected unit, for each of: ", paste(names(units), collapse = ", "), call. = FALSE)
+  if (!complete || anyNA(rows$value[!optional])) {
+    stop("AccretR_materials.csv must give ", name, " exactly one value, in the expected unit, for each of: ", paste(names(units)[!optional], collapse = ", "),
+         ". ", paste(AccretR_optional_elements, collapse = ", "), " may be blank or left out, but not repeated.", call. = FALSE)
   }
-  allowed <- is.finite(rows$value) & (rows$value > 0 | (rows$value == 0 & rows$unit == "wt. %"))
+  rows$quantity <- names(units)
+  allowed <- (optional & is.na(rows$value)) | (is.finite(rows$value) & (rows$value > 0 | (rows$value == 0 & rows$unit == "wt. %")))
   if (!all(allowed)) {
     stop("AccretR_materials.csv has a value out of range for ", name, ": ", paste(rows$quantity[!allowed], collapse = ", "),
          ". Values must be finite. Elements cannot be negative, and density and heat capacity must be above zero.", call. = FALSE)
@@ -137,6 +145,29 @@ AccretR_session_restorer <- function(){
   }
 }
 
+# Check a material_list, and give every material 19 numbers. A material with 15 numbers has no value for Ni, Cr, Mn and P.
+AccretR_complete_materials <- function(material_list){
+  lapply(material_list, function(material) {
+    values <- as.numeric(material[[2]])
+    if (!length(values) %in% c(15, 19)) {
+      stop("Material '", material[[1]], "' must have 15 numbers (13 elements, density and heat capacity) or 19, with Ni, Cr, Mn and P last. It has ", length(values), ".", call. = FALSE)
+    }
+    if (anyNA(values[1:15])) stop("Material '", material[[1]], "' has a missing value. Only Ni, Cr, Mn and P may be missing.", call. = FALSE)
+    list(material[[1]], c(values, rep(NA_real_, 19 - length(values))))
+  })
+}
+
+# Text of the warning about elements that are lower limits, or NULL if there are none. missing_share is the mean share of the body's mass without a value, in %, for each optional element.
+AccretR_missing_value_warning <- function(material_list, material_prob, missing_share, tracked){
+  lower_limit <- names(which(tracked & missing_share > 0))
+  if (length(lower_limit) == 0) return(NULL)
+  lines <- vapply(lower_limit, function(element) {
+    lacks <- material_prob > 0 & vapply(material_list, function(material) is.na(material[[2]][15 + match(element, AccretR_optional_elements)]), logical(1))
+    paste0(element, ": no value for ", paste(vapply(material_list[lacks], `[[`, character(1), 1), collapse = ", "), " (", signif(missing_share[[element]], 3), "% of the mass on average)")
+  }, character(1))
+  paste0("These elements are lower limits, and the other elements are slightly too high:\n", paste(lines, collapse = "\n"))
+}
+
 # Probability that a particle is made of each material. Particle size does not depend on material, so a mass fraction becomes a number fraction when divided by density. sample() normalizes the result.
 AccretR_particle_prob <- function(material_list, material_prob, material_prob_type){
   if (material_prob_type == "number") return(material_prob)
@@ -167,7 +198,7 @@ AccretR_surface_temperature <- function(mass, radius, heat_capacity, water_mass_
 #
 # Arguments:
 #   body               Name of a preset in AccretR_body_presets (growth track + termination radius, kept in sync automatically). One of "Europa", "Titan", "Enceladus", "Ceres", "OceanWorld", "TelluricWorld". Default "OceanWorld".
-#   material_list      List of list(name, composition_vector) building blocks to accrete from. Default: 50/50 water ice + CI chondrite.
+#   material_list      List of list(name, composition_vector) building blocks to accrete from. A composition_vector has 15 numbers (H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl and N in wt. %, density in kg/m^3 and heat capacity in J/kg/K), or 19 with Ni, Cr, Mn and P in wt. % last. NA marks a missing value of the last four. Default: 50/50 water ice + CI chondrite.
 #                       Example (Europa built from CI + CM chondrites + comet 67P):
 #                         material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P))
 #   material_prob      Fraction of each entry of material_list, by number of particles or by mass according to material_prob_type (must be the same length as material_list; normalized automatically).
@@ -238,6 +269,11 @@ AccretR <- function(body = "OceanWorld",
   force(T_nebula)
   force(particle_radius_fn)
 
+  material_list <- AccretR_complete_materials(material_list)
+  # An optional element is tracked if at least one material in the mix has a value for it. Otherwise its result is NA.
+  optional_values <- vapply(material_list[material_prob > 0], function(material) material[[2]][16:19], numeric(4))
+  tracked <- setNames(rowSums(!is.na(optional_values)) > 0, AccretR_optional_elements)
+
   particle_prob <- AccretR_particle_prob(material_list, material_prob, material_prob_type)
 
   # Whether the run succeeds, fails or is interrupted, put the session back as it was and stop the workers.
@@ -267,6 +303,8 @@ AccretR <- function(body = "OceanWorld",
     K_mass_kg <- 0
     Cl_mass_kg <- 0
     N_mass_kg <- 0
+    optional_mass_kg <- c(Ni = 0, Cr = 0, Mn = 0, P = 0)
+    mass_without_value <- c(Ni = 0, Cr = 0, Mn = 0, P = 0) # Mass of the particles that have no value for the element, in kg
     total_body_mass <- 0
     N_particles <- 0
     E_accretion <- 0
@@ -306,9 +344,13 @@ AccretR <- function(body = "OceanWorld",
       K_mass_kg <- K_mass_kg + (particle_mass*as.numeric(unlist_vector[[12]]))
       Cl_mass_kg <- Cl_mass_kg + (particle_mass*as.numeric(unlist_vector[[13]]))
       N_mass_kg <- N_mass_kg + (particle_mass*as.numeric(unlist_vector[[14]]))
+      particle_optional <- as.numeric(unlist_vector[17:20])
+      no_value <- is.na(particle_optional)
+      optional_mass_kg[!no_value] <- optional_mass_kg[!no_value] + particle_mass*particle_optional[!no_value]
+      mass_without_value[no_value] <- mass_without_value[no_value] + particle_mass
 
       # Normalize composition to 100 wt. %
-      Sum_composition <- sum(H_mass_kg, C_mass_kg, Mg_mass_kg, Al_mass_kg, Si_mass_kg, S_mass_kg, Ca_mass_kg, Fe_mass_kg, O_mass_kg, Na_mass_kg, K_mass_kg, Cl_mass_kg, N_mass_kg)
+      Sum_composition <- sum(H_mass_kg, C_mass_kg, Mg_mass_kg, Al_mass_kg, Si_mass_kg, S_mass_kg, Ca_mass_kg, Fe_mass_kg, O_mass_kg, Na_mass_kg, K_mass_kg, Cl_mass_kg, N_mass_kg, optional_mass_kg)
       H_wt_perc <- 100*H_mass_kg/Sum_composition
       C_wt_perc <- 100*C_mass_kg/Sum_composition
       Mg_wt_perc <- 100*Mg_mass_kg/Sum_composition
@@ -346,10 +388,14 @@ AccretR <- function(body = "OceanWorld",
       if (total_body_radius>=body_preset$termination_radius_m) break
     }
 
+    optional_wt_perc <- 100*optional_mass_kg/Sum_composition
+    optional_wt_perc[!tracked] <- NA
+    share_without_value <- 100*mass_without_value/total_body_mass
+
     # Surface temperature at the final radius, with the maximal water content. Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994), give an alternative that includes radiation.
     water_mass_fraction <- AccretR_maximal_water(H_wt_perc, O_wt_perc)/100
     Temperature_LS1982 <- AccretR_surface_temperature(total_body_mass, total_body_radius, total_body_heat_capacity, water_mass_fraction, T_nebula)
-    return(list("H wt. %" = H_wt_perc, "C wt. %" = C_wt_perc, "Mg wt. %" = Mg_wt_perc, "Al wt. %" = Al_wt_perc, "Si wt. %" = Si_wt_perc, "S wt. %" = S_wt_perc, "Ca wt. %" = Ca_wt_perc, "Fe wt. %" = Fe_wt_perc, "O wt. %" = O_wt_perc, "Na wt. %" = Na_wt_perc, "K wt. %" = K_wt_perc, "Cl wt. %" = Cl_wt_perc, "N wt. %" = N_wt_perc, "body radius (m)" = total_body_radius, "body mass (kg)" = total_body_mass, "body bulk density (kg/m^3)" = total_body_bulk_density, "Energy of accretion (J)" = E_accretion, "Surface temperature, upper limit without radiation (K)" = Temperature_LS1982, "Number of particles"=N_particles))
+    return(list("H wt. %" = H_wt_perc, "C wt. %" = C_wt_perc, "Mg wt. %" = Mg_wt_perc, "Al wt. %" = Al_wt_perc, "Si wt. %" = Si_wt_perc, "S wt. %" = S_wt_perc, "Ca wt. %" = Ca_wt_perc, "Fe wt. %" = Fe_wt_perc, "O wt. %" = O_wt_perc, "Na wt. %" = Na_wt_perc, "K wt. %" = K_wt_perc, "Cl wt. %" = Cl_wt_perc, "N wt. %" = N_wt_perc, "body radius (m)" = total_body_radius, "body mass (kg)" = total_body_mass, "body bulk density (kg/m^3)" = total_body_bulk_density, "Energy of accretion (J)" = E_accretion, "Surface temperature, upper limit without radiation (K)" = Temperature_LS1982, "Number of particles"=N_particles, "optional elements" = optional_wt_perc, "share without value" = share_without_value))
   }
 
   # Number of full bodies to build for statistics. Repeat the main subroutine bootstrap_n times and output all results into a transposed dataframe.
@@ -358,6 +404,10 @@ AccretR <- function(body = "OceanWorld",
     if (!is.null(body_streams)) assign(".Random.seed", body_streams[[i]], envir = globalenv())
     AccretR_main_subroutine()
   }
+  # Ni, Cr, Mn and P, with one column per element and one row per body
+  optional_wt_perc_all_runs <- do.call(rbind, lapply(Total_bootstrap_run, `[[`, "optional elements"))
+  share_without_value_mean <- colMeans(do.call(rbind, lapply(Total_bootstrap_run, `[[`, "share without value")))
+  Total_bootstrap_run <- lapply(Total_bootstrap_run, function(one_body) one_body[!names(one_body) %in% c("optional elements", "share without value")])
   Total_bootstrap_run_frame <- as.data.frame((Total_bootstrap_run))
 
   # Output medians and standard deviations of the data gathered in the data frame
@@ -631,17 +681,35 @@ AccretR <- function(body = "OceanWorld",
     geom_vline(aes(xintercept=mean(X..i..)), color="blue", linetype="dotdash") +
     xlab("Bulk N wt. %") + theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean")
 
+  # Ni, Cr, Mn and P have a histogram only if a material in the mix has a value for them.
+  optional_plots <- lapply(AccretR_optional_elements[tracked], function(element) {
+    ggplot(data.frame(wt_perc = optional_wt_perc_all_runs[, element]), aes(x=wt_perc)) +
+      geom_histogram(bins = 15) +
+      geom_vline(aes(xintercept=median(wt_perc)), color="red", linetype="dashed") +
+      geom_vline(aes(xintercept=mean(wt_perc)), color="blue", linetype="dotdash") +
+      xlab(paste("Bulk", element, "wt. %")) + theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean")
+  })
+
   Max_water_wt_perc_all_runs_frame <- ldply(Max_water_wt_perc_all_runs, data.frame)
   Max_water_wt_perc_all_runs_plot <<- ggplot(Max_water_wt_perc_all_runs_frame, aes(x=X..i..)) +
     geom_histogram(bins = 15) +  geom_vline(aes(xintercept=median(X..i..)), color="red", linetype="dashed") +
     geom_vline(aes(xintercept=mean(X..i..)), color="blue", linetype="dotdash") +
     xlab((expression(paste("Maximal ", H[2],"O wt. %")))) + theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean")
 
-  AccretR_composition_result_plot <<- multiplot(H_wt_perc_all_runs_plot, C_wt_perc_all_runs_plot, Mg_wt_perc_all_runs_plot, Al_wt_perc_all_runs_plot, Si_wt_perc_all_runs_plot, S_wt_perc_all_runs_plot, Ca_wt_perc_all_runs_plot, Fe_wt_perc_all_runs_plot, O_wt_perc_all_runs_plot, Na_wt_perc_all_runs_plot, K_wt_perc_all_runs_plot, Cl_wt_perc_all_runs_plot, N_wt_perc_all_runs_plot,Max_water_wt_perc_all_runs_plot, cols=3)
+  AccretR_composition_result_plot <<- multiplot(H_wt_perc_all_runs_plot, C_wt_perc_all_runs_plot, Mg_wt_perc_all_runs_plot, Al_wt_perc_all_runs_plot, Si_wt_perc_all_runs_plot, S_wt_perc_all_runs_plot, Ca_wt_perc_all_runs_plot, Fe_wt_perc_all_runs_plot, O_wt_perc_all_runs_plot, Na_wt_perc_all_runs_plot, K_wt_perc_all_runs_plot, Cl_wt_perc_all_runs_plot, N_wt_perc_all_runs_plot,Max_water_wt_perc_all_runs_plot, plotlist = optional_plots, cols=3)
   ggsave("AccretR_composition_result_plot.png", plot = AccretR_composition_result_plot, width = 14, height = 16, dpi = 300)
 
+  # Results for Ni, Cr, Mn and P
+  optional_results <- list()
+  for (element in AccretR_optional_elements) {
+    wt_perc <- optional_wt_perc_all_runs[, element]
+    optional_results[paste(c("Median", "Mean", "Standard deviation"), element, "wt. %")] <- list(median(wt_perc), mean(wt_perc), sd(wt_perc))
+  }
+  optional_results[paste("Mean mass share without", AccretR_optional_elements, "value (%)")] <- as.list(unname(share_without_value_mean))
+
   # Return results
-  AccretR_result <<- (list("Median H wt. %" = H_wt_perc_median, "Mean H wt. %" = H_wt_perc_mean, "Standard deviation H wt. %" = H_wt_perc_sd, "Median C wt. %" = C_wt_perc_median, "Mean C wt. %" = C_wt_perc_mean, "Standard deviation C wt. %" = C_wt_perc_sd, "Median Mg wt. %" = Mg_wt_perc_median, "Mean Mg wt. %" = Mg_wt_perc_mean, "Standard deviation Mg wt. %" = Mg_wt_perc_sd, "Median Al wt. %" = Al_wt_perc_median, "Mean Al wt. %" = Al_wt_perc_mean, "Standard deviation Al wt. %" = Al_wt_perc_sd, "Median Si wt. %" = Si_wt_perc_median, "Mean Si wt. %" = Si_wt_perc_mean, "Standard deviation Si wt. %" = Si_wt_perc_sd, "Median S wt. %" = S_wt_perc_median, "Mean S wt. %" = S_wt_perc_mean, "Standard deviation S wt. %" = S_wt_perc_sd, "Median Ca wt. %" = Ca_wt_perc_median, "Mean Ca wt. %" = Ca_wt_perc_mean, "Standard deviation Ca wt. %" = Ca_wt_perc_sd, "Median Fe wt. %" = Fe_wt_perc_median, "Mean Fe wt. %" = Fe_wt_perc_mean, "Standard deviation Fe wt. %" = Fe_wt_perc_sd, "Median O wt. %" = O_wt_perc_median, "Mean O wt. %" = O_wt_perc_mean, "Standard deviation O wt. %" = O_wt_perc_sd, "Median Na wt. %" = Na_wt_perc_median, "Mean Na wt. %" = Na_wt_perc_mean, "Standard deviation Na wt. %" = Na_wt_perc_sd, "Median K wt. %" = K_wt_perc_median, "Mean K wt. %" = K_wt_perc_mean, "Standard deviation K wt. %" = K_wt_perc_sd, "Median Cl wt. %" = Cl_wt_perc_median, "Mean Cl wt. %" = Cl_wt_perc_mean, "Standard deviation Cl wt. %" = Cl_wt_perc_sd, "Median N wt. %" = N_wt_perc_median, "Mean N wt. %" = N_wt_perc_mean, "Standard deviation N wt. %" = N_wt_perc_sd, "Median maximum H2O wt. %" = Max_water_wt_perc_median, "Mean maximum H2O wt. %" = Max_water_wt_perc_mean, "Standard deviation maximum H2O wt. %" = Max_water_wt_perc_sd, "Median number of particles" = N_particles_median, "Mean number of particles" = N_particles_mean, "Standard deviation number of particles" = N_particles_sd, "Median total body radius (m)" = Total_body_radius_median, "Mean total body radius (m)" = Total_body_radius_mean, "Standard deviation total body radius (m)" = Total_body_radius_sd, "Median total body mass (kg)" = Total_body_mass_median, "Mean total body mass (kg)" = Total_body_mass_mean, "Standard deviation total body mass (kg)" = Total_body_mass_sd, "Median body bulk density" = Total_body_density_median, "Mean body bulk density" = Total_body_density_mean, "Standard deviation body bulk density" = Total_body_density_sd, "Median accretion energy (J)" = Accretion_energy_median, "Mean accretion energy (J)" = Accretion_energy_mean, "Standard deviation accretion energy (J)" = Accretion_energy_sd, "Median surface temperature, upper limit without radiation (K)" = Temperature_LS1982_median, "Mean surface temperature, upper limit without radiation (K)" = Temperature_LS1982_mean, "Standard deviation surface temperature, upper limit without radiation (K)" = Temperature_LS1982_sd, "Workers used" = Workers_used, "Elapsed time" = proc.time()-time_stamp))
+  AccretR_result <<- c(list("Median H wt. %" = H_wt_perc_median, "Mean H wt. %" = H_wt_perc_mean, "Standard deviation H wt. %" = H_wt_perc_sd, "Median C wt. %" = C_wt_perc_median, "Mean C wt. %" = C_wt_perc_mean, "Standard deviation C wt. %" = C_wt_perc_sd, "Median Mg wt. %" = Mg_wt_perc_median, "Mean Mg wt. %" = Mg_wt_perc_mean, "Standard deviation Mg wt. %" = Mg_wt_perc_sd, "Median Al wt. %" = Al_wt_perc_median, "Mean Al wt. %" = Al_wt_perc_mean, "Standard deviation Al wt. %" = Al_wt_perc_sd, "Median Si wt. %" = Si_wt_perc_median, "Mean Si wt. %" = Si_wt_perc_mean, "Standard deviation Si wt. %" = Si_wt_perc_sd, "Median S wt. %" = S_wt_perc_median, "Mean S wt. %" = S_wt_perc_mean, "Standard deviation S wt. %" = S_wt_perc_sd, "Median Ca wt. %" = Ca_wt_perc_median, "Mean Ca wt. %" = Ca_wt_perc_mean, "Standard deviation Ca wt. %" = Ca_wt_perc_sd, "Median Fe wt. %" = Fe_wt_perc_median, "Mean Fe wt. %" = Fe_wt_perc_mean, "Standard deviation Fe wt. %" = Fe_wt_perc_sd, "Median O wt. %" = O_wt_perc_median, "Mean O wt. %" = O_wt_perc_mean, "Standard deviation O wt. %" = O_wt_perc_sd, "Median Na wt. %" = Na_wt_perc_median, "Mean Na wt. %" = Na_wt_perc_mean, "Standard deviation Na wt. %" = Na_wt_perc_sd, "Median K wt. %" = K_wt_perc_median, "Mean K wt. %" = K_wt_perc_mean, "Standard deviation K wt. %" = K_wt_perc_sd, "Median Cl wt. %" = Cl_wt_perc_median, "Mean Cl wt. %" = Cl_wt_perc_mean, "Standard deviation Cl wt. %" = Cl_wt_perc_sd, "Median N wt. %" = N_wt_perc_median, "Mean N wt. %" = N_wt_perc_mean, "Standard deviation N wt. %" = N_wt_perc_sd), optional_results,
+                       list("Median maximum H2O wt. %" = Max_water_wt_perc_median, "Mean maximum H2O wt. %" = Max_water_wt_perc_mean, "Standard deviation maximum H2O wt. %" = Max_water_wt_perc_sd, "Median number of particles" = N_particles_median, "Mean number of particles" = N_particles_mean, "Standard deviation number of particles" = N_particles_sd, "Median total body radius (m)" = Total_body_radius_median, "Mean total body radius (m)" = Total_body_radius_mean, "Standard deviation total body radius (m)" = Total_body_radius_sd, "Median total body mass (kg)" = Total_body_mass_median, "Mean total body mass (kg)" = Total_body_mass_mean, "Standard deviation total body mass (kg)" = Total_body_mass_sd, "Median body bulk density" = Total_body_density_median, "Mean body bulk density" = Total_body_density_mean, "Standard deviation body bulk density" = Total_body_density_sd, "Median accretion energy (J)" = Accretion_energy_median, "Mean accretion energy (J)" = Accretion_energy_mean, "Standard deviation accretion energy (J)" = Accretion_energy_sd, "Median surface temperature, upper limit without radiation (K)" = Temperature_LS1982_median, "Mean surface temperature, upper limit without radiation (K)" = Temperature_LS1982_mean, "Standard deviation surface temperature, upper limit without radiation (K)" = Temperature_LS1982_sd, "Workers used" = Workers_used, "Elapsed time" = proc.time()-time_stamp))
 
   # Write the results to the output file (auto-named from `body` unless out_file is given; pass out_file = NA to skip writing a file). The print out sink is freed on exit.
   if (is.null(out_file)) out_file <- paste0("AccretR_output_", body, ".txt")
@@ -650,6 +718,9 @@ AccretR <- function(body = "OceanWorld",
     on.exit(sink(), add = TRUE, after = FALSE)
     print(AccretR_result)
   }
+
+  missing_values <- AccretR_missing_value_warning(material_list, material_prob, share_without_value_mean, tracked)
+  if (!is.null(missing_values)) warning(missing_values, call. = FALSE)
 
   return(AccretR_result)
 }

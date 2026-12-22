@@ -60,3 +60,15 @@ The other 13 elements decrease by 1.6 to 2.0% of their value, because the same t
 - Maximal water of each material, from H × 8.93648, in wt. %: CI 16.559, CM 10.295, CV 2.511, CO 0.894, CK 2.547 and CR 3.762.
 - A mix of CM with 17 elements and CI with 13, half of the mass each: with a mean share S of the mass without a value, Ni is 1.252 × (1 - S/100), and Cr, Mn and P follow in the same way. S is 50% on average.
 - A material with values for Ni and Cr only gives those two without a warning when it is the whole body, and `NA` for Mn and P.
+
+## Measured results
+
+These results are from R 4.3.3, for Europa with seed 2021 and 300 bodies (first two rows), or seed 1 and 30 bodies (last row). All values except the share are in wt. %.
+
+| Mix | Maximal water | Ni | Cr | Mn | P | Mass share without a value (%) |
+|---|---|---|---|---|---|---|
+| Recipe `"Europa2021"` | 3.55 ± 0.62 | NA | NA | NA | NA | 100 |
+| Same seven materials with the new compositions | 3.41 ± 0.49 | 1.359 | 0.355 | 0.157 | 0.106 | 0.015 |
+| CI, CM and comet 67P, as in the README example | 10.36 ± 0.02 | 1.251 | 0.310 | 0.170 | 0.098 | 0.056 |
+
+The maximal water of the seven-material mix changes by -0.140, within the limit of -0.149 ± 0.037. All seven v2.0.0 reference runs match.

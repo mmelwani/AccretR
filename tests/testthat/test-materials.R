@@ -26,31 +26,34 @@ chondrites <- c("CI", "CM", "CV", "CO", "CK", "CR")
 
 test_that("the 2021 chondrites, comet 67P and water ice are identical to v2.0.0", {
   for (name in chondrites) {
-    expect_identical(AccretR_material(data_file, paste0(name, "_2021")), v2_materials[[paste0(name, "_composition")]], info = name)
+    expect_identical(AccretR_material(data_file, paste0(name, "_2021")), c(v2_materials[[paste0(name, "_composition")]], rep(NA, 4)), info = name)
   }
-  expect_identical(loaded_materials[c("Comet_67P", "Water_ice")], v2_materials[c("Comet_67P", "Water_ice")])
+  # Comet 67P has no value for Ni, Cr, Mn and P yet, and ice contains none.
+  expect_identical(Comet_67P, c(v2_materials$Comet_67P, rep(NA, 4)))
+  expect_identical(Water_ice, c(v2_materials$Water_ice, rep(0, 4)))
 })
 
-test_that("the default chondrites match the published tables, scaled to 100 wt. % over 13 elements", {
+test_that("the default chondrites match the published tables, scaled to 100 wt. % over 17 elements", {
   # Concentrations in ppm. CI: Lodders et al. (2025), Table 4. Others: Lodders (2021), Table 1, except CM and CR chlorine from Clay et al. (2017).
   published <- list(
-    #     H,     C,     Mg,     Al,    Si,     S,     Ca,    Fe,     O,      Na,   K,   Cl,  N
-    CI = c(18598, 37813, 95600,  8470,  106600, 51800, 9148,  185000, 465700, 4960, 544, 717, 1965),
-    CM = c(11500, 23200, 119000, 11400, 132000, 30000, 12000, 211000, 424100, 4000, 410, 190, 1120),
-    CV = c(2800,  4900,  147000, 16900, 159000, 21200, 18000, 236000, 367800, 3400, 310, 280, 260),
-    CO = c(1000,  4900,  145000, 14000, 158000, 21800, 15700, 248000, 364200, 4050, 360, 290, 370),
-    CR = c(4200,  12600, 136700, 11900, 150000, 16000, 13400, 237700, 392700, 2500, 310, 70,  600)
+    #     H,     C,     Mg,     Al,    Si,     S,     Ca,    Fe,     O,      Na,   K,   Cl,  N,    Ni,    Cr,   Mn,   P
+    CI = c(18598, 37813, 95600,  8470,  106600, 51800, 9148,  185000, 465700, 4960, 544, 717, 1965, 11180, 2616, 1936, 989),
+    CM = c(11500, 23200, 119000, 11400, 132000, 30000, 12000, 211000, 424100, 4000, 410, 190, 1120, 12500, 3090, 1700, 980),
+    CV = c(2800,  4900,  147000, 16900, 159000, 21200, 18000, 236000, 367800, 3400, 310, 280, 260,  14000, 3600, 1470, 1100),
+    CO = c(1000,  4900,  145000, 14000, 158000, 21800, 15700, 248000, 364200, 4050, 360, 290, 370,  14100, 3550, 1640, 1150),
+    CR = c(4200,  12600, 136700, 11900, 150000, 16000, 13400, 237700, 392700, 2500, 310, 70,  600,  13600, 3640, 1730, 840)
   )
+  elements <- c(1:13, 16:19)
   for (name in names(published)) {
     expected <- round(100*published[[name]]/sum(published[[name]]), 3)
-    expect_equal(loaded_materials[[paste0(name, "_composition")]][1:13], expected, tolerance = 1e-9, info = name)
+    expect_equal(loaded_materials[[paste0(name, "_composition")]][elements], expected, tolerance = 1e-9, info = name)
   }
-  # CK hydrogen stays at 0.285 wt. %, and the other 12 elements fill the rest.
-  CK <- c(1000, 146000, 15300, 158000, 16000, 16300, 235000, 382600, 3200, 350, 230, 60)
-  expect_equal(CK_composition[1:13], c(0.285, round((100 - 0.285)*CK/sum(CK), 3)), tolerance = 1e-9)
+  # CK hydrogen stays at 0.285 wt. %, and the other 16 elements fill the rest.
+  CK <- c(1000, 146000, 15300, 158000, 16000, 16300, 235000, 382600, 3200, 350, 230, 60, 13200, 3620, 1440, 1100)
+  expect_equal(CK_composition[elements], c(0.285, round((100 - 0.285)*CK/sum(CK), 3)), tolerance = 1e-9)
 
   CI_sd <- c(1719, 6600, 3000, 480, 4000, 4600, 554, 6000, 8000, 512, 41, 110, 970)
-  expect_equal(data_file$uncertainty[data_file$material == "CI"], c(round(100*CI_sd/sum(published$CI), 3), NA, NA), tolerance = 1e-9)
+  expect_equal(data_file$uncertainty[data_file$material == "CI"], c(round(100*CI_sd/sum(published$CI), 3), NA, NA, round(100*c(300, 116, 153, 89)/sum(published$CI), 3)), tolerance = 1e-9)
 })
 
 test_that("chondrite densities and heat capacities are those of v2.0.0", {
@@ -59,14 +62,14 @@ test_that("chondrite densities and heat capacities are those of v2.0.0", {
 
 test_that("the elements of each material add up to 100 wt. %", {
   elements <- data_file[data_file$unit == "wt. %", ]
-  totals <- tapply(elements$value, elements$material, sum)
+  totals <- tapply(elements$value, elements$material, sum, na.rm = TRUE)
   expect_length(totals, 14)
   expect_lt(max(abs(totals - 100)), 0.01)
 })
 
 test_that("every row has a source, and an uncertainty is blank or positive", {
   expect_named(data_file, c("material", "quantity", "value", "unit", "uncertainty", "source"))
-  expect_identical(nrow(data_file), 210L)
+  expect_identical(nrow(data_file), 242L)
   expect_true(all(nzchar(data_file$source)))
   expect_true(all(is.na(data_file$uncertainty) | data_file$uncertainty > 0))
 })
@@ -99,9 +102,17 @@ test_that("a damaged data file gives an error that names the material", {
     blank_value = replace(lines, iron, "CM,Fe,,wt. %,,not confirmed"),
     wrong_unit = replace(lines, iron, "CM,Fe,0.21731,mass fraction,,not confirmed")
   )
+  damaged$repeated_nickel <- c(lines, grep("^CM,Ni,", lines, value = TRUE))
+  damaged$unknown_quantity <- c(lines, "CM,Iron,1,wt. %,,not confirmed")
   for (case in names(damaged)) {
     folder <- copy_of_code(damaged[[case]])
     expect_error(source_from(folder, "AccretR.R"), "must give CM exactly one value", info = case)
+  }
+  # Nickel may be blank or left out.
+  nickel <- grep("^CM,Ni,", lines)
+  for (changed in list(lines[-nickel], replace(lines, nickel, "CM,Ni,,wt. %,,no value"))) {
+    CM <- source_from(copy_of_code(changed), "AccretR.R")$CM_composition
+    expect_identical(CM, replace(CM_composition, 16, NA))
   }
   # The order of the rows does not matter.
   expect_identical(source_from(copy_of_code(c(lines[1], rev(lines[-1]))), "AccretR.R"), loaded_materials)
