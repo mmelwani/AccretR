@@ -32,7 +32,12 @@ result <- AccretR(body = "Europa",
                    material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P)),
                    material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3)),
                    bootstrap_n = 100)
+
+# Europa recipe of Melwani Daswani et al. (2021), with seven materials.
+result <- AccretR(recipe = "Europa2021", bootstrap_n = 300)
 ```
+
+The two Europa examples are different models. The recipe `"Europa2021"` reproduces the published maximal water of 3.5 ± 0.6 wt. %. The mix of CI, CM and comet leaves out CV, CO, CK and CR chondrites, which contain less hydrogen, so it gives about 12.8 wt. %.
 
 `AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
 
@@ -53,8 +58,9 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | `out_file` | Path to write a text summary of the result list. `NULL` names the file from `body`, and `NA` writes no file. | `NULL` |
 | `seed` | Whole number that makes a run repeatable, for any number of `cores`. `NULL` gives a different result every run. | `NULL` |
 | `material_prob_type` | `"number"`: `material_prob` is the fraction of particles made of each material, so dense materials supply more of the mass. For example, equal numbers of ice and CI particles give 37% ice by mass. `"mass"`: `material_prob` is the fraction of the accreted mass, averaged over many particles. | `"number"` |
+| `recipe` | Name of a published recipe. `"Europa2021"` sets the body, materials, fractions, a 10 m seed body and runaway growth. Arguments given in the call take priority over the recipe. | `NULL` |
 
-Passing an unknown `body` name or `material_prob_type`, or a `material_prob` whose length doesn't match `material_list`, stops the run with an error that names the problem.
+Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob` whose length doesn't match `material_list`, stops the run with an error that names the problem.
 
 ### Repeatable runs
 
