@@ -25,7 +25,9 @@ source("AccretR.R")
 result <- AccretR()
 
 # Europa built from a custom mix of CI + CM chondrites + comet 67P material,
-# with mixture probabilities from Desch et al. (2018), ApJ.
+# with each probability equal to 1/(distance from Jupiter in AU)^2, as in Melwani Daswani et al. (2021),
+# https://doi.org/10.1029/2021GL094143. The CI and CM formation distances are from Desch et al. (2018),
+# https://doi.org/10.3847/1538-4365/aad95f. The comet is assumed to form 15 to 30 AU from the Sun.
 result <- AccretR(body = "Europa",
                    material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P)),
                    material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3)),

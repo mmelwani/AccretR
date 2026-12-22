@@ -90,7 +90,7 @@ AccretR_session_restorer <- function(){
 #                       Example (Europa built from CI + CM chondrites + comet 67P):
 #                         material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P))
 #   material_prob      Sampling probability for each entry of material_list (must be the same length as material_list; normalized automatically by sample()).
-#                       Example (Desch et al. 2018, ApJ, distance-based probabilities for the material_list above):
+#                       Example for the material_list above. Each probability is 1/(distance from Jupiter in AU)^2, as in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143. The CI and CM formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. The comet is assumed to form 15 to 30 AU from the Sun.
 #                         material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3))
 #   seed_radius_m      Starting ("seed") body radius in meters.
 #   T_nebula           Nebula/circumplanetary disk temperature in Kelvin, used by the Lunine & Stevenson (1982) surface temperature model.
