@@ -45,6 +45,6 @@ These results are from R 4.3.3.
 |---|---|---|
 | 100 km particles, CM | 1.2118 | -1.60% |
 | 30 km particles, CM | 1.2114 | -1.61% |
-| 2021 recipe, 300 bodies, seed 2021 | 1.269 | not computed |
+| 2021 recipe, 300 bodies, seed 2021 | 1.269 | +0.8% |
 
 The mean accretion energy of the 2021 recipe is (6.28 ± 0.28) × 10²⁸ J. All other v2.0.0 reference results are unchanged.

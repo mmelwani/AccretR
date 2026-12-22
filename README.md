@@ -34,7 +34,7 @@ result <- AccretR(body = "Europa",
                    bootstrap_n = 100)
 ```
 
-`AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and surface temperature). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
+`AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
 
 ### Arguments
 
@@ -44,7 +44,7 @@ result <- AccretR(body = "Europa",
 | `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P`, `Water_ice`). `AccretR.R` lists the full set and their literature sources. | 50/50 water ice + CI chondrite |
 | `material_prob` | Sampling probability for each entry of `material_list`. Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
-| `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used by the Lunine & Stevenson (1982) surface temperature model. | `30` |
+| `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
 | `particle_radius_fn` | `function(total_body_radius)` returning one accreting particle's radius in meters. Default is "Type D" (100 km embryos ± 50%, appropriate for super-Earths). Other options given in `AccretR.R`: Type A (fastest, runaway growth proportional to body radius), Type B (Galilean-satellite-scale impactors), Type C (very slow, dehydrated Europa-building pebbles, best run on an HPC). | Type D |
 | `bootstrap_n` | Number of full-body Monte Carlo realizations to run for statistics. | `100` |
 | `cores` | Number of parallel workers to use. | all detected cores minus 1 |
