@@ -33,3 +33,7 @@ The file has 120 rows, 15 for each material. The 15 quantities are the elements 
 - The elements of each material add up to 100 within 0.01 wt. %. By hand, comet 67P adds up to 100.001.
 - `source()` gives the same objects from any working directory, with a relative path, an absolute path or `chdir = TRUE`.
 - The comparison with v2.0.0 results passes with no change to its tolerance or its list of changed quantities.
+
+## Measured results
+
+With R 4.3.3, `tests/testthat/test-materials.R` gives 18 passes. All eight objects are identical to v2.0.0, and the largest departure from 100 wt. % is 0.001. The seven v2.0.0 comparison runs pass with their tolerance and list of changed quantities as before.

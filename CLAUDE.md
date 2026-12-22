@@ -1,6 +1,6 @@
 # AccretR
 
-AccretR builds icy moons and planets particle by particle and reports their bulk composition. All of the code is in `AccretR.R`, a script that users `source()`. Usage is in `README.md`.
+AccretR builds icy moons and planets particle by particle and reports their bulk composition. All of the code is in `AccretR.R`, a script that users `source()`. It reads the material compositions from `AccretR_materials.csv`. Usage is in `README.md`.
 
 ## Commands
 

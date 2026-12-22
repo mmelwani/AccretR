@@ -1,0 +1,121 @@
+material,quantity,value,unit,uncertainty,source
+CI,H,2.006,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,C,3.543,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,Mg,9.714,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,Al,0.855,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,Si,10.895,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,S,5.448,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,Ca,0.928,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,Fe,19.000,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,O,46.737,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,Na,0.505,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,K,0.057,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,Cl,0.012,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
+CI,N,0.300,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
+CI,density,1570,kg/m^3,,Flynn et al. (2018)
+CI,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CM,H,1.428,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,C,2.244,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,Mg,11.733,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,Al,1.153,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,Si,12.957,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,S,2.755,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,Ca,1.316,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,Fe,21.731,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,O,44.073,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,Na,0.398,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,K,0.038,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,Cl,0.019,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
+CM,N,0.155,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CM,density,2270,kg/m^3,,Flynn et al. (2018)
+CM,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CV,H,0.287,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,C,0.544,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,Mg,14.679,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,Al,1.725,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,Si,16.116,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,S,2.258,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,Ca,1.889,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,Fe,24.123,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,O,37.980,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,Na,0.349,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,K,0.037,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,Cl,0.005,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
+CV,N,0.008,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CV,density,2970,kg/m^3,,Flynn et al. (2018)
+CV,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+Comet_67P,H,11.283,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,C,26.814,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,Mg,0.985,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,Al,0.178,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,Si,10.434,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,S,1.789,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,Ca,0.082,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,Fe,6.035,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,O,40.652,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,Na,0.696,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,K,0.031,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,Cl,0.001,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,N,1.021,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
+Comet_67P,density,533,kg/m^3,,Pätzold et al. (2016)
+Comet_67P,heat_capacity,1000,J/(kg K),,Hu et al. (2017)
+CO,H,0.071,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,C,0.447,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,Mg,14.727,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,Al,1.422,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,Si,16.047,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,S,2.234,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,Ca,1.605,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,Fe,25.391,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,O,37.578,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,Na,0.427,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,K,0.037,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,Cl,0.006,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
+CO,N,0.009,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CO,density,3100,kg/m^3,,Flynn et al. (2018)
+CO,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CK,H,0.285,wt. %,,"Value for CV chondrites from Lodders and Fegley (1998), which has no H for CK chondrites, normalized to 100 wt. %"
+CK,C,0.224,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,Mg,14.942,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,Al,1.494,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,Si,16.060,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,S,1.728,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,Ca,1.728,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,Fe,23.379,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,O,39.802,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,Na,0.315,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,K,0.029,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,Cl,0.005,wt. %,,"Clay et al. (2017), average of CV chondrites, normalized to 100 wt. %"
+CK,N,0.008,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CK,density,2900,kg/m^3,,Flynn et al. (2018)
+CK,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CR,H,0.319,wt. %,,"Estimated from DTA/DTG of 10 CR chondrites in Garenne et al. (2014), assuming that mass lost at 200 to 400 C is H2O from oxyhydroxides and at 400 to 770 C is OH- from phyllosilicates, normalized to 100 wt. %"
+CR,C,2.038,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,Mg,13.961,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,Al,1.172,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,Si,15.286,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,S,1.936,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,Ca,1.315,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,Fe,24.254,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,O,39.280,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,Na,0.336,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,K,0.032,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,Cl,0.007,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
+CR,N,0.063,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
+CR,density,3110,kg/m^3,,Flynn et al. (2018)
+CR,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+Water_ice,H,11.191,wt. %,,not confirmed
+Water_ice,C,0,wt. %,,not confirmed
+Water_ice,Mg,0,wt. %,,not confirmed
+Water_ice,Al,0,wt. %,,not confirmed
+Water_ice,Si,0,wt. %,,not confirmed
+Water_ice,S,0,wt. %,,not confirmed
+Water_ice,Ca,0,wt. %,,not confirmed
+Water_ice,Fe,0,wt. %,,not confirmed
+Water_ice,O,88.809,wt. %,,not confirmed
+Water_ice,Na,0,wt. %,,not confirmed
+Water_ice,K,0,wt. %,,not confirmed
+Water_ice,Cl,0,wt. %,,not confirmed
+Water_ice,N,0,wt. %,,not confirmed
+Water_ice,density,916.9,kg/m^3,,not confirmed
+Water_ice,heat_capacity,1800,J/(kg K),,not confirmed

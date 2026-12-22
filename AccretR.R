@@ -32,15 +32,46 @@ H_molar_mass <- 1.00794 # g/mol
 O_molar_mass <- 15.999 # g/mol
 H2O_molar_mass <- 2*H_molar_mass + O_molar_mass
 
-# Compositions of the building materials in weight percent. Compositions from Lodders and Fegley (1998) for CM, CV, CO, CK and CR chondrites, Palme et al. (2014) for CI chondrites, Clay et al. (2017) for chlorine in all meteorites (average CV chlorine used for CK chondrites); all normalized to 100 wt. %. H was not reported in Lodders and Fegley (1998) for CK and CR chondrites, so taken from CV chondrites for CK chondrites. For CR chondrites, H is estimated from DTA/DTG for 10 CR chondrites in Garenne et al (2014), where  mass lost between 200 - 400 C is assumed to be H2O from oxyhydroxides and mass lost from 400 - 770 is OH- from phyllosilicates. Bulk densities from Flynn et al. (2018). Heat capacities approximated from Ostrowski and Bryson (2019) at 200 K. Comet 67P/Churyumov-Gerasimenko composition is a synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015), Bardyn et al. (2017). Heat capacity of comet 67P/C-G adopted from Hu et al. (2017). Comet 67P/C-G density and dust-to-ice ratio of 4 (by mass) (already taken into account in composition) is from Pätzold et al. (2016). In parentheses: (H wt. %, C wt. %, Mg wt. %, Al wt. %, Si wt. %, S wt. %, Ca wt. %, Fe wt. %, O wt. %, Na wt. %, K wt. %, Cl wt. %, N wt. %, density in kg/m3, heat capacity in J/(kg*K^-1)). Pass any combination of these into AccretR()'s material_list argument to build a body out of them.
-CI_composition <- c(2.006,3.543,9.714,0.855,10.895,5.448,0.928,19.000,46.737,0.505,0.057,0.012,0.300,1570,500)
-CM_composition <- c(1.428,2.244,11.733,1.153,12.957,2.755,1.316,21.731,44.073,0.398,0.038,0.019,0.155,2270,500)
-CV_composition <- c(0.287,0.544,14.679,1.725,16.116,2.258,1.889,24.123,37.980,0.349,0.037,0.005,0.008,2970,500)
-Comet_67P <- c(11.283,26.814,0.985,0.178,10.434,1.789,0.082,6.035,40.652,0.696,0.031,0.001,1.021,533,1000)
-CO_composition <- c(0.071,0.447,14.727,1.422,16.047,2.234,1.605,25.391,37.578,0.427,0.037,0.006,0.009,3100,500)
-CK_composition <- c(0.285,0.224,14.942,1.494,16.060,1.728,1.728,23.379,39.802,0.315,0.029,0.005,0.008,2900,500)
-CR_composition <- c(0.319,2.038,13.961,1.172,15.286,1.936,1.315,24.254,39.280,0.336,0.032,0.007,0.063,3110,500)
-Water_ice <- c(11.191,0,0,0,0,0,0,0,88.809,0,0,0,0,916.9,1800)
+# Folder of this script while source() runs it, whatever the working directory. When the lines are run one by one, there is no source() call to ask, so the working directory is used.
+AccretR_script_folder <- function(){
+  for (frame in rev(sys.frames())) {
+    # source() keeps the path it was given in `ofile`. With chdir = TRUE it has already moved to the folder of the script.
+    script <- get0("ofile", envir = frame, inherits = FALSE)
+    if (is.character(script)) return(if (isTRUE(get0("chdir", envir = frame, inherits = FALSE))) getwd() else dirname(script))
+  }
+  getwd()
+}
+
+# Read the material data file. It has one row per material and quantity, described in notes/material-data-file.md.
+AccretR_read_materials <- function(file){
+  if (!file.exists(file)) {
+    stop("The material data file was not found: ", file, ". Keep AccretR_materials.csv in the same folder as AccretR.R.", call. = FALSE)
+  }
+  read.csv(file, colClasses = c(value = "numeric", uncertainty = "numeric"), encoding = "UTF-8")
+}
+
+# Values of one material in the order that AccretR() expects: 13 elements in wt. %, density in kg/m^3 and heat capacity in J/(kg K).
+AccretR_material <- function(materials, name){
+  units <- c(H = "wt. %", C = "wt. %", Mg = "wt. %", Al = "wt. %", Si = "wt. %", S = "wt. %", Ca = "wt. %", Fe = "wt. %", O = "wt. %",
+             Na = "wt. %", K = "wt. %", Cl = "wt. %", N = "wt. %", density = "kg/m^3", heat_capacity = "J/(kg K)")
+  rows <- materials[materials$material == name, ]
+  rows <- rows[match(names(units), rows$quantity), ]
+  if (sum(materials$material == name) != length(units) || anyNA(rows$value) || !identical(rows$unit, unname(units))) {
+    stop("AccretR_materials.csv must give ", name, " exactly one value, in the expected unit, for each of: ", paste(names(units), collapse = ", "), call. = FALSE)
+  }
+  rows$value
+}
+
+# Building materials. Values, units and sources are in AccretR_materials.csv. Pass any combination of these into AccretR()'s material_list argument to build a body out of them.
+AccretR_materials <- AccretR_read_materials(file.path(AccretR_script_folder(), "AccretR_materials.csv"))
+CI_composition <- AccretR_material(AccretR_materials, "CI")
+CM_composition <- AccretR_material(AccretR_materials, "CM")
+CV_composition <- AccretR_material(AccretR_materials, "CV")
+Comet_67P <- AccretR_material(AccretR_materials, "Comet_67P")
+CO_composition <- AccretR_material(AccretR_materials, "CO")
+CK_composition <- AccretR_material(AccretR_materials, "CK")
+CR_composition <- AccretR_material(AccretR_materials, "CR")
+Water_ice <- AccretR_material(AccretR_materials, "Water_ice")
 
 # Growth-track and termination-radius presets, keyed by body name (Sotin et al. 2007, Icarus, modified to fit specific bodies; termination radii from the JPL SSD Planetary Satellites Physical Parameters site). Pass one of these names as AccretR()'s `body` argument: growth track and termination radius are looked up together so they can't get out of sync with each other.
 AccretR_body_presets <- list(
