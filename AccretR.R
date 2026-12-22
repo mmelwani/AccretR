@@ -47,7 +47,9 @@ AccretR_read_materials <- function(file){
   if (!file.exists(file)) {
     stop("The material data file was not found: ", file, ". Keep AccretR_materials.csv in the same folder as AccretR.R.", call. = FALSE)
   }
-  read.csv(file, colClasses = c(value = "numeric", uncertainty = "numeric"), encoding = "UTF-8")
+  lines <- readLines(file, encoding = "UTF-8", warn = FALSE)
+  lines[1] <- sub("^\xef\xbb\xbf", "", lines[1], useBytes = TRUE) # Excel starts a "CSV UTF-8" file with a byte order mark
+  read.csv(text = lines, colClasses = c(value = "numeric", uncertainty = "numeric"))
 }
 
 # Values of one material in the order that AccretR() expects: 13 elements in wt. %, density in kg/m^3 and heat capacity in J/(kg K).
@@ -58,6 +60,11 @@ AccretR_material <- function(materials, name){
   rows <- rows[match(names(units), rows$quantity), ]
   if (sum(materials$material == name) != length(units) || anyNA(rows$value) || !identical(rows$unit, unname(units))) {
     stop("AccretR_materials.csv must give ", name, " exactly one value, in the expected unit, for each of: ", paste(names(units), collapse = ", "), call. = FALSE)
+  }
+  allowed <- is.finite(rows$value) & (rows$value > 0 | (rows$value == 0 & rows$unit == "wt. %"))
+  if (!all(allowed)) {
+    stop("AccretR_materials.csv has a value out of range for ", name, ": ", paste(rows$quantity[!allowed], collapse = ", "),
+         ". Values must be finite. Elements cannot be negative, and density and heat capacity must be above zero.", call. = FALSE)
   }
   rows$value
 }

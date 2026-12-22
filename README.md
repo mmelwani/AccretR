@@ -69,7 +69,7 @@ Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob
 - The sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
 - A blank uncertainty is unknown. AccretR does not use the uncertainties yet.
 
-`source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing.
+`source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory.
 
 ### Repeatable runs
 

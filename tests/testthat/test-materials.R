@@ -85,3 +85,30 @@ test_that("a damaged data file gives an error that names the material", {
   # The order of the rows does not matter.
   expect_identical(source_from(copy_of_code(c(lines[1], rev(lines[-1]))), "AccretR.R"), v2_materials)
 })
+
+test_that("a value out of range gives an error that names the material and quantity", {
+  lines <- readLines(materials_file)
+  bad_values <- list(c("Fe", "Inf"), c("Fe", "-Inf"), c("Fe", "NaN"), c("Fe", "-0.001"), c("density", "0"), c("density", "-1"), c("density", "Inf"), c("heat_capacity", "0"))
+  for (bad in bad_values) {
+    row <- grep(paste0("^CM,", bad[1], ","), lines)
+    changed <- replace(lines, row, sub("^([^,]*,[^,]*),[^,]*,", paste0("\\1,", bad[2], ","), lines[row]))
+    # R reads NaN as a missing value.
+    message <- if (bad[2] == "NaN") "must give CM exactly one value" else paste0("out of range for CM: ", bad[1], "\\.")
+    expect_error(source_from(copy_of_code(changed), "AccretR.R"), message, info = paste(bad, collapse = " "))
+  }
+})
+
+test_that("a file saved by Excel as CSV UTF-8 reads the same", {
+  # Excel adds a byte order mark and Windows line endings.
+  excel_file <- tempfile(fileext = ".csv")
+  original <- readBin(materials_file, "raw", file.size(materials_file))
+  text <- gsub("\r?\n", "\r\n", rawToChar(original), useBytes = TRUE)
+  writeBin(c(as.raw(c(0xef, 0xbb, 0xbf)), charToRaw(text)), excel_file)
+  excel <- AccretR_read_materials(excel_file)
+  expect_identical(excel, data_file)
+  expect_identical(excel$source[excel$material == "Comet_67P" & excel$quantity == "density"], "P\u00e4tzold et al. (2016)")
+
+  folder <- copy_of_code()
+  file.copy(excel_file, file.path(folder, "AccretR_materials.csv"))
+  expect_identical(source_from(folder, "AccretR.R"), v2_materials)
+})
