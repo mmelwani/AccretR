@@ -4,7 +4,7 @@
 
 AccretR is a Monte Carlo code that calculates the mass, radius and bulk composition of a planetary body as it accretes along a specified growth track. Accretion can be orderly/hierarchical, runaway, or random. The model tracks the concentrations of H, C, N, O, Na, Mg, Al, Si, S, Cl, K, Ca, and Fe. It also calculates accretional heat, and the maximal water content, which is limited by the available H or O.
 
-The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from CI, CM, CR, CK, CO and CV carbonaceous chondrite meteorites, cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. The literature sources for these compositions are listed in `AccretR.R`.
+The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from CI, CM, CR, CK, CO and CV carbonaceous chondrite meteorites, cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. Their compositions, densities and heat capacities are in `AccretR_materials.csv`.
 
 ## Requirements
 
@@ -16,7 +16,7 @@ install.packages(c("foreach", "iterators", "doParallel", "plyr", "ggplot2", "sca
 
 ## Usage
 
-Source `AccretR.R` in R or RStudio and call `AccretR()` with the arguments for the scenario. Since v2.0.0, changing the scenario does not require editing the code.
+Keep `AccretR.R` and `AccretR_materials.csv` in the same folder. Source `AccretR.R` in R or RStudio and call `AccretR()` with the arguments for the scenario. Since v2.0.0, changing the scenario does not require editing the code.
 
 ```r
 source("AccretR.R")
@@ -48,7 +48,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | Argument | Description | Default |
 |---|---|---|
 | `body` | Preset name: one of `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"`, `"TelluricWorld"`. Each preset sets both the growth track and the termination radius. | `"OceanWorld"` |
-| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P`, `Water_ice`). `AccretR.R` lists the full set and their literature sources. | 50/50 water ice + CI chondrite |
+| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
 | `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
 | `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
@@ -61,6 +61,15 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | `recipe` | Name of a published recipe. `"Europa2021"` sets the body, materials, fractions, a 10 m seed body and runaway growth. Arguments given in the call take priority over the recipe. | `NULL` |
 
 Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob` whose length doesn't match `material_list`, stops the run with an error that names the problem.
+
+### Material data
+
+`AccretR_materials.csv` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 13 elements, density and heat capacity.
+
+- The sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
+- A blank uncertainty is unknown. AccretR does not use the uncertainties yet.
+
+`source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory.
 
 ### Repeatable runs
 
