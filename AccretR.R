@@ -69,8 +69,7 @@ AccretR_session_restorer <- function(){
   old_kind <- RNGkind()
   old_seed <- get0(".Random.seed", envir = globalenv(), inherits = FALSE)
   registry <- get(".foreachGlobals", envir = asNamespace("foreach"))
-  old_backend <- mget(c("fun", "data", "info"), envir = registry, ifnotfound = list(NULL))
-  was_registered <- exists("fun", envir = registry, inherits = FALSE)
+  old_backend <- as.list(registry, all.names = TRUE)
   function(){
     suppressWarnings(RNGkind(old_kind[1], old_kind[2], old_kind[3])) # R warns whenever the pre-3.6 "Rounding" sampler is selected
     if (is.null(old_seed)) {
@@ -79,7 +78,7 @@ AccretR_session_restorer <- function(){
       assign(".Random.seed", old_seed, envir = globalenv())
     }
     rm(list = ls(registry, all.names = TRUE), envir = registry)
-    if (was_registered) list2env(old_backend, envir = registry)
+    list2env(old_backend, envir = registry)
   }
 }
 

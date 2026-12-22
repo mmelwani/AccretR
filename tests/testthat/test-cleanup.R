@@ -65,3 +65,24 @@ test_that("the user's own parallel backend still works after a run", {
   expect_identical(foreach::getDoParWorkers(), 2L)
   expect_identical(foreach::foreach(i = 1:3, .combine = c) %dopar% i^2, c(1, 4, 9))
 })
+
+test_that("everything foreach has registered is unchanged by a run", {
+  registry <- get(".foreachGlobals", envir = asNamespace("foreach"))
+  original <- as.list(registry, all.names = TRUE)
+  on.exit({
+    rm(list = ls(registry, all.names = TRUE), envir = registry)
+    list2env(original, envir = registry)
+  })
+
+  rm(list = ls(registry, all.names = TRUE), envir = registry)
+  quick_run(cores = 1, seed = 1)
+  expect_length(ls(registry, all.names = TRUE), 0)
+
+  # Registers a backend for %do% as well as %dopar%.
+  foreach::registerDoSEQ()
+  before <- as.list(registry, all.names = TRUE, sorted = TRUE)
+  expect_true(foreach::getDoSeqRegistered())
+  quick_run(cores = 1, seed = 1)
+  expect_true(foreach::getDoSeqRegistered())
+  expect_identical(as.list(registry, all.names = TRUE, sorted = TRUE), before)
+})
