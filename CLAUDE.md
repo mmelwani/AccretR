@@ -26,6 +26,7 @@ One Claude thread writes a change, a separate thread that did not write it revie
 - Removing any source of uncertainty needs Mohit's approval.
 - After finding an error, keep reviewing until a complete pass is clean.
 - Keep one short note per task and one summary per stage in `notes/`.
+- Write commit messages, pull request titles and descriptions, and merge messages impersonally: no "I", "we", "you" or "your". For example, "The registry is restored after a run", not "I restored your registry".
 
 ## Reference results
 
