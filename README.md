@@ -44,7 +44,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 |---|---|---|
 | `body` | Preset name: one of `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"`, `"TelluricWorld"`. Each preset sets both the growth track and the termination radius. | `"OceanWorld"` |
 | `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P`, `Water_ice`). `AccretR.R` lists the full set and their literature sources. | 50/50 water ice + CI chondrite |
-| `material_prob` | Sampling probability for each entry of `material_list`. Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
+| `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
 | `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
 | `particle_radius_fn` | `function(total_body_radius)` returning one accreting particle's radius in meters. Default is "Type D" (100 km embryos ± 50%, appropriate for super-Earths). Other options given in `AccretR.R`: Type A (fastest, runaway growth proportional to body radius), Type B (Galilean-satellite-scale impactors), Type C (very slow, dehydrated Europa-building pebbles, best run on an HPC). | Type D |
@@ -52,8 +52,9 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | `cores` | Number of parallel workers to use. | all detected cores minus 1 |
 | `out_file` | Path to write a text summary of the result list. `NULL` names the file from `body`, and `NA` writes no file. | `NULL` |
 | `seed` | Whole number that makes a run repeatable, for any number of `cores`. `NULL` gives a different result every run. | `NULL` |
+| `material_prob_type` | `"number"`: `material_prob` is the fraction of particles made of each material, so dense materials supply more of the mass. For example, equal numbers of ice and CI particles give 37% ice by mass. `"mass"`: `material_prob` is the fraction of the accreted mass, averaged over many particles. | `"number"` |
 
-Passing an unknown `body` name, or a `material_prob` whose length doesn't match `material_list`, stops the run with an error that names the problem.
+Passing an unknown `body` name or `material_prob_type`, or a `material_prob` whose length doesn't match `material_list`, stops the run with an error that names the problem.
 
 ### Repeatable runs
 

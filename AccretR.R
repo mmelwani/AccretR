@@ -83,6 +83,13 @@ AccretR_session_restorer <- function(){
   }
 }
 
+# Probability that a particle is made of each material. Particle size does not depend on material, so a mass fraction becomes a number fraction when divided by density. sample() normalizes the result.
+AccretR_particle_prob <- function(material_list, material_prob, material_prob_type){
+  if (material_prob_type == "number") return(material_prob)
+  density <- vapply(material_list, function(material) material[[2]][14], numeric(1)) # kg/m^3
+  material_prob/density
+}
+
 # Maximal water in wt. %, from bulk hydrogen and oxygen in wt. %. Water needs 2 H for every O, so the scarcer element sets the limit. All oxygen counts as available, including the oxygen in silicates.
 AccretR_maximal_water <- function(H_wt_perc, O_wt_perc){
   pmin(H_wt_perc*H2O_molar_mass/(2*H_molar_mass), O_wt_perc*H2O_molar_mass/O_molar_mass)
@@ -109,7 +116,7 @@ AccretR_surface_temperature <- function(mass, radius, heat_capacity, water_mass_
 #   material_list      List of list(name, composition_vector) building blocks to accrete from. Default: 50/50 water ice + CI chondrite.
 #                       Example (Europa built from CI + CM chondrites + comet 67P):
 #                         material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P))
-#   material_prob      Sampling probability for each entry of material_list (must be the same length as material_list; normalized automatically by sample()).
+#   material_prob      Fraction of each entry of material_list, by number of particles or by mass according to material_prob_type (must be the same length as material_list; normalized automatically).
 #                       Example for the material_list above. Each probability is 1/(distance from Jupiter in AU)^2, as in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143. The CI and CM formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. The comet is assumed to form 15 to 30 AU from the Sun.
 #                         material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3))
 #   seed_radius_m      Starting ("seed") body radius in meters.
@@ -122,6 +129,7 @@ AccretR_surface_temperature <- function(mass, radius, heat_capacity, water_mass_
 #   cores              Number of parallel workers to use.
 #   out_file           Path to write a text summary of the result list. NULL (default) auto-names it from `body`; NA skips writing a file entirely.
 #   seed               Whole number that makes a run repeatable: the same seed and arguments give the same result for any number of `cores`. NULL (default) gives a different result every run. Random numbers in the arguments themselves, such as runif() inside material_prob, are drawn in the calling session. Call set.seed() before AccretR() to make those repeatable as well.
+#   material_prob_type "number" (default): material_prob is the fraction of particles made of each material, so dense materials supply more than that fraction of the mass. "mass": material_prob is the fraction of the accreted mass, averaged over many particles.
 AccretR <- function(body = "OceanWorld",
                      material_list = list(list("Ice", Water_ice), list("CI", CI_composition)),
                      material_prob = c(0.5, 0.5),
@@ -131,7 +139,8 @@ AccretR <- function(body = "OceanWorld",
                      bootstrap_n = 100,
                      cores = max(1, parallel::detectCores() - 1),
                      out_file = NULL,
-                     seed = NULL){
+                     seed = NULL,
+                     material_prob_type = "number"){
 
   # Load the package to parallelize
   library(foreach)
@@ -151,6 +160,9 @@ AccretR <- function(body = "OceanWorld",
   if (length(material_prob) != length(material_list)) {
     stop("material_prob must have the same length as material_list (", length(material_list), " entries).")
   }
+  if (!(identical(material_prob_type, "number") || identical(material_prob_type, "mass"))) {
+    stop("material_prob_type must be \"number\" or \"mass\".")
+  }
   if (!is.null(seed) && !(is.numeric(seed) && length(seed) == 1 && is.finite(seed) && seed == round(seed) && abs(seed) <= .Machine$integer.max)) {
     stop("seed must be NULL or a single whole number.")
   }
@@ -160,6 +172,8 @@ AccretR <- function(body = "OceanWorld",
   force(seed_radius_m)
   force(T_nebula)
   force(particle_radius_fn)
+
+  particle_prob <- AccretR_particle_prob(material_list, material_prob, material_prob_type)
 
   # Whether the run succeeds, fails or is interrupted, put the session back as it was and stop the workers.
   restore_session <- AccretR_session_restorer()
@@ -203,8 +217,8 @@ AccretR <- function(body = "OceanWorld",
 
 	  #########################################
 
-      # Select material class based on material_prob. Normalization of the probabilities to 1 is done automatically by the "sample" function.
-      select_material <- sample(material_list, 1, replace = TRUE, prob = material_prob)
+      # Select material class based on material_prob and material_prob_type. Normalization of the probabilities to 1 is done automatically by the "sample" function.
+      select_material <- sample(material_list, 1, replace = TRUE, prob = particle_prob)
 
 	    unlist_vector <- unlist(select_material)
 
