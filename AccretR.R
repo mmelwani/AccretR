@@ -239,8 +239,10 @@ AccretR <- function(body = "OceanWorld",
       # Density of the body:
       total_body_bulk_density <- total_body_mass/(4/3*pi*(total_body_radius^3))
 
-      # Energy and temperature equations (must come AFTER mass, radius and growth track equations). E_accretion and Temperature_diff is the energy of accretion, and temperature difference between the body's surface and the accretion disk, modified from Stevenson et al. (1986) Origins of Satellites chapter in Satellites book. Also in other places (e.g., Johansen et al. 2022, A&A Eq. 19).
-      E_accretion <- E_accretion + G*total_body_mass/total_body_radius
+      # Energy and temperature equations (must come AFTER mass, radius and growth track equations).
+      # E_accretion is the gravitational energy released by all impacts so far, in J: the sum of G*M*m/R over impacts of mass m. It is the discrete form of the heating term in Equation 1 of Bierson and Nimmo (2020), https://doi.org/10.3847/2041-8213/aba11a. It assumes impacts at escape velocity by particles much smaller than the body, and does not subtract radiation.
+      E_accretion <- E_accretion + G*total_body_mass*particle_mass/total_body_radius
+      # Temperature_diff is the temperature difference between the body's surface and the accretion disk, modified from Stevenson et al. (1986) Origins of Satellites chapter in Satellites book. Also in other places (e.g., Johansen et al. 2022, A&A Eq. 19).
       Temperature_diff <- Temperature_diff + (G*total_body_mass)/(total_body_radius*total_body_heat_capacity)
 
       #An alternative calculation of the surface temperature of the accreting body can be found in Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994).
@@ -261,7 +263,7 @@ AccretR <- function(body = "OceanWorld",
       # Exit once the body has grown to the target radius for the selected body preset.
       if (total_body_radius>=body_preset$termination_radius_m) break
     }
-    return(list("H wt. %" = H_wt_perc, "C wt. %" = C_wt_perc, "Mg wt. %" = Mg_wt_perc, "Al wt. %" = Al_wt_perc, "Si wt. %" = Si_wt_perc, "S wt. %" = S_wt_perc, "Ca wt. %" = Ca_wt_perc, "Fe wt. %" = Fe_wt_perc, "O wt. %" = O_wt_perc, "Na wt. %" = Na_wt_perc, "K wt. %" = K_wt_perc, "Cl wt. %" = Cl_wt_perc, "N wt. %" = N_wt_perc, "body radius (m)" = total_body_radius, "body mass (kg)" = total_body_mass, "body bulk density (kg/m^3)" = total_body_bulk_density, "Energy of accretion (J/(kg*K^-1))" = E_accretion, "Accretion disk T (K)" = Temperature_diff, "Body surface T, with evaporative cooling (K)" = Temperature_LS1982, "Number of particles"=N_particles))
+    return(list("H wt. %" = H_wt_perc, "C wt. %" = C_wt_perc, "Mg wt. %" = Mg_wt_perc, "Al wt. %" = Al_wt_perc, "Si wt. %" = Si_wt_perc, "S wt. %" = S_wt_perc, "Ca wt. %" = Ca_wt_perc, "Fe wt. %" = Fe_wt_perc, "O wt. %" = O_wt_perc, "Na wt. %" = Na_wt_perc, "K wt. %" = K_wt_perc, "Cl wt. %" = Cl_wt_perc, "N wt. %" = N_wt_perc, "body radius (m)" = total_body_radius, "body mass (kg)" = total_body_mass, "body bulk density (kg/m^3)" = total_body_bulk_density, "Energy of accretion (J)" = E_accretion, "Accretion disk T (K)" = Temperature_diff, "Body surface T, with evaporative cooling (K)" = Temperature_LS1982, "Number of particles"=N_particles))
   }
 
   # Number of full bodies to build for statistics. Repeat the main subroutine bootstrap_n times and output all results into a transposed dataframe.
