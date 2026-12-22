@@ -47,8 +47,29 @@ result <- AccretR(body = "Europa",
 | `bootstrap_n` | Number of full-body Monte Carlo realizations to run for statistics. | `100` |
 | `cores` | Number of parallel workers to use. | all detected cores minus 1 |
 | `out_file` | Path to write a text summary of the result list. `NULL` auto-names it from `body`; `NA` skips writing a file entirely. | `NULL` |
+| `seed` | Whole number that makes a run repeatable, for any number of `cores`. `NULL` gives a different result every run. | `NULL` |
 
 Passing an unknown `body` name, or a `material_prob` whose length doesn't match `material_list`, raises an immediate error naming the problem.
+
+### Repeatable runs
+
+Pass `seed` to get the same result every time, whatever `cores` is set to:
+
+```r
+result <- AccretR(body = "Europa", seed = 2021)
+```
+
+`seed` covers the accretion itself. Random numbers in the arguments you write, such as `runif()` inside `material_prob` above, are drawn in your own session, so call `set.seed()` before `AccretR()` to fix those too.
+
+## Tests
+
+The tests need the `testthat` package. From the repository folder:
+
+```sh
+Rscript tests/testthat.R
+```
+
+They compare the code with saved v2.0.0 results in `tests/testthat/reference/`, and also run on GitHub for every pull request.
 
 The code can run on a HPC, and has been run successfully on the Texas Advanced Computing Center (TACC) Stampede2 HPC (https://www.tacc.utexas.edu/systems/stampede2).
 
