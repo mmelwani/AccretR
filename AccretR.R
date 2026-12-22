@@ -25,8 +25,9 @@ Earth_radius_m <- 6371e+3
 G <- 6.67408e-11
 H2O_LHV <- 2260e+3 # J/kg Latent heat of vaporization of water (Datt et al., 2014)
 H2O_LHF <- 334e+3 # J/kg Latent heat of fusion of water (Datt et al., 2014)
-H2O_LHS <- 2838e+3 # J/kg Latent heat of sublimation of water (Datt et al., 2014)
 H2O_Cp <- 4184 # J/Kg/K Specific heat capacity of water
+H2O_T_melt <- 273.15 # K Melting temperature of water ice
+H2O_T_vap <- 2214/(8.771 - log10(750.062)) # K (375.5) Temperature at which the vapor pressure of water is 1 bar (750.062 mmHg), from Lunine and Stevenson (1982), Equation 23. The pressure of 1 bar is an assumption, because AccretR does not model an atmosphere.
 H_molar_mass <- 1.00794 # g/mol
 O_molar_mass <- 15.999 # g/mol
 H2O_molar_mass <- 2*H_molar_mass + O_molar_mass
@@ -82,6 +83,20 @@ AccretR_session_restorer <- function(){
   }
 }
 
+# Surface temperature of an accreting body in K, from Lunine and Stevenson (1982), Equation 25, https://doi.org/10.1016/0019-1035(82)90166-X. The impact energy is that of particles in Keplerian orbit at the surface, G*M/(2*R) per kilogram. It is an upper limit for that impact energy, because no heat is lost by radiation.
+#   mass, radius        Current mass (kg) and radius (m) of the body.
+#   heat_capacity       Mean specific heat capacity of the accreted material, in J/kg/K.
+#   water_mass_fraction Mass fraction of water in the accreted material, from 0 to 1.
+#   T_nebula            Disk temperature, in K.
+AccretR_surface_temperature <- function(mass, radius, heat_capacity, water_mass_fraction, T_nebula){
+  density <- mass/(4/3*pi*radius^3)
+  temperature <- T_nebula + 2*pi/3*G*density*radius^2/heat_capacity
+  # Melting and then vaporization cool the surface once it is warm enough for each. Neither can cool it below the temperature at which it happens.
+  if (temperature > H2O_T_melt) temperature <- max(H2O_T_melt, temperature - water_mass_fraction*H2O_LHF/H2O_Cp)
+  if (temperature > H2O_T_vap) temperature <- max(H2O_T_vap, temperature - water_mass_fraction*H2O_LHV/H2O_Cp)
+  temperature
+}
+
 # AccretR() builds a body particle-by-particle via Monte Carlo accretion, bootstrapping `bootstrap_n` full-body realizations to report summary statistics and histograms.
 #
 # Arguments:
@@ -93,7 +108,7 @@ AccretR_session_restorer <- function(){
 #                       Example for the material_list above. Each probability is 1/(distance from Jupiter in AU)^2, as in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143. The CI and CM formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. The comet is assumed to form 15 to 30 AU from the Sun.
 #                         material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3))
 #   seed_radius_m      Starting ("seed") body radius in meters.
-#   T_nebula           Nebula/circumplanetary disk temperature in Kelvin, used by the Lunine & Stevenson (1982) surface temperature model.
+#   T_nebula           Nebula/circumplanetary disk temperature in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982).
 #   particle_radius_fn function(total_body_radius) returning one particle radius in meters for the next accretion step. Default is Type D (100 km embryos +- 50 %, appropriate for super-Earths). Other options:
 #                         - Type A (fastest to run): runaway growth proportional to body radius: function(r) runif(1, 0.1*r, 0.5*r)
 #                         - Type B (slow): Galilean-satellite-scale impactors (Barr & Canup 2008; Canup & Ward 2009): function(r) runif(1, 1, 1000)
@@ -171,11 +186,8 @@ AccretR <- function(body = "OceanWorld",
     total_body_mass <- 0
     N_particles <- 0
     E_accretion <- 0
-    Delta_T <- 0
     total_body_heat_capacity <- 0
     total_body_radius <- seed_radius_m #Start with a seed. For an icy moon, 10 m is appropriate. For a planet, <273 K temperatures are maintained until planet radius is = 500 m (Solomon 1979, Toksoz et al. 1978, Hanks & Anderson 1969, McSween et al. 2002).
-    Temperature_diff <- 0
-    Temperature_LS1982 <- T_nebula #Temperature of the body surface from Lunine and Stevenson (1982), including latent heat loss from Lunine and Stevenson (1982).
 
     repeat{
       # Radius of the accreting particle, in meters.
@@ -239,23 +251,9 @@ AccretR <- function(body = "OceanWorld",
       # Density of the body:
       total_body_bulk_density <- total_body_mass/(4/3*pi*(total_body_radius^3))
 
-      # Energy and temperature equations (must come AFTER mass, radius and growth track equations).
+      # Energy equation (must come AFTER mass, radius and growth track equations).
       # E_accretion is the gravitational energy released by all impacts so far, in J: the sum of G*M*m/R over impacts of mass m. It is the discrete form of the heating term in Equation 1 of Bierson and Nimmo (2020), https://doi.org/10.3847/2041-8213/aba11a. It assumes impacts at escape velocity by particles much smaller than the body, and does not subtract radiation.
       E_accretion <- E_accretion + G*total_body_mass*particle_mass/total_body_radius
-      # Temperature_diff is the temperature difference between the body's surface and the accretion disk, modified from Stevenson et al. (1986) Origins of Satellites chapter in Satellites book. Also in other places (e.g., Johansen et al. 2022, A&A Eq. 19).
-      Temperature_diff <- Temperature_diff + (G*total_body_mass)/(total_body_radius*total_body_heat_capacity)
-
-      #An alternative calculation of the surface temperature of the accreting body can be found in Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994).
-      #Temperature_BN2020 <-
-
-      #Yet another alternative calculation of the surface temperature, from Lunine and Stevenson (1982), Equation 25, with evaporative and sublimation cooling.
-      Particle_H2O_mass_frac <- (((particle_mass*as.numeric(unlist_vector[[2]])/100)*(1/H_molar_mass)*(1/2)*(H2O_molar_mass))/total_body_mass)
-      if (Temperature_LS1982>=273.15) {
-        Temperature_LS1982 <- Temperature_LS1982 + (T_nebula + 2*pi/3*G*total_body_bulk_density*(total_body_radius^2)/total_body_heat_capacity) - (Particle_H2O_mass_frac*H2O_LHV/H2O_Cp)
-     } else {
-        Temperature_LS1982 <- max(Temperature_LS1982, T_nebula) + (2*pi/3*G*total_body_bulk_density*(total_body_radius^2)/total_body_heat_capacity) - (Particle_H2O_mass_frac*H2O_LHS/H2O_Cp)
-     }
-
 
       # Total number of accreted particles
       N_particles=N_particles+1
@@ -263,7 +261,11 @@ AccretR <- function(body = "OceanWorld",
       # Exit once the body has grown to the target radius for the selected body preset.
       if (total_body_radius>=body_preset$termination_radius_m) break
     }
-    return(list("H wt. %" = H_wt_perc, "C wt. %" = C_wt_perc, "Mg wt. %" = Mg_wt_perc, "Al wt. %" = Al_wt_perc, "Si wt. %" = Si_wt_perc, "S wt. %" = S_wt_perc, "Ca wt. %" = Ca_wt_perc, "Fe wt. %" = Fe_wt_perc, "O wt. %" = O_wt_perc, "Na wt. %" = Na_wt_perc, "K wt. %" = K_wt_perc, "Cl wt. %" = Cl_wt_perc, "N wt. %" = N_wt_perc, "body radius (m)" = total_body_radius, "body mass (kg)" = total_body_mass, "body bulk density (kg/m^3)" = total_body_bulk_density, "Energy of accretion (J)" = E_accretion, "Accretion disk T (K)" = Temperature_diff, "Body surface T, with evaporative cooling (K)" = Temperature_LS1982, "Number of particles"=N_particles))
+
+    # Surface temperature at the final radius, with all hydrogen as water. Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994), give an alternative that includes radiation.
+    water_mass_fraction <- H_wt_perc/100*H2O_molar_mass/(2*H_molar_mass)
+    Temperature_LS1982 <- AccretR_surface_temperature(total_body_mass, total_body_radius, total_body_heat_capacity, water_mass_fraction, T_nebula)
+    return(list("H wt. %" = H_wt_perc, "C wt. %" = C_wt_perc, "Mg wt. %" = Mg_wt_perc, "Al wt. %" = Al_wt_perc, "Si wt. %" = Si_wt_perc, "S wt. %" = S_wt_perc, "Ca wt. %" = Ca_wt_perc, "Fe wt. %" = Fe_wt_perc, "O wt. %" = O_wt_perc, "Na wt. %" = Na_wt_perc, "K wt. %" = K_wt_perc, "Cl wt. %" = Cl_wt_perc, "N wt. %" = N_wt_perc, "body radius (m)" = total_body_radius, "body mass (kg)" = total_body_mass, "body bulk density (kg/m^3)" = total_body_bulk_density, "Energy of accretion (J)" = E_accretion, "Surface temperature, upper limit without radiation (K)" = Temperature_LS1982, "Number of particles"=N_particles))
   }
 
   # Number of full bodies to build for statistics. Repeat the main subroutine bootstrap_n times and output all results into a transposed dataframe.
@@ -347,11 +349,7 @@ AccretR <- function(body = "OceanWorld",
   Accretion_energy_median <- median(Accretion_energy_all_runs)
   Accretion_energy_mean <- mean(Accretion_energy_all_runs)
   Accretion_energy_sd <- sd(Accretion_energy_all_runs)
-  Temperature_diff_all_runs <- as.numeric(unlist(Total_bootstrap_run_frame[, grep("Accretion.disk", colnames(Total_bootstrap_run_frame))]))
-  Temperature_diff_median <- median(Temperature_diff_all_runs)
-  Temperature_diff_mean <- mean(Temperature_diff_all_runs)
-  Temperature_diff_sd <- sd(Temperature_diff_all_runs)
-  Temperature_LS1982_all_runs <- as.numeric(unlist(Total_bootstrap_run_frame[, grep("with.evaporative", colnames(Total_bootstrap_run_frame))]))
+  Temperature_LS1982_all_runs <- as.numeric(unlist(Total_bootstrap_run_frame[, grep("Surface.temperature", colnames(Total_bootstrap_run_frame))]))
   Temperature_LS1982_median <- median(Temperature_LS1982_all_runs)
   Temperature_LS1982_mean <- mean(Temperature_LS1982_all_runs)
   Temperature_LS1982_sd <- sd(Temperature_LS1982_all_runs)
@@ -455,24 +453,16 @@ AccretR <- function(body = "OceanWorld",
     geom_vline(aes(xintercept=mean(X..i..)), color="blue", linetype="dotdash") +
     scale_x_continuous(labels = scientific) + xlab("Accretion energies (J)") + theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean")
 
-  Temperature_diff_all_runs_frame <- ldply(Temperature_diff_all_runs, data.frame)
-  Temperature_diff_all_runs_plot <<- ggplot(Temperature_diff_all_runs_frame, aes(x=X..i..)) +
-    geom_histogram(bins = 15) +  geom_vline(aes(xintercept=median(X..i..)), color="red", linetype="dashed") +
-    geom_vline(aes(xintercept=mean(X..i..)), color="blue", linetype="dotdash") +
-    scale_x_continuous(labels = scientific) +
-    xlab((expression(paste("Maximum surface-disk ", Delta,"T (K)")))) +
-    theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean")
-
   Temperature_LS1982_all_runs_frame <- ldply(Temperature_LS1982_all_runs, data.frame)
   Temperature_LS1982_all_runs_plot <<- ggplot(Temperature_LS1982_all_runs_frame, aes(x=X..i..)) +
     geom_histogram(bins = 15) +
     geom_vline(aes(xintercept=median(X..i..)), color="red", linetype="dashed") +
     geom_vline(aes(xintercept=mean(X..i..)), color="blue", linetype="dotdash") +
     scale_x_continuous(labels = scientific) +
-    xlab(expression(paste("Surface T, ", H[2],O~italic("L"), " cooling (K)"))) +
+    xlab("Surface temperature, upper limit without radiation (K)") +
     theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean")
 
-  AccretR_body_result_plot <<- multiplot(N_particles_all_runs_plot, Total_body_radius_all_runs_plot, Total_body_mass_all_runs_plot, Total_body_density_all_runs_plot, Accretion_energy_all_runs_plot, Temperature_diff_all_runs_plot, Temperature_LS1982_all_runs_plot, cols=2)
+  AccretR_body_result_plot <<- multiplot(N_particles_all_runs_plot, Total_body_radius_all_runs_plot, Total_body_mass_all_runs_plot, Total_body_density_all_runs_plot, Accretion_energy_all_runs_plot, Temperature_LS1982_all_runs_plot, cols=2)
   ggsave("AccretR_body_result_plot.png", plot = AccretR_body_result_plot, width = 10, height = 12, dpi = 300)
 
   H_wt_perc_all_runs_frame <- ldply(H_wt_perc_all_runs, data.frame)
@@ -567,7 +557,7 @@ AccretR <- function(body = "OceanWorld",
   ggsave("AccretR_composition_result_plot.png", plot = AccretR_composition_result_plot, width = 14, height = 16, dpi = 300)
 
   # Return results
-  AccretR_result <<- (list("Median H wt. %" = H_wt_perc_median, "Mean H wt. %" = H_wt_perc_mean, "Standard deviation H wt. %" = H_wt_perc_sd, "Median C wt. %" = C_wt_perc_median, "Mean C wt. %" = C_wt_perc_mean, "Standard deviation C wt. %" = C_wt_perc_sd, "Median Mg wt. %" = Mg_wt_perc_median, "Mean Mg wt. %" = Mg_wt_perc_mean, "Standard deviation Mg wt. %" = Mg_wt_perc_sd, "Median Al wt. %" = Al_wt_perc_median, "Mean Al wt. %" = Al_wt_perc_mean, "Standard deviation Al wt. %" = Al_wt_perc_sd, "Median Si wt. %" = Si_wt_perc_median, "Mean Si wt. %" = Si_wt_perc_mean, "Standard deviation Si wt. %" = Si_wt_perc_sd, "Median S wt. %" = S_wt_perc_median, "Mean S wt. %" = S_wt_perc_mean, "Standard deviation S wt. %" = S_wt_perc_sd, "Median Ca wt. %" = Ca_wt_perc_median, "Mean Ca wt. %" = Ca_wt_perc_mean, "Standard deviation Ca wt. %" = Ca_wt_perc_sd, "Median Fe wt. %" = Fe_wt_perc_median, "Mean Fe wt. %" = Fe_wt_perc_mean, "Standard deviation Fe wt. %" = Fe_wt_perc_sd, "Median O wt. %" = O_wt_perc_median, "Mean O wt. %" = O_wt_perc_mean, "Standard deviation O wt. %" = O_wt_perc_sd, "Median Na wt. %" = Na_wt_perc_median, "Mean Na wt. %" = Na_wt_perc_mean, "Standard deviation Na wt. %" = Na_wt_perc_sd, "Median K wt. %" = K_wt_perc_median, "Mean K wt. %" = K_wt_perc_mean, "Standard deviation K wt. %" = K_wt_perc_sd, "Median Cl wt. %" = Cl_wt_perc_median, "Mean Cl wt. %" = Cl_wt_perc_mean, "Standard deviation Cl wt. %" = Cl_wt_perc_sd, "Median N wt. %" = N_wt_perc_median, "Mean N wt. %" = N_wt_perc_mean, "Standard deviation N wt. %" = N_wt_perc_sd, "Median maximum H2O wt. %" = Max_water_wt_perc_median, "Mean maximum H2O wt. %" = Max_water_wt_perc_mean, "Standard deviation maximum H2O wt. %" = Max_water_wt_perc_sd, "Median number of particles" = N_particles_median, "Mean number of particles" = N_particles_mean, "Standard deviation number of particles" = N_particles_sd, "Median total body radius (m)" = Total_body_radius_median, "Mean total body radius (m)" = Total_body_radius_mean, "Standard deviation total body radius (m)" = Total_body_radius_sd, "Median total body mass (kg)" = Total_body_mass_median, "Mean total body mass (kg)" = Total_body_mass_mean, "Standard deviation total body mass (kg)" = Total_body_mass_sd, "Median body bulk density" = Total_body_density_median, "Mean body bulk density" = Total_body_density_mean, "Standard deviation body bulk density" = Total_body_density_sd, "Median accretion energy (J)" = Accretion_energy_median, "Mean accretion energy (J)" = Accretion_energy_mean, "Standard deviation accretion energy (J)" = Accretion_energy_sd, "Median temperature difference at body surface over accretion disk temperature (K)" = Temperature_diff_median, "Mean temperature difference at body surface over accretion disk temperature (K)" = Temperature_diff_mean, "Standard deviation temperature difference at body surface over accretion disk temperature (K)" = Temperature_diff_sd, "Median surface temperature with evaorative cooling (K)" = Temperature_LS1982_median, "Mean surface temperature with evaorative cooling (K)" = Temperature_LS1982_mean, "Standard deviation surface temperature with evaorative cooling (K)" = Temperature_LS1982_sd, "Workers used" = Workers_used, "Elapsed time" = proc.time()-time_stamp))
+  AccretR_result <<- (list("Median H wt. %" = H_wt_perc_median, "Mean H wt. %" = H_wt_perc_mean, "Standard deviation H wt. %" = H_wt_perc_sd, "Median C wt. %" = C_wt_perc_median, "Mean C wt. %" = C_wt_perc_mean, "Standard deviation C wt. %" = C_wt_perc_sd, "Median Mg wt. %" = Mg_wt_perc_median, "Mean Mg wt. %" = Mg_wt_perc_mean, "Standard deviation Mg wt. %" = Mg_wt_perc_sd, "Median Al wt. %" = Al_wt_perc_median, "Mean Al wt. %" = Al_wt_perc_mean, "Standard deviation Al wt. %" = Al_wt_perc_sd, "Median Si wt. %" = Si_wt_perc_median, "Mean Si wt. %" = Si_wt_perc_mean, "Standard deviation Si wt. %" = Si_wt_perc_sd, "Median S wt. %" = S_wt_perc_median, "Mean S wt. %" = S_wt_perc_mean, "Standard deviation S wt. %" = S_wt_perc_sd, "Median Ca wt. %" = Ca_wt_perc_median, "Mean Ca wt. %" = Ca_wt_perc_mean, "Standard deviation Ca wt. %" = Ca_wt_perc_sd, "Median Fe wt. %" = Fe_wt_perc_median, "Mean Fe wt. %" = Fe_wt_perc_mean, "Standard deviation Fe wt. %" = Fe_wt_perc_sd, "Median O wt. %" = O_wt_perc_median, "Mean O wt. %" = O_wt_perc_mean, "Standard deviation O wt. %" = O_wt_perc_sd, "Median Na wt. %" = Na_wt_perc_median, "Mean Na wt. %" = Na_wt_perc_mean, "Standard deviation Na wt. %" = Na_wt_perc_sd, "Median K wt. %" = K_wt_perc_median, "Mean K wt. %" = K_wt_perc_mean, "Standard deviation K wt. %" = K_wt_perc_sd, "Median Cl wt. %" = Cl_wt_perc_median, "Mean Cl wt. %" = Cl_wt_perc_mean, "Standard deviation Cl wt. %" = Cl_wt_perc_sd, "Median N wt. %" = N_wt_perc_median, "Mean N wt. %" = N_wt_perc_mean, "Standard deviation N wt. %" = N_wt_perc_sd, "Median maximum H2O wt. %" = Max_water_wt_perc_median, "Mean maximum H2O wt. %" = Max_water_wt_perc_mean, "Standard deviation maximum H2O wt. %" = Max_water_wt_perc_sd, "Median number of particles" = N_particles_median, "Mean number of particles" = N_particles_mean, "Standard deviation number of particles" = N_particles_sd, "Median total body radius (m)" = Total_body_radius_median, "Mean total body radius (m)" = Total_body_radius_mean, "Standard deviation total body radius (m)" = Total_body_radius_sd, "Median total body mass (kg)" = Total_body_mass_median, "Mean total body mass (kg)" = Total_body_mass_mean, "Standard deviation total body mass (kg)" = Total_body_mass_sd, "Median body bulk density" = Total_body_density_median, "Mean body bulk density" = Total_body_density_mean, "Standard deviation body bulk density" = Total_body_density_sd, "Median accretion energy (J)" = Accretion_energy_median, "Mean accretion energy (J)" = Accretion_energy_mean, "Standard deviation accretion energy (J)" = Accretion_energy_sd, "Median surface temperature, upper limit without radiation (K)" = Temperature_LS1982_median, "Mean surface temperature, upper limit without radiation (K)" = Temperature_LS1982_mean, "Standard deviation surface temperature, upper limit without radiation (K)" = Temperature_LS1982_sd, "Workers used" = Workers_used, "Elapsed time" = proc.time()-time_stamp))
 
   # Write the results to the output file (auto-named from `body` unless out_file is given; pass out_file = NA to skip writing a file). The print out sink is freed on exit.
   if (is.null(out_file)) out_file <- paste0("AccretR_output_", body, ".txt")
