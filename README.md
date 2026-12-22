@@ -61,6 +61,8 @@ result <- AccretR(body = "Europa", seed = 2021)
 
 `seed` covers the accretion itself. Random numbers in the arguments you write, such as `runif()` inside `material_prob` above, are drawn in your own session, so call `set.seed()` before `AccretR()` to fix those too.
 
+The code can run on a HPC, and has been run successfully on the Texas Advanced Computing Center (TACC) Stampede2 HPC (https://www.tacc.utexas.edu/systems/stampede2).
+
 ## Tests
 
 The tests need the `testthat` package. From the repository folder:
@@ -71,7 +73,7 @@ Rscript tests/testthat.R
 
 They compare the code with saved v2.0.0 results in `tests/testthat/reference/`, and also run on GitHub for every pull request.
 
-The code can run on a HPC, and has been run successfully on the Texas Advanced Computing Center (TACC) Stampede2 HPC (https://www.tacc.utexas.edu/systems/stampede2).
+## Plans
 
 To do: 
 1) Timing of accretion needs to be tweaked to allow a change in radiative heat dissipation rates (i.e., shedding accretional heat).
