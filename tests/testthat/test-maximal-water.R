@@ -1,0 +1,21 @@
+# Expected values are the hand calculations in notes/maximal-water.md.
+materials <- list(CI = CI_composition, CM = CM_composition, CV = CV_composition, CO = CO_composition,
+                  CK = CK_composition, CR = CR_composition, Comet = Comet_67P, Ice = Water_ice)
+expected <- c(CI = 17.927, CM = 12.761, CV = 2.565, CO = 0.634, CK = 2.547, CR = 2.851, Comet = 45.774, Ice = 99.999)
+
+test_that("maximal water is limited by the scarcer of hydrogen and oxygen", {
+  water <- vapply(materials, function(m) AccretR_maximal_water(m[1], m[9]), numeric(1))
+  expect_lt(max(abs(water - expected)), 0.001)
+  expect_lte(max(water), 100)
+})
+
+test_that("each body gets its own limit", {
+  expect_equal(AccretR_maximal_water(c(CM_composition[1], Comet_67P[1]), c(CM_composition[9], Comet_67P[9])), unname(expected[c("CM", "Comet")]), tolerance = 1e-4)
+})
+
+test_that("a body of pure comet 67P is limited by oxygen", {
+  result <- run_accretr(body = "Enceladus", material_list = list(list("Comet", Comet_67P)), material_prob = 1,
+                        particle_radius_fn = runaway_growth, bootstrap_n = 4, cores = 2, seed = 1)
+  # The 67P column adds up to 100.001 wt. %, and AccretR() normalizes it.
+  expect_equal(result[["Mean maximum H2O wt. %"]], 45.774, tolerance = 1e-4)
+})

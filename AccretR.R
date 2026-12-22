@@ -83,6 +83,11 @@ AccretR_session_restorer <- function(){
   }
 }
 
+# Maximal water in wt. %, from bulk hydrogen and oxygen in wt. %. Water needs 2 H for every O, so the scarcer element sets the limit. All oxygen counts as available, including the oxygen in silicates.
+AccretR_maximal_water <- function(H_wt_perc, O_wt_perc){
+  pmin(H_wt_perc*H2O_molar_mass/(2*H_molar_mass), O_wt_perc*H2O_molar_mass/O_molar_mass)
+}
+
 # Surface temperature of an accreting body in K, from Lunine and Stevenson (1982), Equation 25, https://doi.org/10.1016/0019-1035(82)90166-X. The impact energy is that of particles in Keplerian orbit at the surface, G*M/(2*R) per kilogram. It is an upper limit for that impact energy, because no heat is lost by radiation.
 #   mass, radius        Current mass (kg) and radius (m) of the body.
 #   heat_capacity       Mean specific heat capacity of the accreted material, in J/kg/K.
@@ -262,8 +267,8 @@ AccretR <- function(body = "OceanWorld",
       if (total_body_radius>=body_preset$termination_radius_m) break
     }
 
-    # Surface temperature at the final radius, with all hydrogen as water. Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994), give an alternative that includes radiation.
-    water_mass_fraction <- H_wt_perc/100*H2O_molar_mass/(2*H_molar_mass)
+    # Surface temperature at the final radius, with the maximal water content. Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994), give an alternative that includes radiation.
+    water_mass_fraction <- AccretR_maximal_water(H_wt_perc, O_wt_perc)/100
     Temperature_LS1982 <- AccretR_surface_temperature(total_body_mass, total_body_radius, total_body_heat_capacity, water_mass_fraction, T_nebula)
     return(list("H wt. %" = H_wt_perc, "C wt. %" = C_wt_perc, "Mg wt. %" = Mg_wt_perc, "Al wt. %" = Al_wt_perc, "Si wt. %" = Si_wt_perc, "S wt. %" = S_wt_perc, "Ca wt. %" = Ca_wt_perc, "Fe wt. %" = Fe_wt_perc, "O wt. %" = O_wt_perc, "Na wt. %" = Na_wt_perc, "K wt. %" = K_wt_perc, "Cl wt. %" = Cl_wt_perc, "N wt. %" = N_wt_perc, "body radius (m)" = total_body_radius, "body mass (kg)" = total_body_mass, "body bulk density (kg/m^3)" = total_body_bulk_density, "Energy of accretion (J)" = E_accretion, "Surface temperature, upper limit without radiation (K)" = Temperature_LS1982, "Number of particles"=N_particles))
   }
@@ -353,8 +358,8 @@ AccretR <- function(body = "OceanWorld",
   Temperature_LS1982_median <- median(Temperature_LS1982_all_runs)
   Temperature_LS1982_mean <- mean(Temperature_LS1982_all_runs)
   Temperature_LS1982_sd <- sd(Temperature_LS1982_all_runs)
-  #Assuming all H is in water, calculate all water available
-  Max_water_wt_perc_all_runs <- H_wt_perc_all_runs*(1/H_molar_mass)*(1/2)*(H2O_molar_mass)
+  # Maximal water of each body, limited by its hydrogen or oxygen
+  Max_water_wt_perc_all_runs <- AccretR_maximal_water(H_wt_perc_all_runs, O_wt_perc_all_runs)
   Max_water_wt_perc_median <- median(Max_water_wt_perc_all_runs)
   Max_water_wt_perc_mean <- mean(Max_water_wt_perc_all_runs)
   Max_water_wt_perc_sd <- sd(Max_water_wt_perc_all_runs)

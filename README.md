@@ -2,7 +2,7 @@
 
 **Current release: v2.0.0 "Banana"**
 
-AccretR is a Monte Carlo code that calculates the mass, radius and bulk composition of a planetary body as it accretes along a specified growth track. Accretion can be orderly/hierarchical, runaway, or random. The model tracks the concentrations of H, C, N, O, Na, Mg, Al, Si, S, Cl, K, Ca, and Fe. It also calculates accretional heat, and the maximal water content if all H forms water.
+AccretR is a Monte Carlo code that calculates the mass, radius and bulk composition of a planetary body as it accretes along a specified growth track. Accretion can be orderly/hierarchical, runaway, or random. The model tracks the concentrations of H, C, N, O, Na, Mg, Al, Si, S, Cl, K, Ca, and Fe. It also calculates accretional heat, and the maximal water content, which is limited by the available H or O.
 
 The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from CI, CM, CR, CK, CO and CV carbonaceous chondrite meteorites, cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. The literature sources for these compositions are listed in `AccretR.R`.
 
