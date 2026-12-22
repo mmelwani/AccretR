@@ -52,6 +52,20 @@ AccretR_body_presets <- list(
   "TelluricWorld" = list(growth_track = function(mass_ratio) 1.0000*mass_ratio^0.274, termination_radius_m = Earth_radius_m*2)  # 0.05 % water, M/M_Earth = 1 to 10.
 )
 
+# Complete recipes from published papers. AccretR(recipe = "Europa2021") uses every setting listed here, except those that are also given as arguments.
+AccretR_recipes <- list(
+  # Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, which gives 3.5 +- 0.6 wt. % maximal water. Each material_prob is 1/(distance from Jupiter in AU)^2. The chondrite formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. Runaway growth and the 10 m seed reproduce the published spread. The Supporting Information of the paper describes pebbles instead, which would give a much smaller spread.
+  "Europa2021" = list(
+    body = "Europa",
+    material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition), list("Comet", Comet_67P),
+                         list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition)),
+    material_prob = c(6.94e-3, 1.73, 2.78, 6.94e-3, 1.93, 2.78, 1.42),
+    material_prob_type = "number",
+    seed_radius_m = 10,
+    particle_radius_fn = function(total_body_radius) runif(1, 0.1*total_body_radius, 0.5*total_body_radius)
+  )
+)
+
 # One independent L'Ecuyer-CMRG random number stream per body, derived from `seed`. Because a stream belongs to a body and not to a worker, results do not depend on how many workers there are or which worker builds which body. Leaves the session's random number generator on L'Ecuyer-CMRG, so call it only where AccretR_session_restorer() will undo that.
 AccretR_body_streams <- function(seed, n){
   RNGkind("L'Ecuyer-CMRG", "Inversion", "Rejection")
@@ -130,6 +144,7 @@ AccretR_surface_temperature <- function(mass, radius, heat_capacity, water_mass_
 #   out_file           Path to write a text summary of the result list. NULL (default) auto-names it from `body`; NA skips writing a file entirely.
 #   seed               Whole number that makes a run repeatable: the same seed and arguments give the same result for any number of `cores`. NULL (default) gives a different result every run. Random numbers in the arguments themselves, such as runif() inside material_prob, are drawn in the calling session. Call set.seed() before AccretR() to make those repeatable as well.
 #   material_prob_type "number" (default): material_prob is the fraction of particles made of each material, so dense materials supply more than that fraction of the mass. "mass": material_prob is the fraction of the accreted mass, averaged over many particles.
+#   recipe             Name of a complete recipe in AccretR_recipes, such as "Europa2021". It replaces the defaults of the arguments it lists. An argument given in the call takes priority over the recipe. NULL (default) uses no recipe.
 AccretR <- function(body = "OceanWorld",
                      material_list = list(list("Ice", Water_ice), list("CI", CI_composition)),
                      material_prob = c(0.5, 0.5),
@@ -140,7 +155,17 @@ AccretR <- function(body = "OceanWorld",
                      cores = max(1, parallel::detectCores() - 1),
                      out_file = NULL,
                      seed = NULL,
-                     material_prob_type = "number"){
+                     material_prob_type = "number",
+                     recipe = NULL){
+
+  # Take from the recipe every setting that is not given in the call.
+  if (!is.null(recipe)) {
+    if (!(is.character(recipe) && length(recipe) == 1 && recipe %in% names(AccretR_recipes))) {
+      stop("Unknown recipe. Choose one of: ", paste(names(AccretR_recipes), collapse = ", "))
+    }
+    settings <- AccretR_recipes[[recipe]]
+    for (name in setdiff(names(settings), names(match.call()))) assign(name, settings[[name]])
+  }
 
   # Load the package to parallelize
   library(foreach)

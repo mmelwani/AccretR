@@ -5,7 +5,7 @@
 #   mean:               4*0.63*sqrt(2/300) = 0.21
 #   standard deviation: 4*0.63*sqrt(2/600) = 0.15
 test_that("the 2021 Europa recipe gives the published maximal water", {
-  result <- do.call(run_accretr, c(europa_2021_recipe(), list(bootstrap_n = 300, cores = 2, seed = 2021)))
+  result <- run_accretr(recipe = "Europa2021", bootstrap_n = 300, cores = 2, seed = 2021)
   expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 3.57), 0.21)
   expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - 0.63), 0.15)
 })
