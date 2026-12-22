@@ -546,7 +546,7 @@ AccretR <- function(body = "OceanWorld",
       # Capture the assembled page as a grob so it can be reprinted or saved
       # (e.g. via ggsave) after this function returns, instead of being lost
       # as soon as the graphics device closes.
-      return(invisible(grid.grab()))
+      return(invisible(grid.grab(wrap.grobs = TRUE)))
     }
   }
 

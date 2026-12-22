@@ -6,11 +6,7 @@ source(test_path("reference", "cases.R"), local = globalenv())
 run_accretr <- function(..., out_file = NA) {
   old_dir <- setwd(tempdir())
   on.exit(setwd(old_dir))
-  # grid.grab() warns about overwritten grobs on every run.
-  withCallingHandlers(
-    AccretR(..., out_file = out_file),
-    warning = function(w) if (grepl("grobs overwritten", conditionMessage(w))) invokeRestart("muffleWarning")
-  )
+  AccretR(..., out_file = out_file)
 }
 
 run_case <- function(case, ...) numeric_results(do.call(run_accretr, c(case, list(...))))
