@@ -13,6 +13,8 @@
 
 Text S1 of the Supporting Information describes pebbles of 0.005 to 0.5 m instead. Runaway growth reproduces the published ± 0.6 wt. %. Small particles average out, and already at 100 km the spread is only 0.07 wt. %.
 
+The comet fraction of 6.94e-3 is 1/12², the 15 AU end of the 15 to 30 AU range in Text S1. The June 2020 code tried to draw it from the range with `sample(6.94e-3:1.37e-3, 1, replace=T)`, but that R sequence contains only 6.94e-3, so the value never varied. The effect is negligible, because the comet is about 0.01% of the mix by mass.
+
 ## Limits
 
 - The spread of ± 0.6 wt. % comes from the small number of particles per body. It does not include the uncertainty of the compositions or fractions.
