@@ -28,6 +28,7 @@ The second term equals GM/(2R Cp). GM/(2R) is the kinetic energy per kilogram of
 ## Limits
 
 - The result is an upper limit only for the impact energy in the equation, because radiation is left out. The accretion energy output assumes impacts at escape velocity, which is twice as much energy per kilogram, so the two outputs do not describe the same impacts.
+- The values for super-Earths are not physical. With the default ice and CI mix, runaway growth, 100 bodies and seed 2021, OceanWorld gives 85,000 ± 6,000 K and TelluricWorld 201,000 ± 9,000 K. The paper applies the equation to Jupiter's moons, and it includes no melting or vaporization of rock and no radiation.
 - The paper takes the lower of this temperature and that of an adiabatic gas envelope. AccretR has no envelope.
 - The paper also considers dehydration of serpentine and brucite for Europa, which is not included.
 - The paper states no range of validity, so the code has no warning for one.

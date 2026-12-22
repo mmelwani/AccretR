@@ -36,6 +36,8 @@ result <- AccretR(body = "Europa",
 
 `AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
 
+The surface temperature is not realistic, above all for the super-Earths, because the equation includes no radiation and no melting or vaporization of rock. The default OceanWorld mix with runaway growth gives about 85,000 K. The limit applies to impacts at orbital speed, with an energy of GM/(2R) per kilogram, whereas the accretion energy assumes impacts at escape velocity, or GM/R.
+
 ### Arguments
 
 | Argument | Description | Default |
