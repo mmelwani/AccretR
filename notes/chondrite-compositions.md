@@ -41,11 +41,11 @@ All values are in wt. %.
 
 ## Limits
 
-- **CK hydrogen is unsettled.** Published values range from 0.11 to 0.49 wt. %. The low value is from heating the find Northwest Africa 4964, reported by [Altunayar-Unsalan and Unsalan (2022)](https://doi.org/10.1007/s10765-022-03064-3). The high value is from Lodders (2021), Table 1. In the seven-material mix of the 2021 recipe, this range changes the maximal water from 3.04 to 3.93 wt. %.
+- **CK hydrogen is unsettled.** Published values range from 0.11 to 0.48 wt. %. The low value is from heating the find Northwest Africa 4964, reported by [Altunayar-Unsalan and Unsalan (2022)](https://doi.org/10.1007/s10765-022-03064-3). The high value is from Lodders (2021), Table 1, and becomes 0.49 wt. % after scaling to 13 elements. In the seven-material mix of the 2021 recipe, hydrogen from 0.11 to 0.49 wt. % changes the maximal water from 3.04 to 3.93 wt. %.
 - **CI hydrogen may include terrestrial water.** [Yokoyama et al. (2023)](https://doi.org/10.1126/science.abn7850) measured 0.94 ± 0.05 wt. % in samples returned from the asteroid Ryugu, and 1.59 ± 0.08 wt. % in the CI chondrite Ivuna. They suggest that Ryugu lost interlayer water to space, so 0.94 is a lower limit for CI material before that loss.
 - **CR chlorine rests on two Antarctic finds.** Lodders (2021) gives no chlorine for CR.
 - **CM chlorine differs between sources.** Lodders (2021) gives 470 ppm, and Clay et al. (2017) give 190 ppm.
-- **CI chlorine differs between sources.** Clay et al. (2017) measured 115 ± 36 ppm in Orgueil, which Lodders and Fegley (2023) exclude from their average as an analytical artifact.
+- **CI chlorine differs between sources.** Clay et al. (2017) measured 115 ± 36 ppm in Orgueil, which Lodders and Fegley (2023) exclude from their average because it seems to be an analytical artifact.
 - Lodders (2021) gives no uncertainty for each element in CM, CV, CO, CK and CR, so those stay blank. The paper states that typical uncertainties are below 10%, and considerably larger for elements such as C, N and the halogens.
 - The CI nitrogen uncertainty is from Table 4 (970 ppm). The text of the same paper gives 447 ppm.
 - AccretR does not use the uncertainties yet.
