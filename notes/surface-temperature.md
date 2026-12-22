@@ -13,7 +13,7 @@ This is Equation 25 of Lunine and Stevenson (1982), https://doi.org/10.1016/0019
 | T_nebula | Disk temperature, K | Argument of `AccretR()` |
 | ρ, R | Mean density (kg/m³) and radius (m) of the body | Growth track |
 | Cp | Specific heat of the accreted material, J/kg/K | Mass-weighted mean of the values in `AccretR.R` |
-| Xᵢ | Mass fraction of species i in the accreted material | Water only, with all hydrogen as water |
+| Xᵢ | Mass fraction of species i in the accreted material | Water only, with the maximal water content from `notes/maximal-water.md` |
 | Lᵢ | Latent heat, J/kg | 3.34e5 for melting and 2.26e6 for vaporization |
 | Cᵢ | Specific heat of species i, J/kg/K | 4184 for water |
 
