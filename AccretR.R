@@ -51,6 +51,37 @@ AccretR_body_presets <- list(
   "TelluricWorld" = list(growth_track = function(mass_ratio) 1.0000*mass_ratio^0.274, termination_radius_m = Earth_radius_m*2)  # 0.05 % water, M/M_Earth = 1 to 10.
 )
 
+# One independent L'Ecuyer-CMRG random number stream per body, derived from `seed`. Because a stream belongs to a body and not to a worker, results do not depend on how many workers there are or which worker builds which body. Leaves the session's random number generator on L'Ecuyer-CMRG, so call it only where AccretR_session_restorer() will undo that.
+AccretR_body_streams <- function(seed, n){
+  RNGkind("L'Ecuyer-CMRG", "Inversion", "Rejection")
+  set.seed(seed)
+  streams <- vector("list", n)
+  stream <- .Random.seed
+  for (i in seq_len(n)) {
+    streams[[i]] <- stream
+    stream <- parallel::nextRNGStream(stream)
+  }
+  streams
+}
+
+# Record the session's random number generator state and registered foreach backend, and return a function that puts both back. foreach has no public way to read back or clear the registered backend, so this uses its internal registry (.foreachGlobals).
+AccretR_session_restorer <- function(){
+  old_kind <- RNGkind()
+  old_seed <- get0(".Random.seed", envir = globalenv(), inherits = FALSE)
+  registry <- get(".foreachGlobals", envir = asNamespace("foreach"))
+  old_backend <- as.list(registry, all.names = TRUE)
+  function(){
+    suppressWarnings(RNGkind(old_kind[1], old_kind[2], old_kind[3])) # R warns whenever the pre-3.6 "Rounding" sampler is selected
+    if (is.null(old_seed)) {
+      rm(list = intersect(".Random.seed", ls(globalenv(), all.names = TRUE)), envir = globalenv())
+    } else {
+      assign(".Random.seed", old_seed, envir = globalenv())
+    }
+    rm(list = ls(registry, all.names = TRUE), envir = registry)
+    list2env(old_backend, envir = registry)
+  }
+}
+
 # AccretR() builds a body particle-by-particle via Monte Carlo accretion, bootstrapping `bootstrap_n` full-body realizations to report summary statistics and histograms.
 #
 # Arguments:
@@ -59,7 +90,7 @@ AccretR_body_presets <- list(
 #                       Example (Europa built from CI + CM chondrites + comet 67P):
 #                         material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P))
 #   material_prob      Sampling probability for each entry of material_list (must be the same length as material_list; normalized automatically by sample()).
-#                       Example (Desch et al. 2018, ApJ, distance-based probabilities for the material_list above):
+#                       Example for the material_list above. Each probability is 1/(distance from Jupiter in AU)^2, as in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143. The CI and CM formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. The comet is assumed to form 15 to 30 AU from the Sun.
 #                         material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3))
 #   seed_radius_m      Starting ("seed") body radius in meters.
 #   T_nebula           Nebula/circumplanetary disk temperature in Kelvin, used by the Lunine & Stevenson (1982) surface temperature model.
@@ -70,6 +101,7 @@ AccretR_body_presets <- list(
 #   bootstrap_n        Number of full-body Monte Carlo realizations to run for statistics.
 #   cores              Number of parallel workers to use.
 #   out_file           Path to write a text summary of the result list. NULL (default) auto-names it from `body`; NA skips writing a file entirely.
+#   seed               Whole number that makes a run repeatable: the same seed and arguments give the same result for any number of `cores`. NULL (default) gives a different result every run. Random numbers in the arguments themselves, such as runif() inside material_prob, are drawn in the calling session. Call set.seed() before AccretR() to make those repeatable as well.
 AccretR <- function(body = "OceanWorld",
                      material_list = list(list("Ice", Water_ice), list("CI", CI_composition)),
                      material_prob = c(0.5, 0.5),
@@ -78,7 +110,8 @@ AccretR <- function(body = "OceanWorld",
                      particle_radius_fn = function(total_body_radius) runif(n = 1, min = 0.5, max = 1.5)*100000,
                      bootstrap_n = 100,
                      cores = max(1, parallel::detectCores() - 1),
-                     out_file = NULL){
+                     out_file = NULL,
+                     seed = NULL){
 
   # Load the package to parallelize
   library(foreach)
@@ -98,10 +131,23 @@ AccretR <- function(body = "OceanWorld",
   if (length(material_prob) != length(material_list)) {
     stop("material_prob must have the same length as material_list (", length(material_list), " entries).")
   }
+  if (!is.null(seed) && !(is.numeric(seed) && length(seed) == 1 && is.finite(seed) && seed == round(seed) && abs(seed) <= .Machine$integer.max)) {
+    stop("seed must be NULL or a single whole number.")
+  }
   body_preset <- AccretR_body_presets[[body]]
+
+  # Evaluate these arguments before touching the random number generator, so that an argument such as T_nebula = runif(1, 50, 150) draws from the user's own random numbers and not from those made for `seed`.
+  force(seed_radius_m)
+  force(T_nebula)
+  force(particle_radius_fn)
+
+  # Whether the run succeeds, fails or is interrupted, put the session back as it was and stop the workers.
+  restore_session <- AccretR_session_restorer()
+  on.exit(restore_session(), add = TRUE)
 
   # Number of workers/cores used for parallelization.
   cl <- makeCluster(cores)
+  on.exit(stopCluster(cl), add = TRUE, after = FALSE)
   registerDoParallel(cl)
   # Cluster workers start with empty environments, so the physical constants and
   # material compositions defined at the top of this script must be exported explicitly.
@@ -219,7 +265,11 @@ AccretR <- function(body = "OceanWorld",
   }
 
   # Number of full bodies to build for statistics. Repeat the main subroutine bootstrap_n times and output all results into a transposed dataframe.
-  Total_bootstrap_run <- foreach(i=1:bootstrap_n) %dopar% {AccretR_main_subroutine()}
+  body_streams <- if (is.null(seed)) NULL else AccretR_body_streams(seed, bootstrap_n)
+  Total_bootstrap_run <- foreach(i=1:bootstrap_n) %dopar% {
+    if (!is.null(body_streams)) assign(".Random.seed", body_streams[[i]], envir = globalenv())
+    AccretR_main_subroutine()
+  }
   Total_bootstrap_run_frame <- as.data.frame((Total_bootstrap_run))
 
   # Output medians and standard deviations of the data gathered in the data frame
@@ -514,18 +564,15 @@ AccretR <- function(body = "OceanWorld",
   AccretR_composition_result_plot <<- multiplot(H_wt_perc_all_runs_plot, C_wt_perc_all_runs_plot, Mg_wt_perc_all_runs_plot, Al_wt_perc_all_runs_plot, Si_wt_perc_all_runs_plot, S_wt_perc_all_runs_plot, Ca_wt_perc_all_runs_plot, Fe_wt_perc_all_runs_plot, O_wt_perc_all_runs_plot, Na_wt_perc_all_runs_plot, K_wt_perc_all_runs_plot, Cl_wt_perc_all_runs_plot, N_wt_perc_all_runs_plot,Max_water_wt_perc_all_runs_plot, cols=3)
   ggsave("AccretR_composition_result_plot.png", plot = AccretR_composition_result_plot, width = 14, height = 16, dpi = 300)
 
-  # Free up the cores in the cluster
-  stopCluster(cl)
-
   # Return results
   AccretR_result <<- (list("Median H wt. %" = H_wt_perc_median, "Mean H wt. %" = H_wt_perc_mean, "Standard deviation H wt. %" = H_wt_perc_sd, "Median C wt. %" = C_wt_perc_median, "Mean C wt. %" = C_wt_perc_mean, "Standard deviation C wt. %" = C_wt_perc_sd, "Median Mg wt. %" = Mg_wt_perc_median, "Mean Mg wt. %" = Mg_wt_perc_mean, "Standard deviation Mg wt. %" = Mg_wt_perc_sd, "Median Al wt. %" = Al_wt_perc_median, "Mean Al wt. %" = Al_wt_perc_mean, "Standard deviation Al wt. %" = Al_wt_perc_sd, "Median Si wt. %" = Si_wt_perc_median, "Mean Si wt. %" = Si_wt_perc_mean, "Standard deviation Si wt. %" = Si_wt_perc_sd, "Median S wt. %" = S_wt_perc_median, "Mean S wt. %" = S_wt_perc_mean, "Standard deviation S wt. %" = S_wt_perc_sd, "Median Ca wt. %" = Ca_wt_perc_median, "Mean Ca wt. %" = Ca_wt_perc_mean, "Standard deviation Ca wt. %" = Ca_wt_perc_sd, "Median Fe wt. %" = Fe_wt_perc_median, "Mean Fe wt. %" = Fe_wt_perc_mean, "Standard deviation Fe wt. %" = Fe_wt_perc_sd, "Median O wt. %" = O_wt_perc_median, "Mean O wt. %" = O_wt_perc_mean, "Standard deviation O wt. %" = O_wt_perc_sd, "Median Na wt. %" = Na_wt_perc_median, "Mean Na wt. %" = Na_wt_perc_mean, "Standard deviation Na wt. %" = Na_wt_perc_sd, "Median K wt. %" = K_wt_perc_median, "Mean K wt. %" = K_wt_perc_mean, "Standard deviation K wt. %" = K_wt_perc_sd, "Median Cl wt. %" = Cl_wt_perc_median, "Mean Cl wt. %" = Cl_wt_perc_mean, "Standard deviation Cl wt. %" = Cl_wt_perc_sd, "Median N wt. %" = N_wt_perc_median, "Mean N wt. %" = N_wt_perc_mean, "Standard deviation N wt. %" = N_wt_perc_sd, "Median maximum H2O wt. %" = Max_water_wt_perc_median, "Mean maximum H2O wt. %" = Max_water_wt_perc_mean, "Standard deviation maximum H2O wt. %" = Max_water_wt_perc_sd, "Median number of particles" = N_particles_median, "Mean number of particles" = N_particles_mean, "Standard deviation number of particles" = N_particles_sd, "Median total body radius (m)" = Total_body_radius_median, "Mean total body radius (m)" = Total_body_radius_mean, "Standard deviation total body radius (m)" = Total_body_radius_sd, "Median total body mass (kg)" = Total_body_mass_median, "Mean total body mass (kg)" = Total_body_mass_mean, "Standard deviation total body mass (kg)" = Total_body_mass_sd, "Median body bulk density" = Total_body_density_median, "Mean body bulk density" = Total_body_density_mean, "Standard deviation body bulk density" = Total_body_density_sd, "Median accretion energy (J)" = Accretion_energy_median, "Mean accretion energy (J)" = Accretion_energy_mean, "Standard deviation accretion energy (J)" = Accretion_energy_sd, "Median temperature difference at body surface over accretion disk temperature (K)" = Temperature_diff_median, "Mean temperature difference at body surface over accretion disk temperature (K)" = Temperature_diff_mean, "Standard deviation temperature difference at body surface over accretion disk temperature (K)" = Temperature_diff_sd, "Median surface temperature with evaorative cooling (K)" = Temperature_LS1982_median, "Mean surface temperature with evaorative cooling (K)" = Temperature_LS1982_mean, "Standard deviation surface temperature with evaorative cooling (K)" = Temperature_LS1982_sd, "Workers used" = Workers_used, "Elapsed time" = proc.time()-time_stamp))
 
-  # Write the results to the output file (auto-named from `body` unless out_file is given; pass out_file = NA to skip writing a file), then free up the print out sink.
+  # Write the results to the output file (auto-named from `body` unless out_file is given; pass out_file = NA to skip writing a file). The print out sink is freed on exit.
   if (is.null(out_file)) out_file <- paste0("AccretR_output_", body, ".txt")
   if (!identical(out_file, NA)) {
     sink(out_file)
+    on.exit(sink(), add = TRUE, after = FALSE)
     print(AccretR_result)
-    sink()
   }
 
   return(AccretR_result)

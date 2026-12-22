@@ -1,0 +1,22 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04 # R 4.3.3, the version the reference results were made with
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install R and packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-foreach r-cran-iterators r-cran-doparallel r-cran-plyr r-cran-ggplot2 r-cran-scales r-cran-testthat
+      - name: Run the tests
+        run: Rscript tests/testthat.R
