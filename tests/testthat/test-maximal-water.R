@@ -19,3 +19,10 @@ test_that("a body of pure comet 67P is limited by oxygen", {
   # The 67P column adds up to 100.001 wt. %, and AccretR() normalizes it.
   expect_equal(result[["Mean maximum H2O wt. %"]], 45.774, tolerance = 1e-4)
 })
+
+test_that("the surface temperature uses the oxygen limit", {
+  result <- run_accretr(body = "Europa", material_list = list(list("Comet", Comet_67P)), material_prob = 1,
+                        particle_radius_fn = embryos_100km, bootstrap_n = 2, cores = 2, seed = 1)
+  # By hand for 4.799e22 kg and 1560.8 km: 30 K + 1026 K from impacts - 37 K from melting - 247 K from vaporization. With hydrogen alone it would be 431 K.
+  expect_equal(result[["Mean surface temperature, upper limit without radiation (K)"]], 772.2, tolerance = 0.005)
+})
