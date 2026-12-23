@@ -13,9 +13,9 @@ test_that("melting and vaporization do not cool the surface below their own temp
   expect_equal(europa_temperature(4300, 0.5, T_nebula = 40), 273.15, tolerance = 1e-5)
 })
 
-test_that("the surface temperature of a CM Europa does not depend on particle size", {
+test_that("the surface temperature of a Europa made of the v2.0.0 CM composition does not depend on particle size", {
   temperature <- vapply(c(100e3, 30e3), function(particle_radius_m) {
-    result <- run_accretr(body = "Europa", material_list = list(list("CM", CM_composition)), material_prob = 1,
+    result <- run_accretr(body = "Europa", material_list = list(list("CM", v2_materials$CM_composition)), material_prob = 1,
                           particle_radius_fn = eval(bquote(function(r) runif(1, 0.99, 1.01)*.(particle_radius_m))), bootstrap_n = 2, cores = 2, seed = 1)
     result[["Mean surface temperature, upper limit without radiation (K)"]]
   }, numeric(1))

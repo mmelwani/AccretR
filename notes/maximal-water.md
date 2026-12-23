@@ -27,6 +27,8 @@ W, H and O are in wt. % of the whole body. The molar masses are M(H) = 1.00794, 
 | Comet 67P | 100.83 | 45.77 | 45.77 |
 | Water ice | 100.01 | 100.00 | 100.00 |
 
+The chondrite rows use the compositions of v2.0.0. The values for the current compositions are in `chondrite-compositions.md`.
+
 Oxygen sets the limit only for comet 67P and, by 0.01 wt. %, for pure ice. No quantity in the seven v2.0.0 reference cases changes, including the 2021 Europa recipe. The surface temperature uses the same water content, so it also changes for bodies limited by oxygen.
 
 ## Measured results

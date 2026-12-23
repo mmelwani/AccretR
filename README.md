@@ -37,7 +37,7 @@ result <- AccretR(body = "Europa",
 result <- AccretR(recipe = "Europa2021", bootstrap_n = 300)
 ```
 
-The two Europa examples are different models. The recipe `"Europa2021"` reproduces the published maximal water of 3.5 ± 0.6 wt. %. The mix of CI, CM and comet leaves out CV, CO, CK and CR chondrites, which contain less hydrogen, so it gives about 12.8 wt. %.
+The two Europa examples are different models. The recipe `"Europa2021"` uses the chondrite compositions of the 2021 model and reproduces its published maximal water of 3.5 ± 0.6 wt. %. With the current default compositions, the same seven-material mix gives 3.46 ± 0.50 wt. %. The mix of CI, CM and comet leaves out CV, CO, CK and CR chondrites, which contain less hydrogen, so it gives about 10.6 wt. %.
 
 `AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
 
@@ -66,8 +66,10 @@ Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob
 
 `AccretR_materials.csv` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 13 elements, density and heat capacity.
 
-- The sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
-- A blank uncertainty is unknown. AccretR does not use the uncertainties yet.
+- The chondrite compositions are from Lodders et al. (2025) for CI and Lodders (2021) for the others, scaled to 100 wt. % over the 13 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
+- The rows whose material ends in `_2021` are the chondrite compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.
+- The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
+- A blank uncertainty is unknown. Only CI elements have uncertainties, and AccretR does not use them yet.
 
 `source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory.
 

@@ -1,7 +1,7 @@
-# Expected values are the hand calculations in notes/maximal-water.md.
+# Expected values are the hand calculations in notes/chondrite-compositions.md for chondrites, and in notes/maximal-water.md for the comet and ice.
 materials <- list(CI = CI_composition, CM = CM_composition, CV = CV_composition, CO = CO_composition,
                   CK = CK_composition, CR = CR_composition, Comet = Comet_67P, Ice = Water_ice)
-expected <- c(CI = 17.927, CM = 12.761, CV = 2.565, CO = 0.634, CK = 2.547, CR = 2.851, Comet = 45.774, Ice = 99.999)
+expected <- c(CI = 16.836, CM = 10.491, CV = 2.556, CO = 0.912, CK = 2.547, CR = 3.834, Comet = 45.774, Ice = 99.999)
 
 test_that("maximal water is limited by the scarcer of hydrogen and oxygen", {
   water <- vapply(materials, function(m) AccretR_maximal_water(m[1], m[9]), numeric(1))

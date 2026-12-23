@@ -4,8 +4,25 @@
 # The limits below are four standard errors of the difference between two 300-body runs, fixed before this test was first run:
 #   mean:               4*0.63*sqrt(2/300) = 0.21
 #   standard deviation: 4*0.63*sqrt(2/600) = 0.15
+recipe_2021 <- run_accretr(recipe = "Europa2021", bootstrap_n = 300, cores = 2, seed = 2021)
+
 test_that("the 2021 Europa recipe gives the published maximal water", {
-  result <- run_accretr(recipe = "Europa2021", bootstrap_n = 300, cores = 2, seed = 2021)
-  expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 3.57), 0.21)
-  expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - 0.63), 0.15)
+  expect_lt(abs(recipe_2021[["Mean maximum H2O wt. %"]] - 3.57), 0.21)
+  expect_lt(abs(recipe_2021[["Standard deviation maximum H2O wt. %"]] - 0.63), 0.15)
+})
+
+test_that("the 2021 Europa recipe keeps the compositions and result it had before the defaults changed", {
+  materials <- lapply(AccretR_recipes$Europa2021$material_list, `[[`, 2)
+  expect_identical(materials, lapply(europa_2021_recipe()$material_list, `[[`, 2))
+  expect_equal(round(recipe_2021[["Mean maximum H2O wt. %"]], 2), 3.55)
+  expect_equal(round(recipe_2021[["Standard deviation maximum H2O wt. %"]], 2), 0.62)
+})
+
+test_that("the default compositions change the water of the 2021 mix as calculated by hand", {
+  # The change of -0.098 and its limit are from notes/chondrite-compositions.md. The same seed accretes the same particles in both runs.
+  default_mix <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition), list("Comet", Comet_67P),
+                      list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition))
+  result <- run_accretr(recipe = "Europa2021", material_list = default_mix, bootstrap_n = 300, cores = 2, seed = 2021)
+  change <- result[["Mean maximum H2O wt. %"]] - recipe_2021[["Mean maximum H2O wt. %"]]
+  expect_lt(abs(change + 0.098), 0.035)
 })
