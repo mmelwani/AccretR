@@ -35,7 +35,7 @@ The ratios are the bulk ice and dust columns of Table 3 in Rubin et al. (2019). 
 - Bardyn et al. (2017) detected hydrogen and sulfur in the dust but did not quantify them. The paper assumes H/C = 1, and S/Fe = 0.5 as in chondrites. Table 3 of Rubin et al. (2019) leaves dust sulfur blank, so the S/Fe of Bardyn et al. (2017) fills the gap.
 - The density is 537.8 ± 0.6 kg/m³, from Pätzold et al. (2019) as cited in [Choukroun et al. (2020)](https://doi.org/10.1007/s11214-020-00662-1), rounded to 538. It is the density of the whole porous nucleus, so both materials use it.
 - The heat capacity stays at the v2.0.0 value of 1000 J/(kg K).
-- Rubin et al. (2019) use ratios of 1 and 3 as examples. According to the review by Choukroun et al. (2020), most estimates for the nucleus are 3 or more. The review also states that firm limits cannot be set, and that a ratio of 1 cannot be excluded.
+- Rubin et al. (2019) use ratios of 1 and 3 as examples. According to the review by Choukroun et al. (2020), most estimates for the nucleus are 3 or more. The review also finds it difficult to set firm limits, and reports opposing views on whether the data support 3 or more. In the analysis of Pätzold et al. (2019), as cited there, values as low as 1 are not favored but cannot be excluded.
 
 ## Values
 
@@ -68,7 +68,7 @@ Each column adds up to 100.001 because of rounding.
 - **Dust hydrogen is assumed.** At a ratio of 3, dust supplies 45% of the hydrogen. The published range of H/O in the dust is 0.42 to 2.13. That range alone changes the maximal water of the pure comet from 37.3 to between 27.6 and 55.7 wt. %.
 - **The dust-to-ice ratio is uncertain.** A ratio of 7, the upper end of the range from Pätzold et al. (2019) as cited in Choukroun et al. (2020), gives 29.9 wt. % maximal water.
 - The other dust ratios are uncertain by a factor of about 2 or more. These uncertainties are not in `AccretR_materials.csv`, and AccretR does not use them.
-- The heat capacity is probably too high. Choukroun et al. (2020) list 540 J/(kg K) at 120 K for a dust-to-ice ratio of 2.
+- The heat capacity is a constant 1000 J/(kg K), which ignores its change with temperature and dust-to-ice ratio. Choukroun et al. (2020) list 540 J/(kg K) at 120 K for a dust-to-ice ratio of 2.
 
 ## Expected results, set before the code was written
 
