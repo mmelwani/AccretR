@@ -78,3 +78,15 @@ Each column adds up to 100.001 because of rounding.
 - The seven-material 2021 mix with the current compositions gives 3.391 wt. % by hand, which was 3.399 with the earlier comet. With one seed, the change from the recipe is 3.391 - 3.548 = -0.157, with the same limit of 0.037 as in `nickel-chromium-manganese-phosphorus.md`. Ni, Cr, Mn and P stay at 1.359, 0.355, 0.157 and 0.106 wt. %.
 - The README example of CI, CM and comet gives 10.33 wt. % by hand with a comet fraction in the middle of its range, which was 10.36.
 - The only warning for a mix of chondrites and comet names Ni.
+
+## Measured results
+
+These results are from R 4.3.3, for Europa with seed 2021 and 300 bodies (first two rows), or seed 1 and 30 bodies (last row). The last row uses one comet fraction drawn from the README range. All values are in wt. %.
+
+| Mix | Maximal water, earlier comet | Maximal water, current comet |
+|---|---|---|
+| Recipe `"Europa2021"` | 3.55 ± 0.62 | 3.55 ± 0.62, because the recipe keeps the earlier comet |
+| Same seven materials with the current compositions | 3.41 ± 0.49 | 3.40 ± 0.48 |
+| CI, CM and comet 67P, as in the README example | 10.34 ± 0.02 | 10.32 ± 0.01 |
+
+The maximal water of the seven-material mix changes by -0.150 from the recipe, within the limit of -0.157 ± 0.037. All seven v2.0.0 reference runs match.

@@ -20,10 +20,11 @@ test_that("the 2021 Europa recipe keeps the compositions and result it had befor
 })
 
 test_that("the default compositions change the water of the 2021 mix as calculated by hand", {
-  # The change of -0.149, its limit and the mean Ni, Cr, Mn and P are from notes/nickel-chromium-manganese-phosphorus.md. The same seed accretes the same particles in both runs.
+  # The change of -0.157 and its limit are from notes/comet-67p-composition.md. The same seed accretes the same particles in both runs.
   default_mix <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition), list("Comet", Comet_67P),
                       list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition))
-  expect_warning(result <- run_accretr(recipe = "Europa2021", material_list = default_mix, bootstrap_n = 300, cores = 2, seed = 2021), "Ni: no value for Comet")
+  # The comet lacks only Ni, so the warning has one line.
+  expect_warning(result <- run_accretr(recipe = "Europa2021", material_list = default_mix, bootstrap_n = 300, cores = 2, seed = 2021), "too high:\nNi: no value for Comet \\([0-9.]+% of the mass on average\\)$")
   change <- result[["Mean maximum H2O wt. %"]] - recipe_2021[["Mean maximum H2O wt. %"]]
-  expect_lt(abs(change + 0.149), 0.037)
+  expect_lt(abs(change + 0.157), 0.037)
 })

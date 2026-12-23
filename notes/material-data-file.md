@@ -10,7 +10,7 @@ The file has 120 rows, 15 for each material. The 15 quantities are the elements 
 
 | Column | Content |
 |---|---|
-| `material` | CI, CM, CV, Comet_67P, CO, CK, CR or Water_ice |
+| `material` | CI, CM, CV, Comet_67P, Comet_67P_ice_rich, CO, CK, CR or Water_ice |
 | `quantity` | Element symbol, `density` or `heat_capacity` |
 | `value`, `unit` | The number used by the code, and its unit |
 | `uncertainty` | In the same unit as the value, blank if unknown |
@@ -20,7 +20,7 @@ The file has 120 rows, 15 for each material. The 15 quantities are the elements 
 
 - The sources are copied from the comment above the compositions in v2.0.0. They have not been checked against the papers.
 - The comment names no source for water ice, so its 15 rows say "not confirmed".
-- The comment gives four papers for the composition of comet 67P, but does not say which element comes from which paper. All 13 element rows therefore list the four papers.
+- The comment gives four papers for the v2.0.0 composition of comet 67P, now stored as `Comet_67P_2021`, but does not say which element comes from which paper. All 13 element rows of that composition therefore list the four papers.
 - The comment gives no uncertainties, so all 120 are blank.
 
 ## Limits

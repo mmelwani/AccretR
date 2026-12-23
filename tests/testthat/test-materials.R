@@ -24,12 +24,12 @@ copy_of_code <- function(data_lines = NULL) {
 loaded_materials <- mget(names(v2_materials), envir = globalenv())
 chondrites <- c("CI", "CM", "CV", "CO", "CK", "CR")
 
-test_that("the 2021 chondrites, comet 67P and water ice are identical to v2.0.0", {
+test_that("the 2021 chondrites, 2021 comet and water ice are identical to v2.0.0", {
   for (name in chondrites) {
     expect_identical(AccretR_material(data_file, paste0(name, "_2021")), c(v2_materials[[paste0(name, "_composition")]], rep(NA, 4)), info = name)
   }
-  # Comet 67P has no value for Ni, Cr, Mn and P yet, and ice contains none.
-  expect_identical(Comet_67P, c(v2_materials$Comet_67P, rep(NA, 4)))
+  # Ice contains no Ni, Cr, Mn or P.
+  expect_identical(AccretR_material(data_file, "Comet_67P_2021"), c(v2_materials$Comet_67P, rep(NA, 4)))
   expect_identical(Water_ice, c(v2_materials$Water_ice, rep(0, 4)))
 })
 
@@ -56,6 +56,20 @@ test_that("the default chondrites match the published tables, scaled to 100 wt. 
   expect_equal(data_file$uncertainty[data_file$material == "CI"], c(round(100*CI_sd/sum(published$CI), 3), NA, NA, round(100*c(300, 116, 153, 89)/sum(published$CI), 3)), tolerance = 1e-9)
 })
 
+test_that("comet 67P matches the published ratios of dust and ice", {
+  # Atoms per O atom from Rubin et al. (2019), Table 3. Dust sulfur is half of dust iron, as assumed by Bardyn et al. (2017).
+  #                   H,     C,      Mg,     Al,      Si,    S,        Ca,    Fe,     O, Na,     K,       Cl,      N,       Cr,      Mn,      P
+  atomic_weight <- c(1.008, 12.011, 24.305, 26.982,  28.085, 32.06,    40.078, 55.845, 15.999, 22.990, 39.098, 35.45, 14.007, 51.996, 54.938, 30.974)
+  ice <- c(          1.75,  0.0829, 0,      0,       0,     0.0155,   0,     0,      1, 0,      0,       1.19e-4, 0.00851, 0,       0,       0.92e-4)
+  dust <- c(         0.99,  1,      0.0211, 0.00321, 0.184, 0.0526/2, 0.001, 0.0526, 1, 0.0147, 3.89e-4, 0,       0.0347,  4.89e-4, 7.89e-4, 0)
+  weight_percent <- function(atoms) 100*atoms*atomic_weight/sum(atoms*atomic_weight)
+  comet <- function(dust_to_ice) (dust_to_ice*weight_percent(dust) + weight_percent(ice))/(1 + dust_to_ice)
+  elements <- c(1:13, 17:19)
+  expect_lt(max(abs(Comet_67P[elements] - comet(3))), 0.00051)
+  expect_lt(max(abs(Comet_67P_ice_rich[elements] - comet(1))), 0.00051)
+  for (material in list(Comet_67P, Comet_67P_ice_rich)) expect_identical(material[14:16], c(538, 1000, NA))
+})
+
 test_that("chondrite densities and heat capacities are those of v2.0.0", {
   for (name in paste0(chondrites, "_composition")) expect_identical(loaded_materials[[name]][14:15], v2_materials[[name]][14:15], info = name)
 })
@@ -63,13 +77,13 @@ test_that("chondrite densities and heat capacities are those of v2.0.0", {
 test_that("the elements of each material add up to 100 wt. %", {
   elements <- data_file[data_file$unit == "wt. %", ]
   totals <- tapply(elements$value, elements$material, sum, na.rm = TRUE)
-  expect_length(totals, 14)
+  expect_length(totals, 16)
   expect_lt(max(abs(totals - 100)), 0.01)
 })
 
 test_that("every row has a source, and an uncertainty is blank or positive", {
   expect_named(data_file, c("material", "quantity", "value", "unit", "uncertainty", "source"))
-  expect_identical(nrow(data_file), 242L)
+  expect_identical(nrow(data_file), 276L)
   expect_true(all(nzchar(data_file$source)))
   expect_true(all(is.na(data_file$uncertainty) | data_file$uncertainty > 0))
 })
@@ -138,7 +152,7 @@ test_that("a file saved by Excel as CSV UTF-8 reads the same", {
   writeBin(c(as.raw(c(0xef, 0xbb, 0xbf)), charToRaw(text)), excel_file)
   excel <- AccretR_read_materials(excel_file)
   expect_identical(excel, data_file)
-  expect_identical(excel$source[excel$material == "Comet_67P" & excel$quantity == "density"], "P\u00e4tzold et al. (2016)")
+  expect_identical(excel$source[excel$material == "Comet_67P" & excel$quantity == "density"], "P\u00e4tzold et al. (2019), as cited in Choukroun et al. (2020)")
 
   folder <- copy_of_code()
   file.copy(excel_file, file.path(folder, "AccretR_materials.csv"))
