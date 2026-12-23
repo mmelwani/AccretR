@@ -19,3 +19,17 @@ test_that("every histogram appears in the saved figures", {
   expect_true(all(dark_share("AccretR_body_result_plot.png", 3, 2) > 0.01))
   expect_true(all(dark_share("AccretR_composition_result_plot.png", 6, 3) > 0.01)) # 13 elements, Ni, Cr, Mn, P and water
 })
+
+test_that("each saved histogram shows the quantity in its name", {
+  # The mix needs materials with different elements, so that a swap of two quantities changes the mean.
+  result <- quick_run(cores = 1, seed = 1)
+  quantities <- c(setNames(paste(AccretR_main_elements, "wt. %"), paste0(AccretR_main_elements, "_wt_perc")),
+                  Max_water_wt_perc = "maximum H2O wt. %", N_particles = "number of particles", Total_body_radius = "total body radius (m)",
+                  Total_body_mass = "total body mass (kg)", Total_body_density = "body bulk density", Accretion_energy = "accretion energy (J)",
+                  Temperature_LS1982 = "surface temperature, upper limit without radiation (K)")
+  for (name in names(quantities)) {
+    values <- get(paste0(name, "_all_runs_plot"), envir = globalenv())$data[[1]]
+    expect_length(values, 4)
+    expect_identical(mean(values), result[[paste("Mean", quantities[[name]])]], info = name)
+  }
+})
