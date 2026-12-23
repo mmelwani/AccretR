@@ -13,7 +13,7 @@ CI,K,0.054,wt. %,0.004,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over
 CI,Cl,0.071,wt. %,0.011,"Lodders and Fegley (2023), as listed in Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
 CI,N,0.196,wt. %,0.097,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
 CI,density,1570,kg/m^3,,Flynn et al. (2018)
-CI,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CI,heat_capacity,500,J/(kg K),,Assumed value
 CI,Ni,1.114,wt. %,0.030,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
 CI,Cr,0.261,wt. %,0.012,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
 CI,Mn,0.193,wt. %,0.015,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
@@ -32,7 +32,7 @@ CM,K,0.041,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements
 CM,Cl,0.019,wt. %,,"Clay et al. (2017), scaled to 100 wt. % over 17 elements"
 CM,N,0.112,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CM,density,2270,kg/m^3,,Flynn et al. (2018)
-CM,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CM,heat_capacity,500,J/(kg K),,"Approximated from 475 to 595 J/(kg K), the averages over 77 to 300 K of the fits in Opeil et al. (2020), Table 3"
 CM,Ni,1.252,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CM,Cr,0.310,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CM,Mn,0.170,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
@@ -51,7 +51,7 @@ CV,K,0.031,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements
 CV,Cl,0.028,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CV,N,0.026,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CV,density,2970,kg/m^3,,Flynn et al. (2018)
-CV,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CV,heat_capacity,500,J/(kg K),,"Rounded from 511 ± 26 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c"
 CV,Ni,1.403,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CV,Cr,0.361,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CV,Mn,0.147,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
@@ -108,7 +108,7 @@ CO,K,0.036,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements
 CO,Cl,0.029,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CO,N,0.037,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CO,density,3100,kg/m^3,,Flynn et al. (2018)
-CO,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CO,heat_capacity,500,J/(kg K),,"Rounded from 501 ± 12 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c"
 CO,Ni,1.413,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CO,Cr,0.356,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CO,Mn,0.164,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
@@ -127,7 +127,7 @@ CK,K,0.035,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements
 CK,Cl,0.023,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CK,N,0.006,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CK,density,2900,kg/m^3,,Flynn et al. (2018)
-CK,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CK,heat_capacity,500,J/(kg K),,"Opeil et al. (2010), Table 2, assumed value at 200 K"
 CK,Ni,1.325,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CK,Cr,0.363,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CK,Mn,0.145,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
@@ -146,7 +146,7 @@ CR,K,0.031,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements
 CR,Cl,0.007,wt. %,,"Clay et al. (2017), scaled to 100 wt. % over 17 elements"
 CR,N,0.060,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CR,density,3110,kg/m^3,,Flynn et al. (2018)
-CR,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
+CR,heat_capacity,500,J/(kg K),,"Rounded from 535 ± 12 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c"
 CR,Ni,1.362,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CR,Cr,0.365,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
 CR,Mn,0.173,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
