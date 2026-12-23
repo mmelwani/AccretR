@@ -33,3 +33,12 @@ test_that("each saved histogram shows the quantity in its name", {
     expect_identical(mean(values), result[[paste("Mean", quantities[[name]])]], info = name)
   }
 })
+
+test_that("axis labels show the difference between ticks", {
+  # With three digits, the first three radii would all read 1.56e+06.
+  expect_identical(AccretR_axis_labels(c(NA, 1560800, 1560825, 1560850)), c(NA, "1560800", "1560825", "1560850"))
+  expect_identical(AccretR_axis_labels(c(1560800, 1560802.5)), c("1560800.0", "1560802.5"))
+  expect_identical(AccretR_axis_labels(c(250, 300, 350)), c("250", "300", "350"))
+  expect_identical(AccretR_axis_labels(c(4.79919e22, 4.79922e22)), c("4.79919e+22", "4.79922e+22"))
+  expect_identical(AccretR_axis_labels(1560802), "1560802") # one tick
+})
