@@ -1,6 +1,8 @@
 # Compositions of Ryugu and Bennu
 
-The asteroids Ryugu and Bennu are added as the materials `Ryugu` and `Bennu`. Their compositions come from analyses of the samples returned by the spacecraft Hayabusa2 and OSIRIS-REx. No other material changes.
+The spacecraft Hayabusa2 and OSIRIS-REx brought samples of the asteroids Ryugu and Bennu to Earth. Both resemble CI chondrites, the meteorites with the most hydrogen among the chondrites in AccretR, but contain about half as much hydrogen. One reason is that CI chondrites have taken up water from the air on Earth (Yurimoto et al. 2026). Exposure of the asteroids to space may also contribute (Wang et al. 2027). The difference changes the water content of a modeled body: the maximal water is 16.6 wt. % for pure CI, 9.3 for pure Ryugu and 8.2 for pure Bennu.
+
+AccretR provides the two compositions as the materials `Ryugu` and `Bennu`.
 
 ## Equation
 
