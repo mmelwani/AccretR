@@ -1,6 +1,8 @@
 materials_file <- normalizePath(test_path("..", "..", "AccretR_materials.csv"))
 script_file <- normalizePath(test_path("..", "..", "AccretR.R"))
 data_file <- AccretR_read_materials(materials_file)
+# The names of v2.0.0, with the two current comets in place of Comet_67P.
+material_names <- c(setdiff(names(v2_materials), "Comet_67P"), "Comet_67P_ice_rich", "Comet_67P_dust_rich")
 
 # Source a script from another working directory, and return the materials it defines.
 source_from <- function(folder, script, ...) {
@@ -8,7 +10,7 @@ source_from <- function(folder, script, ...) {
   on.exit(setwd(old_dir))
   loaded <- new.env(parent = globalenv())
   source(script, local = loaded, ...)
-  mget(names(v2_materials), envir = loaded)
+  mget(material_names, envir = loaded)
 }
 
 # A folder with a copy of AccretR.R, and of the data file if there are lines for it.
@@ -21,7 +23,7 @@ copy_of_code <- function(data_lines = NULL) {
 }
 
 # The materials that helper-accretr.R loaded.
-loaded_materials <- mget(names(v2_materials), envir = globalenv())
+loaded_materials <- mget(material_names, envir = globalenv())
 chondrites <- c("CI", "CM", "CV", "CO", "CK", "CR")
 
 test_that("the 2021 chondrites, 2021 comet and water ice are identical to v2.0.0", {
@@ -31,6 +33,11 @@ test_that("the 2021 chondrites, 2021 comet and water ice are identical to v2.0.0
   # Ice contains no Ni, Cr, Mn or P.
   expect_identical(AccretR_material(data_file, "Comet_67P_2021"), c(v2_materials$Comet_67P, rep(NA, 4)))
   expect_identical(Water_ice, c(v2_materials$Water_ice, rep(0, 4)))
+})
+
+test_that("the v2.0.0 name of comet 67P is gone, so an old script stops with an error", {
+  expect_false(exists("Comet_67P"))
+  expect_error(AccretR_material(data_file, "Comet_67P"))
 })
 
 test_that("the default chondrites match the published tables, scaled to 100 wt. % over 17 elements", {
@@ -65,9 +72,9 @@ test_that("comet 67P matches the published ratios of dust and ice", {
   weight_percent <- function(atoms) 100*atoms*atomic_weight/sum(atoms*atomic_weight)
   comet <- function(dust_to_ice) (dust_to_ice*weight_percent(dust) + weight_percent(ice))/(1 + dust_to_ice)
   elements <- c(1:13, 17:19)
-  expect_lt(max(abs(Comet_67P[elements] - comet(3))), 0.00051)
+  expect_lt(max(abs(Comet_67P_ice_rich[elements] - comet(3))), 0.00051)
   expect_lt(max(abs(Comet_67P_dust_rich[elements] - comet(7))), 0.00051)
-  for (material in list(Comet_67P, Comet_67P_dust_rich)) expect_identical(material[14:16], c(538, 1000, NA))
+  for (material in list(Comet_67P_ice_rich, Comet_67P_dust_rich)) expect_identical(material[14:16], c(538, 1000, NA))
 })
 
 test_that("chondrite densities and heat capacities are those of v2.0.0", {
@@ -152,7 +159,7 @@ test_that("a file saved by Excel as CSV UTF-8 reads the same", {
   writeBin(c(as.raw(c(0xef, 0xbb, 0xbf)), charToRaw(text)), excel_file)
   excel <- AccretR_read_materials(excel_file)
   expect_identical(excel, data_file)
-  expect_identical(excel$source[excel$material == "Comet_67P" & excel$quantity == "density"], "P\u00e4tzold et al. (2019), Table 1, before perihelion")
+  expect_identical(excel$source[excel$material == "Comet_67P_ice_rich" & excel$quantity == "density"], "P\u00e4tzold et al. (2019), Table 1, before perihelion")
 
   folder <- copy_of_code()
   file.copy(excel_file, file.path(folder, "AccretR_materials.csv"))

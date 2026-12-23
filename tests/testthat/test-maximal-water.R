@@ -1,8 +1,8 @@
 # Expected values are the hand calculations in notes/nickel-chromium-manganese-phosphorus.md for chondrites, in notes/comet-67p-composition.md for the current comets, and in notes/maximal-water.md for the 2021 comet and ice.
 materials <- list(CI = CI_composition, CM = CM_composition, CV = CV_composition, CO = CO_composition,
-                  CK = CK_composition, CR = CR_composition, Comet = Comet_67P, Comet_dust_rich = Comet_67P_dust_rich,
+                  CK = CK_composition, CR = CR_composition, Comet_ice_rich = Comet_67P_ice_rich, Comet_dust_rich = Comet_67P_dust_rich,
                   Comet_2021 = v2_materials$Comet_67P, Ice = Water_ice)
-expected <- c(CI = 16.559, CM = 10.295, CV = 2.511, CO = 0.894, CK = 2.547, CR = 3.762, Comet = 37.265, Comet_dust_rich = 29.920, Comet_2021 = 45.774, Ice = 99.999)
+expected <- c(CI = 16.559, CM = 10.295, CV = 2.511, CO = 0.894, CK = 2.547, CR = 3.762, Comet_ice_rich = 37.265, Comet_dust_rich = 29.920, Comet_2021 = 45.774, Ice = 99.999)
 
 test_that("maximal water is limited by the scarcer of hydrogen and oxygen", {
   water <- vapply(materials, function(m) AccretR_maximal_water(m[1], m[9]), numeric(1))
@@ -22,7 +22,7 @@ test_that("a body of the pure 2021 comet is limited by oxygen", {
 })
 
 test_that("a body of pure comet 67P is limited by hydrogen", {
-  for (name in c("Comet", "Comet_dust_rich")) {
+  for (name in c("Comet_ice_rich", "Comet_dust_rich")) {
     result <- run_accretr(body = "Enceladus", material_list = list(list(name, materials[[name]])), material_prob = 1,
                           particle_radius_fn = runaway_growth, bootstrap_n = 4, cores = 2, seed = 1)
     expect_equal(result[["Mean maximum H2O wt. %"]], expected[[name]], tolerance = 1e-4, info = name)

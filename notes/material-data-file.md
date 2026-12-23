@@ -10,7 +10,7 @@ The file has 120 rows, 15 for each material. The 15 quantities are the elements 
 
 | Column | Content |
 |---|---|
-| `material` | CI, CM, CV, Comet_67P, CO, CK, CR or Water_ice |
+| `material` | CI, CM, CV, Comet_67P (now `Comet_67P_2021`), CO, CK, CR or Water_ice |
 | `quantity` | Element symbol, `density` or `heat_capacity` |
 | `value`, `unit` | The number used by the code, and its unit |
 | `uncertainty` | In the same unit as the value, blank if unknown |
