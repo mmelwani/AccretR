@@ -25,3 +25,11 @@ The sum of the 17 masses is taken in the same order as before, because a differe
 ## Limits
 
 Material values used to pass through text with 15 significant digits. They no longer do, so a value given with more digits, such as `100/3`, can change results in the last digits. No value in `AccretR_materials.csv` has more than 5 digits.
+
+## Measured results
+
+These results are from R 4.3.3.
+
+- The result lists before and after are identical in 12 cases: the seven reference cases, three mixes in which some materials lack elements, a run of one body, and the default OceanWorld mix with runaway growth. The warnings and the printed output files are the same as well.
+- Both PNG files are identical byte for byte in all 12 cases.
+- `AccretR.R` is shorter by 237 lines, from 727 to 490.
