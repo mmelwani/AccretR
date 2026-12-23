@@ -83,7 +83,7 @@ CI_composition <- AccretR_material(AccretR_materials, "CI")
 CM_composition <- AccretR_material(AccretR_materials, "CM")
 CV_composition <- AccretR_material(AccretR_materials, "CV")
 Comet_67P <- AccretR_material(AccretR_materials, "Comet_67P") # 3 parts dust to 1 part ice by mass
-Comet_67P_ice_rich <- AccretR_material(AccretR_materials, "Comet_67P_ice_rich") # Equal masses of dust and ice
+Comet_67P_dust_rich <- AccretR_material(AccretR_materials, "Comet_67P_dust_rich") # 7 parts dust to 1 part ice by mass
 CO_composition <- AccretR_material(AccretR_materials, "CO")
 CK_composition <- AccretR_material(AccretR_materials, "CK")
 CR_composition <- AccretR_material(AccretR_materials, "CR")

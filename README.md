@@ -48,7 +48,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | Argument | Description | Default |
 |---|---|---|
 | `body` | Preset name: one of `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"`, `"TelluricWorld"`. Each preset sets both the growth track and the termination radius. | `"OceanWorld"` |
-| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P`, `Comet_67P_ice_rich`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
+| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P`, `Comet_67P_dust_rich`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
 | `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
 | `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
@@ -67,7 +67,7 @@ Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob
 `AccretR_materials.csv` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity.
 
 - The chondrite compositions are from Lodders et al. (2025) for CI and Lodders (2021) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
-- `Comet_67P` has 3 parts dust to 1 part ice by mass, and `Comet_67P_ice_rich` has equal masses. Both use the element ratios of Rubin et al. (2019). Their P and Cl are lower limits because the dust has no values, and the code does not warn about this. `notes/comet-67p-composition.md` gives the sources and limits.
+- `Comet_67P` has 3 parts dust to 1 part ice by mass, and `Comet_67P_dust_rich` has 7 parts dust to 1 part ice. Both use the element ratios of Rubin et al. (2019). Their P and Cl are lower limits because the dust has no values, and the code does not warn about this. `notes/comet-67p-composition.md` gives the sources and limits.
 - The rows whose material ends in `_2021` are the chondrite and comet compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.
 - The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
 - Ni, Cr, Mn and P may be missing, as Ni is for comet 67P and all four are for the `_2021` rows. Other values may not.

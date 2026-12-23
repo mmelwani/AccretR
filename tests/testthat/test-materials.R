@@ -66,8 +66,8 @@ test_that("comet 67P matches the published ratios of dust and ice", {
   comet <- function(dust_to_ice) (dust_to_ice*weight_percent(dust) + weight_percent(ice))/(1 + dust_to_ice)
   elements <- c(1:13, 17:19)
   expect_lt(max(abs(Comet_67P[elements] - comet(3))), 0.00051)
-  expect_lt(max(abs(Comet_67P_ice_rich[elements] - comet(1))), 0.00051)
-  for (material in list(Comet_67P, Comet_67P_ice_rich)) expect_identical(material[14:16], c(538, 1000, NA))
+  expect_lt(max(abs(Comet_67P_dust_rich[elements] - comet(7))), 0.00051)
+  for (material in list(Comet_67P, Comet_67P_dust_rich)) expect_identical(material[14:16], c(538, 1000, NA))
 })
 
 test_that("chondrite densities and heat capacities are those of v2.0.0", {
