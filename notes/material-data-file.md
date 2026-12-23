@@ -2,7 +2,7 @@
 
 The compositions, densities and heat capacities of the eight materials move from `AccretR.R` to `AccretR_materials.csv`. No value changes, and the change adds no equation.
 
-This note describes the file as first written. The chondrite compositions have changed since then, as described in `chondrite-compositions.md`.
+This note describes the file as first written. The chondrite compositions have changed since then, as described in `chondrite-compositions.md`, and Ni, Cr, Mn and P were added, as described in `nickel-chromium-manganese-phosphorus.md`.
 
 ## Format
 

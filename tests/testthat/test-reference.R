@@ -9,6 +9,10 @@ changed_on_purpose <- c(
 )
 
 added_on_purpose <- paste(statistics, "surface temperature, upper limit without radiation (K)")
+# Added in notes/nickel-chromium-manganese-phosphorus.md. The v2.0.0 materials have no value for these elements, so the results must be NA.
+optional_elements <- c("Ni", "Cr", "Mn", "P")
+no_value_in_v2 <- paste(rep(statistics, 4), rep(optional_elements, each = 3), "wt. %")
+share_in_v2 <- paste("Mean mass share without", optional_elements, "value (%)")
 
 test_that("every reference case has saved v2.0.0 results", {
   expect_setequal(unique(reference$case), names(reference_cases()))
@@ -20,8 +24,10 @@ for (case_name in names(reference_cases())) {
     result <- run_case(reference_cases()[[case_name]], cores = 2)
     expect_true(all(changed_on_purpose %in% saved$quantity))
     expect_true(all(added_on_purpose %in% names(result)))
+    expect_true(all(is.na(result[no_value_in_v2])))
+    expect_equal(unname(result[share_in_v2]), rep(100, 4))
     saved <- saved[!saved$quantity %in% changed_on_purpose, ]
-    result <- result[!names(result) %in% c(changed_on_purpose, added_on_purpose)]
+    result <- result[!names(result) %in% c(changed_on_purpose, added_on_purpose, no_value_in_v2, share_in_v2)]
     expect_named(result, saved$quantity)
     # Each value is checked by itself, because expect_equal() on the whole vector would let body mass (1e22 kg) hide every other error.
     # 1e-9 allows for rounding differences between machines and nothing more.

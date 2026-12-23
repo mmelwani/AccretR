@@ -13,16 +13,17 @@ test_that("the 2021 Europa recipe gives the published maximal water", {
 
 test_that("the 2021 Europa recipe keeps the compositions and result it had before the defaults changed", {
   materials <- lapply(AccretR_recipes$Europa2021$material_list, `[[`, 2)
-  expect_identical(materials, lapply(europa_2021_recipe()$material_list, `[[`, 2))
+  expect_identical(lapply(materials, head, 15), lapply(europa_2021_recipe()$material_list, `[[`, 2))
+  expect_true(all(is.na(recipe_2021[paste("Mean", c("Ni", "Cr", "Mn", "P"), "wt. %")])))
   expect_equal(round(recipe_2021[["Mean maximum H2O wt. %"]], 2), 3.55)
   expect_equal(round(recipe_2021[["Standard deviation maximum H2O wt. %"]], 2), 0.62)
 })
 
 test_that("the default compositions change the water of the 2021 mix as calculated by hand", {
-  # The change of -0.098 and its limit are from notes/chondrite-compositions.md. The same seed accretes the same particles in both runs.
+  # The change of -0.149, its limit and the mean Ni, Cr, Mn and P are from notes/nickel-chromium-manganese-phosphorus.md. The same seed accretes the same particles in both runs.
   default_mix <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition), list("Comet", Comet_67P),
                       list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition))
-  result <- run_accretr(recipe = "Europa2021", material_list = default_mix, bootstrap_n = 300, cores = 2, seed = 2021)
+  expect_warning(result <- run_accretr(recipe = "Europa2021", material_list = default_mix, bootstrap_n = 300, cores = 2, seed = 2021), "Ni: no value for Comet")
   change <- result[["Mean maximum H2O wt. %"]] - recipe_2021[["Mean maximum H2O wt. %"]]
-  expect_lt(abs(change + 0.098), 0.035)
+  expect_lt(abs(change + 0.149), 0.037)
 })

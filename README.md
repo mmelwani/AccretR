@@ -2,7 +2,7 @@
 
 **Current release: v2.0.0 "Banana"**
 
-AccretR is a Monte Carlo code that calculates the mass, radius and bulk composition of a planetary body as it accretes along a specified growth track. Accretion can be orderly/hierarchical, runaway, or random. The model tracks the concentrations of H, C, N, O, Na, Mg, Al, Si, S, Cl, K, Ca, and Fe. It also calculates accretional heat, and the maximal water content, which is limited by the available H or O.
+AccretR is a Monte Carlo code that calculates the mass, radius and bulk composition of a planetary body as it accretes along a specified growth track. Accretion can be orderly/hierarchical, runaway, or random. The model tracks the concentrations of H, C, N, O, Na, Mg, Al, Si, P, S, Cl, K, Ca, Cr, Mn, Fe and Ni. It also calculates accretional heat, and the maximal water content, which is limited by the available H or O.
 
 The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from CI, CM, CR, CK, CO and CV carbonaceous chondrite meteorites, cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. Their compositions, densities and heat capacities are in `AccretR_materials.csv`.
 
@@ -37,7 +37,7 @@ result <- AccretR(body = "Europa",
 result <- AccretR(recipe = "Europa2021", bootstrap_n = 300)
 ```
 
-The two Europa examples are different models. The recipe `"Europa2021"` uses the chondrite compositions of the 2021 model and reproduces its published maximal water of 3.5 ± 0.6 wt. %. With the current default compositions, the same seven-material mix gives 3.46 ± 0.50 wt. %. The mix of CI, CM and comet leaves out CV, CO, CK and CR chondrites, which contain less hydrogen, so it gives about 10.6 wt. %.
+The two Europa examples are different models. The recipe `"Europa2021"` uses the chondrite compositions of the 2021 model and reproduces its published maximal water of 3.5 ± 0.6 wt. %. With the current default compositions, the same seven-material mix gives 3.41 ± 0.49 wt. %. The mix of CI, CM and comet leaves out CV, CO, CK and CR chondrites, which contain less hydrogen, so it gives about 10.4 wt. %.
 
 `AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
 
@@ -64,14 +64,22 @@ Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob
 
 ### Material data
 
-`AccretR_materials.csv` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 13 elements, density and heat capacity.
+`AccretR_materials.csv` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity.
 
-- The chondrite compositions are from Lodders et al. (2025) for CI and Lodders (2021) for the others, scaled to 100 wt. % over the 13 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
+- The chondrite compositions are from Lodders et al. (2025) for CI and Lodders (2021) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
 - The rows whose material ends in `_2021` are the chondrite compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.
 - The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
+- Ni, Cr, Mn and P may be missing, as they are for comet 67P and the `_2021` rows. Other values may not.
 - A blank uncertainty is unknown. Only CI elements have uncertainties, and AccretR does not use them yet.
 
 `source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory.
+
+### Materials without Ni, Cr, Mn or P
+
+A material passed to `material_list` has either 15 numbers (H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl, N, density and heat capacity) or 19, with Ni, Cr, Mn and P last. `NA` marks a missing value of these four, and a material with 15 numbers has none of them.
+
+- If only some materials in the mix have a value for an element, its result is a lower limit, and the other elements are slightly too high. A warning names the materials and their share of the mass, and the result includes that share, for example `Mean mass share without Ni value (%)`.
+- If no material has a value, the result is `NA`. This is the case for the recipe `"Europa2021"`.
 
 ### Repeatable runs
 

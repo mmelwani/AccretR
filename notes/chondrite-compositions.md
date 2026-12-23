@@ -2,6 +2,8 @@
 
 The default compositions of CI, CM, CV, CO, CK and CR now come from Lodders et al. (2025) and Lodders (2021). Densities, heat capacities, water ice and comet 67P are unchanged. The recipe `"Europa2021"` keeps the compositions of the published model.
 
+This note describes the values scaled over 13 elements. The file now has 17 elements, as described in `nickel-chromium-manganese-phosphorus.md`, so each value is 1.6 to 2.0% lower there, except CK hydrogen.
+
 ## Equation
 
 w_i = 100 × c_i / Σ c_j
