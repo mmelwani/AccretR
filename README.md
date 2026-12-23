@@ -20,20 +20,23 @@ This page describes the development version. The latest release, v2.0.0 "Banana"
 
 The maximal water content is the water that would form if all the hydrogen of the body combined with its oxygen. A real body has less, because some hydrogen and oxygen stay in rock and organic matter.
 
-## Requirements
+## Installation
 
-R packages: `foreach`, `iterators`, `parallel`, `doParallel`, `plyr`, `ggplot2`, `scales`.
+AccretR is an R package. Install it from GitHub in R or RStudio:
 
 ```r
-install.packages(c("foreach", "iterators", "doParallel", "plyr", "ggplot2", "scales"))
+install.packages("remotes")
+remotes::install_github("mmelwani/AccretR")
 ```
+
+Earlier versions were a script. `source("AccretR.R")` no longer works, because `library(AccretR)` replaces it. Calls to `AccretR()` and the names of the materials stay the same. Older scripts can keep using the files of [v2.0.0](https://github.com/mmelwani/AccretR/releases/tag/2.0.0).
 
 ## Usage
 
-Keep `AccretR.R` and `AccretR_materials.csv` in the same folder. Source `AccretR.R` in R or RStudio and call `AccretR()` with the arguments for the scenario.
+Load the package and call `AccretR()` with the arguments for the scenario. `?AccretR` opens the help page.
 
 ```r
-source("AccretR.R")
+library(AccretR)
 
 # Europa as in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143. The seed makes the run repeatable.
 result <- AccretR(recipe = "Europa2021", bootstrap_n = 300, seed = 2021)
@@ -61,7 +64,7 @@ result <- AccretR()
 
 The mix of CI, CM and comet gives about 10.3 wt. % maximal water. It contains more hydrogen than the 2021 mix, because it leaves out CV, CO, CK and CR chondrites.
 
-`AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
+`AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms, in the working directory. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`. The result, the figures and their histograms are also kept in the workspace, for example as `AccretR_result`.
 
 The surface temperature is not realistic, above all for the super-Earths, because the equation includes no radiation and no melting or vaporization of rock. The default OceanWorld mix with runaway growth gives about 85,000 K. The limit applies to impacts at orbital speed, with an energy of GM/(2R) per kilogram, whereas the accretion energy assumes impacts at escape velocity, or GM/R.
 
@@ -70,7 +73,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | Argument | Description | Default |
 |---|---|---|
 | `body` | Preset name: one of `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"`, `"TelluricWorld"`. Each preset sets both the growth track and the termination radius. | `"OceanWorld"` |
-| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P_ice_rich`, `Comet_67P_dust_rich`, `Ryugu`, `Bennu`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
+| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P_ice_rich`, `Comet_67P_dust_rich`, `Ryugu`, `Bennu`, `Water_ice`). `?materials` lists the full set. | 50/50 water ice + CI chondrite |
 | `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
 | `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
@@ -88,7 +91,7 @@ Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob
 
 The particle size affects how much the composition varies between bodies. With large particles, few of them make up a body, so chance matters more. For the 2021 mix, the maximal water varies by ± 0.6 wt. % with runaway growth and by ± 0.07 wt. % with 100 km particles. The mean is nearly the same.
 
-| Type in `AccretR.R` | Particle radius | `particle_radius_fn` | Time |
+| Type | Particle radius | `particle_radius_fn` | Time |
 |---|---|---|---|
 | A, runaway growth | 0.1 to 0.5 times the radius of the body | `function(r, n) runif(n, 0.1*r, 0.5*r)` | Seconds for 300 Europas |
 | B, impactors on Jupiter's large moons | 1 to 1,000 m | `function(r, n) runif(n, 1, 1000)` | About 45 minutes for each Europa |
@@ -97,7 +100,7 @@ The particle size affects how much the composition varies between bodies. With l
 
 ### Material data
 
-`AccretR_materials.csv` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity.
+The data frame `AccretR_materials` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity. It is read from [`inst/extdata/AccretR_materials.csv`](inst/extdata/AccretR_materials.csv).
 
 - The chondrite compositions are from [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w) for CI and [Lodders (2021)](https://doi.org/10.1007/s11214-021-00825-8) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
 - `Comet_67P_ice_rich` has 3 parts dust to 1 part ice by mass, and `Comet_67P_dust_rich` has 7 parts dust to 1 part ice. `Comet_67P_ice_rich` is the icier end of the range of 3 to 7 in [Pätzold et al. (2019)](https://doi.org/10.1093/mnras/sty3171), and is still mostly dust. Both use the element ratios of [Rubin et al. (2019)](https://doi.org/10.1093/mnras/stz2086). Their P and Cl are lower limits because the dust has no values, and the code does not warn about this. The name `Comet_67P` of v2.0.0 no longer exists. `AccretR_material(AccretR_materials, "Comet_67P_2021")` returns its composition. `notes/comet-67p-composition.md` gives the sources and limits.
@@ -107,8 +110,6 @@ The particle size affects how much the composition varies between bodies. With l
 - The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
 - Ni, Cr, Mn and P may be missing, as Ni is for comet 67P and all four are for the `_2021` rows. Other values may not.
 - Only the elements of CI, Ryugu and Bennu and the densities of the comet, Ryugu and Bennu have uncertainties in the file. They are 1 sigma, and AccretR does not use them yet. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
-
-`source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P_ice_rich`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory. `source()` with a web address does not find it.
 
 ### Materials without Ni, Cr, Mn or P
 
@@ -133,17 +134,18 @@ The code has been run successfully on the Texas Advanced Computing Center (TACC)
 
 ## How to cite
 
-Work that uses AccretR should cite Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, and name the release or commit of the code. Results also depend on the material compositions, whose sources are in `AccretR_materials.csv`.
+Work that uses AccretR should cite Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, and name the release or commit of the code. Results also depend on the material compositions, whose sources are in `AccretR_materials`.
 
 ## Tests
 
-The tests need the `testthat` and `png` packages. From the repository folder:
+The tests need the packages `testthat`, `png`, `foreach` and `doParallel`. They run as part of the standard check of an R package, from the folder that contains the repository:
 
 ```sh
-Rscript tests/testthat.R
+R CMD build AccretR
+R CMD check --no-manual AccretR_*.tar.gz
 ```
 
-Results must match the v2.0.0 output saved in `tests/testthat/reference/`, except the accretion energies and surface temperatures, which were corrected after v2.0.0. The tests also run on GitHub for every pull request.
+Results must match the v2.0.0 output saved in `tests/testthat/reference/`, except the accretion energies and surface temperatures, which were corrected after v2.0.0. The check also runs on GitHub for every pull request.
 
 ## Planned changes
 

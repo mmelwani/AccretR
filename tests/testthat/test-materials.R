@@ -1,29 +1,18 @@
-materials_file <- normalizePath(test_path("..", "..", "AccretR_materials.csv"))
-script_file <- normalizePath(test_path("..", "..", "AccretR.R"))
+materials_file <- system.file("extdata", "AccretR_materials.csv", package = "AccretR", mustWork = TRUE)
 data_file <- AccretR_read_materials(materials_file)
 # The names of v2.0.0, with the two current comets in place of Comet_67P, and the two asteroids.
 material_names <- c(setdiff(names(v2_materials), "Comet_67P"), "Comet_67P_ice_rich", "Comet_67P_dust_rich", "Ryugu", "Bennu")
 
-# Source a script from another working directory, and return the materials it defines.
-source_from <- function(folder, script, ...) {
-  old_dir <- setwd(folder)
-  on.exit(setwd(old_dir))
-  loaded <- new.env(parent = globalenv())
-  source(script, local = loaded, ...)
-  mget(material_names, envir = loaded)
+# The materials that the package makes from the lines of a data file.
+materials_from <- function(data_lines) {
+  file <- tempfile(fileext = ".csv")
+  writeLines(data_lines, file, useBytes = TRUE)
+  materials <- AccretR_read_materials(file)
+  lapply(setNames(nm = material_names), function(name) AccretR_material(materials, sub("_composition$", "", name)))
 }
 
-# A folder with a copy of AccretR.R, and of the data file if there are lines for it.
-copy_of_code <- function(data_lines = NULL) {
-  folder <- tempfile("accretr")
-  dir.create(folder)
-  file.copy(script_file, folder)
-  if (!is.null(data_lines)) writeLines(data_lines, file.path(folder, "AccretR_materials.csv"), useBytes = TRUE)
-  folder
-}
-
-# The materials that helper-accretr.R loaded.
-loaded_materials <- mget(material_names, envir = globalenv())
+# The materials that the package provides.
+loaded_materials <- mget(material_names, envir = asNamespace("AccretR"))
 chondrites <- c("CI", "CM", "CV", "CO", "CK", "CR")
 
 test_that("the 2021 chondrites, 2021 comet and water ice are identical to v2.0.0", {
@@ -118,23 +107,14 @@ test_that("every row has a source, and an uncertainty is blank or positive", {
   expect_true(all(is.na(data_file$uncertainty) | data_file$uncertainty > 0))
 })
 
-test_that("AccretR.R finds its data file from any working directory", {
-  folder <- copy_of_code(readLines(materials_file))
-  relative <- file.path(basename(folder), "AccretR.R")
-  expect_identical(source_from(tempdir(), file.path(folder, "AccretR.R")), loaded_materials)
-  expect_identical(source_from(tempdir(), relative), loaded_materials)
-  expect_identical(source_from(tempdir(), relative, chdir = TRUE), loaded_materials)
-  expect_identical(source_from(folder, "AccretR.R"), loaded_materials)
-
-  # The same when another script in a different folder sources it.
-  outer <- tempfile(fileext = ".R")
-  writeLines(sprintf("source(%s, local = TRUE)", deparse(file.path(folder, "AccretR.R"))), outer)
-  expect_identical(source_from(dirname(script_file), outer), loaded_materials)
+test_that("the package provides every material as it is in the data file", {
+  expect_identical(AccretR_materials, data_file)
+  expect_identical(materials_from(readLines(materials_file)), loaded_materials)
+  expect_true(all(c(material_names, "AccretR_materials", "AccretR_material") %in% getNamespaceExports("AccretR")))
 })
 
 test_that("a missing data file gives an error that names it", {
-  # The working directory has a data file, which must not be used in place of the missing one.
-  expect_error(source_from(dirname(materials_file), file.path(copy_of_code(), "AccretR.R")), "not found: .*AccretR_materials.csv. Keep AccretR_materials.csv in the same folder")
+  expect_error(AccretR_read_materials(file.path(tempdir(), "no such file.csv")), "not found: .*no such file.csv")
 })
 
 test_that("a damaged data file gives an error that names the material", {
@@ -149,17 +129,16 @@ test_that("a damaged data file gives an error that names the material", {
   damaged$repeated_nickel <- c(lines, grep("^CM,Ni,", lines, value = TRUE))
   damaged$unknown_quantity <- c(lines, "CM,Iron,1,wt. %,,not confirmed")
   for (case in names(damaged)) {
-    folder <- copy_of_code(damaged[[case]])
-    expect_error(source_from(folder, "AccretR.R"), "must give CM exactly one value", info = case)
+    expect_error(materials_from(damaged[[case]]), "must give CM exactly one value", info = case)
   }
   # Nickel may be blank or left out.
   nickel <- grep("^CM,Ni,", lines)
   for (changed in list(lines[-nickel], replace(lines, nickel, "CM,Ni,,wt. %,,no value"))) {
-    CM <- source_from(copy_of_code(changed), "AccretR.R")$CM_composition
+    CM <- materials_from(changed)$CM_composition
     expect_identical(CM, replace(CM_composition, 16, NA))
   }
   # The order of the rows does not matter.
-  expect_identical(source_from(copy_of_code(c(lines[1], rev(lines[-1]))), "AccretR.R"), loaded_materials)
+  expect_identical(materials_from(c(lines[1], rev(lines[-1]))), loaded_materials)
 })
 
 test_that("a value out of range gives an error that names the material and quantity", {
@@ -170,7 +149,7 @@ test_that("a value out of range gives an error that names the material and quant
     changed <- replace(lines, row, sub("^([^,]*,[^,]*),[^,]*,", paste0("\\1,", bad[2], ","), lines[row]))
     # R reads NaN as a missing value.
     message <- if (bad[2] == "NaN") "must give CM exactly one value" else paste0("out of range for CM: ", bad[1], "\\.")
-    expect_error(source_from(copy_of_code(changed), "AccretR.R"), message, info = paste(bad, collapse = " "))
+    expect_error(materials_from(changed), message, info = paste(bad, collapse = " "))
   }
 })
 
@@ -183,8 +162,4 @@ test_that("a file saved by Excel as CSV UTF-8 reads the same", {
   excel <- AccretR_read_materials(excel_file)
   expect_identical(excel, data_file)
   expect_identical(excel$source[excel$material == "Comet_67P_ice_rich" & excel$quantity == "density"], "P\u00e4tzold et al. (2019), Table 1, before perihelion")
-
-  folder <- copy_of_code()
-  file.copy(excel_file, file.path(folder, "AccretR_materials.csv"))
-  expect_identical(source_from(folder, "AccretR.R"), loaded_materials)
 })

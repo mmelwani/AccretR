@@ -12,8 +12,8 @@ v2_materials <- list(
   Water_ice = c(11.191,0,0,0,0,0,0,0,88.809,0,0,0,0,916.9,1800)
 )
 
-runaway_growth <- function(r) runif(1, 0.1*r, 0.5*r)   # Type A in AccretR.R
-embryos_100km <- function(r) runif(1, 0.5, 1.5)*100000 # Type D in AccretR.R, the default
+runaway_growth <- function(r) runif(1, 0.1*r, 0.5*r)   # Type A in ?AccretR
+embryos_100km <- function(r) runif(1, 0.5, 1.5)*100000 # Type D in ?AccretR, the default
 
 # The recipe behind the 3.5 +- 0.6 wt. % maximal water in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143
 europa_2021_recipe <- function() list(

@@ -1,6 +1,4 @@
-# AccretR is a script, not a package, and it copies the global environment to its workers, so load it there.
-source(test_path("..", "..", "AccretR.R"), local = globalenv())
-source(test_path("reference", "cases.R"), local = globalenv())
+source(test_path("reference", "cases.R"), local = TRUE)
 
 # Run AccretR() in a temporary folder, because it always writes its figures to the working directory.
 run_accretr <- function(..., out_file = NA) {

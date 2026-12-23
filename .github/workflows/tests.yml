@@ -17,6 +17,13 @@ jobs:
       - name: Install R and packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends r-base-core r-cran-foreach r-cran-iterators r-cran-doparallel r-cran-plyr r-cran-ggplot2 r-cran-scales r-cran-testthat r-cran-png
-      - name: Run the tests
-        run: Rscript tests/testthat.R
+          sudo apt-get install -y --no-install-recommends r-base-core r-cran-ggplot2 r-cran-testthat r-cran-png r-cran-foreach r-cran-doparallel
+      - name: Build and check the package, with its tests
+        run: |
+          R CMD build .
+          R CMD check --no-manual AccretR_*.tar.gz
+      - name: Stop on warnings
+        run: "! grep -E 'WARNING$' AccretR.Rcheck/00check.log"
+      - name: Show the test output after a failure
+        if: failure()
+        run: cat AccretR.Rcheck/tests/testthat.Rout.fail || true
