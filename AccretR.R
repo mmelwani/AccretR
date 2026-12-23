@@ -113,7 +113,7 @@ AccretR_recipes <- list(
     material_prob = c(6.94e-3, 1.73, 2.78, 6.94e-3, 1.93, 2.78, 1.42),
     material_prob_type = "number",
     seed_radius_m = 10,
-    particle_radius_fn = function(total_body_radius) runif(1, 0.1*total_body_radius, 0.5*total_body_radius)
+    particle_radius_fn = function(total_body_radius, n) runif(n, 0.1*total_body_radius, 0.5*total_body_radius)
   )
 )
 
@@ -197,6 +197,71 @@ AccretR_surface_temperature <- function(mass, radius, heat_capacity, water_mass_
   temperature
 }
 
+# Radii of the next n particles, in meters. A particle_radius_fn with an argument called n returns all of them in one call. Any other is called once per particle.
+AccretR_particle_radii <- function(particle_radius_fn, total_body_radius, n){
+  if (!"n" %in% names(formals(particle_radius_fn))) return(vapply(seq_len(n), function(i) particle_radius_fn(total_body_radius), numeric(1)))
+  radii <- particle_radius_fn(total_body_radius, n = n)
+  if (length(radii) != n) stop("particle_radius_fn has an argument n, so it must return n radii. It returned ", length(radii), " for n = ", n, ".", call. = FALSE)
+  radii
+}
+
+# Accrete particles until the body reaches its termination radius, and return the mass of each material and the state of the body.
+#
+# Particles are drawn in batches, which are faster than single particles. All particles of a batch get their size from the radius that the body has when the batch starts. A batch ends early once it has added the fraction AccretR_batch_growth to the mass of the body, so that radius is never out of date by more than this fraction of the mass. The mass, radius and energy are calculated after every particle, as they are without batches. notes/particle-batches.md has the details.
+#   particle_prob, density  Probability and density (kg/m^3) of each material.
+AccretR_batch_growth <- 0.001
+AccretR_accrete <- function(body_preset, seed_radius_m, particle_radius_fn, particle_prob, density){
+  n_materials <- length(density)
+  mass_by_material <- numeric(n_materials) # kg
+  total_body_mass <- 0
+  # Start with a seed. For an icy moon, 10 m is appropriate. For a planet, <273 K temperatures are maintained until planet radius is = 500 m (Solomon 1979, Toksoz et al. 1978, Hanks & Anderson 1969, McSween et al. 2002).
+  total_body_radius <- seed_radius_m
+  E_accretion <- 0
+  N_particles <- 0
+  mean_particle_mass <- Inf
+
+  while (N_particles == 0 || total_body_radius < body_preset$termination_radius_m) {
+    # Batches of fewer than 20 particles save no time, and larger ones than 10,000 save no more.
+    n <- min(10000, ceiling(AccretR_batch_growth*total_body_mass/mean_particle_mass))
+    if (n < 20) n <- 1
+
+    particle_radius <- AccretR_particle_radii(particle_radius_fn, total_body_radius, n)
+    # Select materials based on material_prob and material_prob_type. sample.int() normalizes the probabilities to 1.
+    material <- sample.int(n_materials, n, replace = TRUE, prob = particle_prob)
+    particle_mass <- 4/3*pi*particle_radius^3*density[material] # kg
+
+    # Mass and radius of the body after each particle, according to its growth track (given in Earth radii and masses, from Sotin et al. 2007 (Icarus), modified to fit specific bodies).
+    body_mass <- total_body_mass + cumsum(particle_mass)
+    body_radius <- body_preset$growth_track(body_mass/Earth_mass_kg)*Earth_radius_m
+
+    if (n > 1) {
+      # Drop the particles after the one that completes the body or reaches the growth limit of the batch.
+      last <- match(TRUE, body_radius >= body_preset$termination_radius_m | body_mass > (1 + AccretR_batch_growth)*total_body_mass, nomatch = n)
+      if (last < n) {
+        n <- last
+        kept <- seq_len(n)
+        material <- material[kept]
+        particle_mass <- particle_mass[kept]
+        body_mass <- body_mass[kept]
+        body_radius <- body_radius[kept]
+      }
+      for (i in seq_len(n_materials)) mass_by_material[i] <- mass_by_material[i] + sum(particle_mass[material == i])
+    } else {
+      mass_by_material[material] <- mass_by_material[material] + particle_mass
+    }
+
+    # E_accretion is the gravitational energy released by all impacts so far, in J: the sum of G*M*m/R over impacts of mass m. It is the discrete form of the heating term in Equation 1 of Bierson and Nimmo (2020), https://doi.org/10.3847/2041-8213/aba11a. It assumes impacts at escape velocity by particles much smaller than the body, and does not subtract radiation.
+    E_accretion <- E_accretion + G*sum(body_mass*particle_mass/body_radius)
+
+    N_particles <- N_particles + n
+    # The next batch size is based on the last batch if it was large enough, and otherwise on all particles so far.
+    mean_particle_mass <- if (n >= 20) (body_mass[n] - total_body_mass)/n else body_mass[n]/N_particles
+    total_body_mass <- body_mass[n]
+    total_body_radius <- body_radius[n]
+  }
+  list(mass_by_material = mass_by_material, mass = total_body_mass, radius = total_body_radius, E_accretion = E_accretion, N_particles = N_particles)
+}
+
 # Median, mean and standard deviation of each column of all_runs, which has one row per body. The names of the result start with the statistic, such as "Median H wt. %".
 AccretR_statistics <- function(all_runs){
   statistics <- list("Median" = median, "Mean" = mean, "Standard deviation" = sd)
@@ -230,10 +295,10 @@ AccretR_histogram <- function(values, label, scientific_axis = FALSE){
 #                         material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3))
 #   seed_radius_m      Starting ("seed") body radius in meters.
 #   T_nebula           Nebula/circumplanetary disk temperature in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982).
-#   particle_radius_fn function(total_body_radius) returning one particle radius in meters for the next accretion step. Default is Type D (100 km embryos +- 50 %, appropriate for super-Earths). Other options:
-#                         - Type A (fastest to run): runaway growth proportional to body radius: function(r) runif(1, 0.1*r, 0.5*r)
-#                         - Type B (slow): Galilean-satellite-scale impactors (Barr & Canup 2008; Canup & Ward 2009): function(r) runif(1, 1, 1000)
-#                         - Type C (very slow, best run on an HPC): dehydrated Europa-building pebbles (Ronnet et al. 2017): function(r) runif(1, 0.005, 0.5)
+#   particle_radius_fn function(total_body_radius, n) returning the radii of the next n particles in meters. A function without the argument n must return one radius, and is slower for small particles. Default is Type D (100 km embryos +- 50 %, appropriate for super-Earths). Other options:
+#                         - Type A (fastest to run): runaway growth proportional to body radius: function(r, n) runif(n, 0.1*r, 0.5*r)
+#                         - Type B (about 45 minutes for each Europa): Galilean-satellite-scale impactors (Barr & Canup 2008; Canup & Ward 2009): function(r, n) runif(n, 1, 1000)
+#                         - Type C (not feasible, because a Europa needs about 1e20 particles): dehydrated Europa-building pebbles (Ronnet et al. 2017): function(r, n) runif(n, 0.005, 0.5)
 #   bootstrap_n        Number of full-body Monte Carlo realizations to run for statistics.
 #   cores              Number of parallel workers to use.
 #   out_file           Path to write a text summary of the result list. NULL (default) auto-names it from `body`; NA skips writing a file entirely.
@@ -245,7 +310,7 @@ AccretR <- function(body = "OceanWorld",
                      material_prob = c(0.5, 0.5),
                      seed_radius_m = 500,
                      T_nebula = 30,
-                     particle_radius_fn = function(total_body_radius) runif(n = 1, min = 0.5, max = 1.5)*100000,
+                     particle_radius_fn = function(total_body_radius, n) runif(n, min = 0.5, max = 1.5)*100000,
                      bootstrap_n = 100,
                      cores = max(1, parallel::detectCores() - 1),
                      out_file = NULL,
@@ -318,62 +383,20 @@ AccretR <- function(body = "OceanWorld",
   clusterExport(cl, varlist = ls(envir = globalenv()), envir = globalenv())
 
   AccretR_main_subroutine <- function(){
-    # Initial system values
-    element_mass_kg <- setNames(numeric(length(AccretR_elements)), AccretR_elements)
-    mass_without_value <- element_mass_kg # Mass of the particles that have no value for the element, in kg
-    total_body_mass <- 0
-    N_particles <- 0
-    E_accretion <- 0
-    total_body_heat_capacity <- 0
-    total_body_radius <- seed_radius_m #Start with a seed. For an icy moon, 10 m is appropriate. For a planet, <273 K temperatures are maintained until planet radius is = 500 m (Solomon 1979, Toksoz et al. 1978, Hanks & Anderson 1969, McSween et al. 2002).
+    accreted <- AccretR_accrete(body_preset, seed_radius_m, particle_radius_fn, particle_prob, density)
+    element_mass_kg <- drop(composition %*% accreted$mass_by_material)
+    share_without_value <- 100*drop(no_value %*% accreted$mass_by_material)/accreted$mass
+    total_body_heat_capacity <- sum(heat_capacity*accreted$mass_by_material)/accreted$mass
+    total_body_bulk_density <- accreted$mass/(4/3*pi*accreted$radius^3)
 
-    repeat{
-      # Radius of the accreting particle, in meters.
-      particle_radius <- particle_radius_fn(total_body_radius)
-
-      # Volume of the accreting particle, in m^3.
-      particle_volume <- 4/3*pi*(particle_radius^3)
-
-      # Select a material based on material_prob and material_prob_type. sample.int() normalizes the probabilities to 1.
-      material <- sample.int(length(material_list), 1, replace = TRUE, prob = particle_prob)
-
-      # Obtain mass of the accreting particle, in kg, by multiplying particle volume by material density:
-      particle_mass <- particle_volume*density[material]
-
-      # Obtain total mass of elements:
-      element_mass_kg <- element_mass_kg + particle_mass*composition[, material]
-      mass_without_value <- mass_without_value + particle_mass*no_value[, material]
-
-      # Heat capacity equation (must come BEFORE mass, radius and growth track equations)
-      total_body_heat_capacity <- (total_body_heat_capacity*total_body_mass + heat_capacity[material]*particle_mass)/(total_body_mass + particle_mass)
-
-      # Calculate total body mass and radius according to the selected body's growth track (given in Earth radii and masses, from Sotin et al. 2007 (Icarus), modified to fit specific bodies).
-      total_body_mass <- total_body_mass + particle_mass
-      total_body_radius <- body_preset$growth_track(total_body_mass/Earth_mass_kg) * Earth_radius_m
-      # Density of the body:
-      total_body_bulk_density <- total_body_mass/(4/3*pi*(total_body_radius^3))
-
-      # Energy equation (must come AFTER mass, radius and growth track equations).
-      # E_accretion is the gravitational energy released by all impacts so far, in J: the sum of G*M*m/R over impacts of mass m. It is the discrete form of the heating term in Equation 1 of Bierson and Nimmo (2020), https://doi.org/10.3847/2041-8213/aba11a. It assumes impacts at escape velocity by particles much smaller than the body, and does not subtract radiation.
-      E_accretion <- E_accretion + G*total_body_mass*particle_mass/total_body_radius
-
-      # Total number of accreted particles
-      N_particles=N_particles+1
-
-      # Exit once the body has grown to the target radius for the selected body preset.
-      if (total_body_radius>=body_preset$termination_radius_m) break
-    }
-
-    # Normalize composition to 100 wt. %. The order of the sum matters for the last digit.
-    total_element_mass <- Reduce(`+`, element_mass_kg[AccretR_main_elements]) + sum(element_mass_kg[AccretR_optional_elements])
-    wt_perc <- 100*element_mass_kg/total_element_mass
+    # Normalize composition to 100 wt. %
+    wt_perc <- 100*element_mass_kg/sum(element_mass_kg)
     maximal_water <- AccretR_maximal_water(wt_perc[["H"]], wt_perc[["O"]])
     wt_perc[!tracked] <- NA
-    share_without_value <- 100*mass_without_value/total_body_mass
 
     # Surface temperature at the final radius, with the maximal water content. Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994), give an alternative that includes radiation.
-    Temperature_LS1982 <- AccretR_surface_temperature(total_body_mass, total_body_radius, total_body_heat_capacity, maximal_water/100, T_nebula)
-    results <- c(wt_perc, maximal_water, N_particles, total_body_radius, total_body_mass, total_body_bulk_density, E_accretion, Temperature_LS1982)
+    Temperature_LS1982 <- AccretR_surface_temperature(accreted$mass, accreted$radius, total_body_heat_capacity, maximal_water/100, T_nebula)
+    results <- c(wt_perc, maximal_water, accreted$N_particles, accreted$radius, accreted$mass, total_body_bulk_density, accreted$E_accretion, Temperature_LS1982)
     names(results) <- c(paste(AccretR_elements, "wt. %"), "maximum H2O wt. %", "number of particles", "total body radius (m)", "total body mass (kg)", "body bulk density",
                         "accretion energy (J)", "surface temperature, upper limit without radiation (K)")
     list(results = results, share_without_value = share_without_value)
