@@ -12,6 +12,8 @@ jobs:
   tests:
     runs-on: ubuntu-24.04 # R 4.3.3, the version the reference results were made with
     timeout-minutes: 20
+    env:
+      LC_ALL: C.UTF-8 # R CMD check warns if it finds no UTF-8 locale
     steps:
       - uses: actions/checkout@v7
       - name: Install R and packages

@@ -31,6 +31,8 @@ remotes::install_github("mmelwani/AccretR")
 
 Earlier versions were a script. `source("AccretR.R")` no longer works, because `library(AccretR)` replaces it. Calls to `AccretR()` and the names of the materials stay the same. Older scripts can keep using the files of [v2.0.0](https://github.com/mmelwani/AccretR/releases/tag/2.0.0).
 
+Objects left in the workspace by the script hide those of the package, and `AccretR()` then still runs the old code. RStudio can restore such a workspace by itself. After using the script, save what is needed and start with an empty workspace, or clear it with `rm(list = ls())`, which deletes every object in it.
+
 ## Usage
 
 Load the package and call `AccretR()` with the arguments for the scenario. `?AccretR` opens the help page.
@@ -154,6 +156,7 @@ Results must match the v2.0.0 output saved in `tests/testthat/reference/`, excep
 3) Rewrite as an R notebook.
 4) Change the multi-plotting functions to tidyverse plots.
 5) Add constraints from the literature on the hydration and temperature of accreting material (e.g. hydrodynamic escape, Bierson & Nimmo (2020). ApJ, 897(2), L43. https://doi.org/10.3847/2041-8213/aba11a).
+6) Stop saving `AccretR_result` and the figures in the workspace, where they overwrite objects with the same names.
 
 Possible later additions:
 1) Stable isotope reservoirs that change during accretion.
