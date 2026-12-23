@@ -22,16 +22,9 @@ For a body made of particles k with mass m_k, where w_ik is the wt. % of element
 
 W_i is the reported wt. % of element i. S_i is the reported mass share without a value, in %.
 
-## Sources
+## Values
 
-CI and its 1-sigma uncertainties are from [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w), Table 4. CM, CV, CO, CK and CR are from [Lodders (2021)](https://doi.org/10.1007/s11214-021-00825-8), Table 1. `chondrite-compositions.md` describes the scaling, and `comet-67p-composition.md` the comet.
-
-| wt. % | CI | CI, 1 sigma | CM | CV | CO | CK | CR | Water ice | Comet 67P, ice-rich | Comet 67P, dust-rich |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Ni | 1.114 | 0.030 | 1.252 | 1.403 | 1.413 | 1.325 | 1.362 | 0 | no value | no value |
-| Cr | 0.261 | 0.012 | 0.310 | 0.361 | 0.356 | 0.363 | 0.365 | 0 | 0.048 | 0.056 |
-| Mn | 0.193 | 0.015 | 0.170 | 0.147 | 0.164 | 0.145 | 0.173 | 0 | 0.082 | 0.096 |
-| P | 0.099 | 0.009 | 0.098 | 0.110 | 0.115 | 0.110 | 0.084 | 0 | 0.004 | 0.002 |
+The values and their sources are in `chondrite-compositions.md` and `comet-67p-composition.md`. Water ice contains none of the four elements.
 
 ## Missing values
 
@@ -47,6 +40,8 @@ CI and its 1-sigma uncertainties are from [Lodders et al. (2025)](https://doi.or
 - The 2021 chondrites have no rows for the four elements in `AccretR_materials.csv`.
 
 ## Hand calculations
+
+These values were calculated independently of the code. The tests compare most of them with its results.
 
 - Maximal water of each material, from H × 8.93648, in wt. %: CI 16.559, CM 10.295, CV 2.511, CO 0.894, CK 2.547 and CR 3.762.
 - The seven-material 2021 mix with the current chondrites has Ni 1.359, Cr 0.355, Mn 0.157 and P 0.106 wt. %. `AccretR()` gives the same values.

@@ -1,6 +1,6 @@
 # The 2021 Europa recipe
 
-`AccretR(recipe = "Europa2021")` runs the model behind the 3.5 ± 0.6 wt. % maximal water in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143.
+How much water could Europa have accreted from chondrites and a little comet material? `AccretR(recipe = "Europa2021")` reproduces the accretion model of Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, which found a maximal water content of 3.5 ± 0.6 wt. %. That is less than the present hydrosphere of Europa, about 10 wt. %.
 
 ## Settings
 

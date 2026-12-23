@@ -15,6 +15,8 @@ W, H and O are in wt. % of the whole body. The molar masses are M(H) = 1.00794, 
 
 ## Hand calculations
 
+These values were calculated independently of the code. The tests compare most of them with its results.
+
 | Material in `AccretR_materials.csv` | From H (wt. %) | From O (wt. %) | Maximal water (wt. %) |
 |---|---|---|---|
 | CI | 16.56 | 52.25 | 16.56 |

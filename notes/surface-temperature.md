@@ -35,6 +35,8 @@ The second term equals GM/(2R Cp). GM/(2R) is the kinetic energy per kilogram of
 
 ## Hand calculations
 
+These values were calculated independently of the code. The tests compare most of them with its results.
+
 These are for a Europa of 4.799e22 kg and 1560.8 km, for which GM/(2R) = 1.026e6 J/kg.
 
 | Cp (J/kg/K) | X | T_nebula (K) | T (K) | Case |
