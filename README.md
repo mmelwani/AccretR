@@ -1,6 +1,6 @@
 # AccretR: A planetary accretion and composition code in R
 
-What are icy moons and ocean worlds made of, and how much water could they contain? The answer depends on the material that built them, which cannot be sampled. Meteorites and comets are used as stand-ins, because their compositions have been measured.
+What are icy moons and ocean worlds made of, and how much water could they contain? That depends on the material that built them. Meteorites and comets are used as stand-ins for that material, because their compositions have been measured, and are plausible representatives of the building blocks.
 
 AccretR builds a moon or planet from mixes of these materials, and calculates the composition and the largest possible water content of the result. It builds many bodies for each mix, because the particles that happen to form a body change its composition. It also calculates the energy released by impacts, and an upper limit for the surface temperature.
 
