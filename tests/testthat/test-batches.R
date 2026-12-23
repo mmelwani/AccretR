@@ -1,4 +1,4 @@
-# Particles in batches against particles one by one. Expected results are from notes/particle-batches.md.
+# Particles in batches against particles one by one. notes/particle-batches.md has the method and its limits.
 europa <- AccretR_body_presets$Europa
 
 # One particle at a time, as in v2.0.0. It takes the arguments of AccretR_accrete() and returns the same list.
