@@ -49,7 +49,7 @@ The other 13 elements decrease by 1.6 to 2.0% of their value, because the same t
 ## Limits
 
 - When an element is a lower limit, the other elements are slightly too high, because the body is scaled to 100 wt. %. The error is at most the missing mass, which is about 2 wt. % for a chondrite that lacks all four.
-- Comet 67P has no value for the four elements yet, so any mix with the comet gives lower limits.
+- Comet 67P had no value for the four elements when this note was written. `comet-67p-composition.md` adds Cr, Mn and P, so only Ni is still missing. The results below use the earlier comet.
 - The 2021 chondrites have no rows for the four elements in `AccretR_materials.csv`.
 
 ## Expected results, set before the code was written

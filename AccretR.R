@@ -82,7 +82,8 @@ AccretR_materials <- AccretR_read_materials(file.path(AccretR_script_folder(), "
 CI_composition <- AccretR_material(AccretR_materials, "CI")
 CM_composition <- AccretR_material(AccretR_materials, "CM")
 CV_composition <- AccretR_material(AccretR_materials, "CV")
-Comet_67P <- AccretR_material(AccretR_materials, "Comet_67P")
+Comet_67P_ice_rich <- AccretR_material(AccretR_materials, "Comet_67P_ice_rich") # 3 parts dust to 1 part ice by mass
+Comet_67P_dust_rich <- AccretR_material(AccretR_materials, "Comet_67P_dust_rich") # 7 parts dust to 1 part ice by mass
 CO_composition <- AccretR_material(AccretR_materials, "CO")
 CK_composition <- AccretR_material(AccretR_materials, "CK")
 CR_composition <- AccretR_material(AccretR_materials, "CR")
@@ -100,11 +101,11 @@ AccretR_body_presets <- list(
 
 # Complete recipes from published papers. AccretR(recipe = "Europa2021") uses every setting listed here, except those that are also given as arguments.
 AccretR_recipes <- list(
-  # Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, which gives 3.5 +- 0.6 wt. % maximal water. The recipe keeps the chondrite compositions of v2.0.0, whose names end in "_2021" in AccretR_materials.csv. Each material_prob is 1/(distance from Jupiter in AU)^2. The chondrite formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. Runaway growth and the 10 m seed reproduce the published spread. The Supporting Information of the paper describes pebbles instead, which would give a much smaller spread.
+  # Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, which gives 3.5 +- 0.6 wt. % maximal water. The recipe keeps the chondrite and comet compositions of v2.0.0, whose names end in "_2021" in AccretR_materials.csv. Each material_prob is 1/(distance from Jupiter in AU)^2. The chondrite formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. Runaway growth and the 10 m seed reproduce the published spread. The Supporting Information of the paper describes pebbles instead, which would give a much smaller spread.
   "Europa2021" = list(
     body = "Europa",
     material_list = list(list("CI", AccretR_material(AccretR_materials, "CI_2021")), list("CM", AccretR_material(AccretR_materials, "CM_2021")),
-                         list("CV", AccretR_material(AccretR_materials, "CV_2021")), list("Comet", Comet_67P),
+                         list("CV", AccretR_material(AccretR_materials, "CV_2021")), list("Comet", AccretR_material(AccretR_materials, "Comet_67P_2021")),
                          list("CO", AccretR_material(AccretR_materials, "CO_2021")), list("CK", AccretR_material(AccretR_materials, "CK_2021")),
                          list("CR", AccretR_material(AccretR_materials, "CR_2021"))),
     material_prob = c(6.94e-3, 1.73, 2.78, 6.94e-3, 1.93, 2.78, 1.42),
@@ -200,7 +201,7 @@ AccretR_surface_temperature <- function(mass, radius, heat_capacity, water_mass_
 #   body               Name of a preset in AccretR_body_presets (growth track + termination radius, kept in sync automatically). One of "Europa", "Titan", "Enceladus", "Ceres", "OceanWorld", "TelluricWorld". Default "OceanWorld".
 #   material_list      List of list(name, composition_vector) building blocks to accrete from. A composition_vector has 15 numbers (H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl and N in wt. %, density in kg/m^3 and heat capacity in J/kg/K), or 19 with Ni, Cr, Mn and P in wt. % last. NA marks a missing value of the last four. Default: 50/50 water ice + CI chondrite.
 #                       Example (Europa built from CI + CM chondrites + comet 67P):
-#                         material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P))
+#                         material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P_ice_rich))
 #   material_prob      Fraction of each entry of material_list, by number of particles or by mass according to material_prob_type (must be the same length as material_list; normalized automatically).
 #                       Example for the material_list above. Each probability is 1/(distance from Jupiter in AU)^2, as in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143. The CI and CM formation distances are from Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f. The comet is assumed to form 15 to 30 AU from the Sun.
 #                         material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3))

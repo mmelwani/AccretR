@@ -18,7 +18,7 @@ The comet fraction of 6.94e-3 is 1/12², the 15 AU end of the 15 to 30 AU range 
 ## Limits
 
 - The spread of ± 0.6 wt. % comes from the small number of particles per body. It does not include the uncertainty of the compositions or fractions.
-- The recipe uses the current comet composition in `AccretR.R`.
+- The recipe uses the comet composition of v2.0.0, stored as `Comet_67P_2021`.
 
 ## Expected results, set before the code was written
 

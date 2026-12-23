@@ -29,7 +29,7 @@ result <- AccretR()
 # https://doi.org/10.1029/2021GL094143. The CI and CM formation distances are from Desch et al. (2018),
 # https://doi.org/10.3847/1538-4365/aad95f. The comet is assumed to form 15 to 30 AU from the Sun.
 result <- AccretR(body = "Europa",
-                   material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P)),
+                   material_list = list(list("CI", CI_composition), list("CM", CM_composition), list("Comet", Comet_67P_ice_rich)),
                    material_prob = c(6.94e-3, 1.73, runif(1, 1.37e-3, 6.94e-3)),
                    bootstrap_n = 100)
 
@@ -37,7 +37,7 @@ result <- AccretR(body = "Europa",
 result <- AccretR(recipe = "Europa2021", bootstrap_n = 300)
 ```
 
-The two Europa examples are different models. The recipe `"Europa2021"` uses the chondrite compositions of the 2021 model and reproduces its published maximal water of 3.5 ± 0.6 wt. %. With the current default compositions, the same seven-material mix gives 3.41 ± 0.49 wt. %. The mix of CI, CM and comet leaves out CV, CO, CK and CR chondrites, which contain less hydrogen, so it gives about 10.4 wt. %.
+The two Europa examples are different models. The recipe `"Europa2021"` uses the chondrite and comet compositions of the 2021 model and reproduces its published maximal water of 3.5 ± 0.6 wt. %. With the current default compositions, the same seven-material mix gives 3.40 ± 0.48 wt. %. The mix of CI, CM and comet leaves out CV, CO, CK and CR chondrites, which contain less hydrogen, so it gives about 10.3 wt. %.
 
 `AccretR()` returns a named list of summary statistics (median, mean and standard deviation of elemental wt. %, maximal H2O wt. %, particle count, body radius, mass and density, accretion energy, and an upper limit on surface temperature without radiation). It also saves two ggplot2 figures, one with composition histograms and one with body property histograms. By default it also writes a text summary of the result to `AccretR_output_<body>.txt`.
 
@@ -48,7 +48,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | Argument | Description | Default |
 |---|---|---|
 | `body` | Preset name: one of `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"`, `"TelluricWorld"`. Each preset sets both the growth track and the termination radius. | `"OceanWorld"` |
-| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
+| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P_ice_rich`, `Comet_67P_dust_rich`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
 | `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
 | `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
@@ -67,12 +67,13 @@ Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob
 `AccretR_materials.csv` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity.
 
 - The chondrite compositions are from Lodders et al. (2025) for CI and Lodders (2021) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
-- The rows whose material ends in `_2021` are the chondrite compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.
+- `Comet_67P_ice_rich` has 3 parts dust to 1 part ice by mass, and `Comet_67P_dust_rich` has 7 parts dust to 1 part ice. `Comet_67P_ice_rich` is the icier end of the range of 3 to 7 in Pätzold et al. (2019), and is still mostly dust. Both use the element ratios of Rubin et al. (2019). Their P and Cl are lower limits because the dust has no values, and the code does not warn about this. The name `Comet_67P` of v2.0.0 no longer exists. `AccretR_material(AccretR_materials, "Comet_67P_2021")` returns its composition. `notes/comet-67p-composition.md` gives the sources and limits.
+- The rows whose material ends in `_2021` are the chondrite and comet compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.
 - The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
-- Ni, Cr, Mn and P may be missing, as they are for comet 67P and the `_2021` rows. Other values may not.
-- A blank uncertainty is unknown. Only CI elements have uncertainties, and AccretR does not use them yet.
+- Ni, Cr, Mn and P may be missing, as Ni is for comet 67P and all four are for the `_2021` rows. Other values may not.
+- Only CI elements and the comet density have uncertainties in the file, and AccretR does not use them yet. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
 
-`source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory.
+`source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P_ice_rich`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory.
 
 ### Materials without Ni, Cr, Mn or P
 

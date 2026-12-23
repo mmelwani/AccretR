@@ -12,7 +12,7 @@ W, H and O are in wt. % of the whole body. The molar masses are M(H) = 1.00794, 
 
 - All oxygen counts as available, including the oxygen in silicates and oxides. The result is therefore an upper bound, and the water that a body can release is lower.
 - The limit applies to the whole body, so spare hydrogen in one material can combine with oxygen from another.
-- The hydrogen value of comet 67P is unchanged here.
+- Comet 67P in this note has the composition of v2.0.0, now stored as `Comet_67P_2021`. Hydrogen sets the limit for the current compositions in `comet-67p-composition.md`.
 
 ## Expected results, set before the code was run
 
