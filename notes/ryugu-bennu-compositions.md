@@ -66,4 +66,4 @@ All values are in wt. %. The published uncertainties are 2 sigma for Ryugu and 1
 
 ## Measured results
 
-With R 4.3.3, all 12 test files pass, with 212 checks. The elements of Ryugu and Bennu each add up to 100.000 wt. %. The maximal water of pure Ryugu and pure Bennu matches the expected 9.258 and 8.204 wt. %. The recipe `"Europa2021"` gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match.
+With R 4.3.3, all 12 test files pass, with 252 checks. The elements of Ryugu and Bennu each add up to 100.000 wt. %. The maximal water of pure Ryugu and pure Bennu matches the expected 9.258 and 8.204 wt. %. The recipe `"Europa2021"` gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match.
