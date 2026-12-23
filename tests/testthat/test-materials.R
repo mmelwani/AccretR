@@ -152,7 +152,7 @@ test_that("a file saved by Excel as CSV UTF-8 reads the same", {
   writeBin(c(as.raw(c(0xef, 0xbb, 0xbf)), charToRaw(text)), excel_file)
   excel <- AccretR_read_materials(excel_file)
   expect_identical(excel, data_file)
-  expect_identical(excel$source[excel$material == "Comet_67P" & excel$quantity == "density"], "P\u00e4tzold et al. (2019), as cited in Choukroun et al. (2020)")
+  expect_identical(excel$source[excel$material == "Comet_67P" & excel$quantity == "density"], "P\u00e4tzold et al. (2019), Table 1, before perihelion")
 
   folder <- copy_of_code()
   file.copy(excel_file, file.path(folder, "AccretR_materials.csv"))

@@ -69,7 +69,7 @@ Comet_67P,Na,0.642,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice rati
 Comet_67P,K,0.029,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
 Comet_67P,Cl,0.005,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 3 by mass. Lower limit, because the dust has no value"
 Comet_67P,N,1.077,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P,density,538,kg/m^3,0.6,"Pätzold et al. (2019), as cited in Choukroun et al. (2020)"
+Comet_67P,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion"
 Comet_67P,heat_capacity,1000,J/(kg K),,Hu et al. (2017)
 Comet_67P,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)"
 Comet_67P,Cr,0.048,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
@@ -88,7 +88,7 @@ Comet_67P_ice_rich,Na,0.428,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to
 Comet_67P_ice_rich,K,0.019,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 1 by mass"
 Comet_67P_ice_rich,Cl,0.011,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 1 by mass. Lower limit, because the dust has no value"
 Comet_67P_ice_rich,N,0.923,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 1 by mass"
-Comet_67P_ice_rich,density,538,kg/m^3,0.6,"Pätzold et al. (2019), as cited in Choukroun et al. (2020)"
+Comet_67P_ice_rich,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion"
 Comet_67P_ice_rich,heat_capacity,1000,J/(kg K),,Hu et al. (2017)
 Comet_67P_ice_rich,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)"
 Comet_67P_ice_rich,Cr,0.032,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 1 by mass"
