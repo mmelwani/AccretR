@@ -1,0 +1,21 @@
+# Both saved figures are pages of histograms in equal panels. See notes/saved-figures.md.
+
+# Share of dark pixels in each panel, row by row. Bars, axes and text are dark, and the page is white.
+dark_share <- function(file, rows, cols) {
+  page <- png::readPNG(file)
+  dark <- (page[, , 1] + page[, , 2] + page[, , 3])/3 < 0.5
+  row_of <- ceiling(seq_len(nrow(dark))/nrow(dark)*rows)
+  col_of <- ceiling(seq_len(ncol(dark))/ncol(dark)*cols)
+  unlist(lapply(seq_len(rows), function(r) vapply(seq_len(cols), function(c) mean(dark[row_of == r, col_of == c]), numeric(1))))
+}
+
+test_that("every histogram appears in the saved figures", {
+  # run_accretr() is not used, because this test needs its own folder.
+  folder <- tempfile("figures")
+  dir.create(folder)
+  old_dir <- setwd(folder)
+  on.exit(setwd(old_dir))
+  expect_no_warning(AccretR(body = "Enceladus", particle_radius_fn = runaway_growth, bootstrap_n = 20, cores = 2, seed = 1, out_file = NA))
+  expect_true(all(dark_share("AccretR_body_result_plot.png", 3, 2) > 0.01))
+  expect_true(all(dark_share("AccretR_composition_result_plot.png", 6, 3) > 0.01)) # 13 elements, Ni, Cr, Mn, P and water
+})

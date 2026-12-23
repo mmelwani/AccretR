@@ -97,7 +97,7 @@ The code has been run successfully on the Texas Advanced Computing Center (TACC)
 
 ## Tests
 
-The tests need the `testthat` package. From the repository folder:
+The tests need the `testthat` and `png` packages. From the repository folder:
 
 ```sh
 Rscript tests/testthat.R
