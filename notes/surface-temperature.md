@@ -1,6 +1,6 @@
 # Surface temperature
 
-The surface temperature is now calculated once, from the final mass and radius of the body. v2.0.0 added the full temperature rise again for every particle, so it reported millions of kelvin and the value depended on particle size. The second temperature output, "temperature difference at body surface over accretion disk temperature", had the same error and is withdrawn.
+AccretR estimates how hot impacts could make the surface of a body when it reaches its final mass and radius. The estimate is an upper limit for impacts at orbital speed, because it leaves out the heat that the surface radiates to space. Version 2.0.0 added the full temperature rise again for every particle, so its surface temperatures of up to millions of kelvin are wrong.
 
 ## Equation
 
@@ -12,7 +12,7 @@ This is Equation 25 of Lunine and Stevenson (1982), https://doi.org/10.1016/0019
 |---|---|---|
 | T_nebula | Disk temperature, K | Argument of `AccretR()` |
 | ρ, R | Mean density (kg/m³) and radius (m) of the body | Growth track |
-| Cp | Specific heat of the accreted material, J/kg/K | Mass-weighted mean of the values in `AccretR.R` |
+| Cp | Specific heat of the accreted material, J/kg/K | Mass-weighted mean of the values in `AccretR_materials.csv` |
 | Xᵢ | Mass fraction of species i in the accreted material | Water only, with the maximal water content from `notes/maximal-water.md` |
 | Lᵢ | Latent heat, J/kg | 3.34e5 for melting and 2.26e6 for vaporization |
 | Cᵢ | Specific heat of species i, J/kg/K | 4184 for water |
@@ -40,7 +40,7 @@ These are for a Europa of 4.799e22 kg and 1560.8 km, for which GM/(2R) = 1.026e6
 | Cp (J/kg/K) | X | T_nebula (K) | T (K) | Case |
 |---|---|---|---|---|
 | 500 | 0 | 30 | 2082.1 | No water |
-| 500 | 0.1276 | 30 | 2003.0 | CM chondrite of v2.0.0, cooled 10 K by melting and 69 K by vaporization |
+| 500 | 0.1276 | 30 | 2003.0 | CM chondrite of the 2021 recipe, cooled 10 K by melting and 69 K by vaporization |
 | 2510 | 0.1276 | 30 | 375.5 | Limited by vaporization |
 | 3000 | 0.8 | 30 | 308.2 | Melting only |
 | 4300 | 0.5 | 40 | 273.15 | Limited by melting |

@@ -4,7 +4,17 @@
 
 AccretR is a Monte Carlo code that calculates the mass, radius and bulk composition of a planetary body as it accretes along a specified growth track. Accretion can be orderly/hierarchical, runaway, or random. The model tracks the concentrations of H, C, N, O, Na, Mg, Al, Si, P, S, Cl, K, Ca, Cr, Mn, Fe and Ni. It also calculates accretional heat, and the maximal water content, which is limited by the available H or O.
 
-The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from CI, CM, CR, CK, CO and CV carbonaceous chondrite meteorites, cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. Their compositions, densities and heat capacities are in `AccretR_materials.csv`.
+The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from carbonaceous chondrites (primitive meteorites, in the groups CI, CM, CR, CK, CO and CV), cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. Their compositions, densities and heat capacities are in `AccretR_materials.csv`.
+
+## How the model works
+
+1. A body starts as a small seed, and particles are added to it. The user chooses the size of the particles.
+2. Each particle is made of one material, such as CM chondrite or ice, picked at random. The user sets the probability of each material.
+3. After each particle, the radius of the body is calculated from its mass with a growth track, which is an equation that relates mass to radius for each type of body. The density of the body therefore follows from the growth track and does not depend on the materials.
+4. The body is complete when it reaches its final radius, which is the measured radius for the moons and Ceres, for example 1,560.8 km for Europa, and twice the radius of the Earth for the super-Earths. Its composition is the sum of its particles.
+5. Many bodies are built in this way. Their mean is the expected composition, and their standard deviation shows how much it varies by chance. This variation is larger for large particles, because fewer of them make up a body. It does not include the uncertainty of the material compositions.
+
+The maximal water content is the water that would form if all the hydrogen of the body combined with its oxygen. A real body has less, because some hydrogen and oxygen stay in rock and organic matter.
 
 ## Requirements
 
@@ -16,7 +26,7 @@ install.packages(c("foreach", "iterators", "doParallel", "plyr", "ggplot2", "sca
 
 ## Usage
 
-Keep `AccretR.R` and `AccretR_materials.csv` in the same folder. Source `AccretR.R` in R or RStudio and call `AccretR()` with the arguments for the scenario. Since v2.0.0, changing the scenario does not require editing the code.
+Keep `AccretR.R` and `AccretR_materials.csv` in the same folder. Source `AccretR.R` in R or RStudio and call `AccretR()` with the arguments for the scenario.
 
 ```r
 source("AccretR.R")

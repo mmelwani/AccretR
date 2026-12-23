@@ -1,14 +1,14 @@
 # Number or mass fractions in `material_prob`
 
-The new argument `material_prob_type` states whether `material_prob` gives fractions of the number of particles or of the accreted mass. The default, `"number"`, is what v2.0.0 did, so no existing result changes.
+`material_prob` sets how much of each material a body receives. The argument `material_prob_type` states whether these fractions count particles (`"number"`, the default) or mass (`"mass"`). The two differ because a particle of a dense material adds more mass than a particle of the same size made of a light one.
 
 ## Equation
 
-Particle size does not depend on material, so a dense material adds more mass per particle than a light one. To make material j supply the mass fraction wⱼ, the code picks it with probability
+To make material j supply the mass fraction wⱼ, the code picks it with probability
 
 pⱼ = (wⱼ/ρⱼ) / Σ (wₖ/ρₖ)
 
-where ρ is the particle density in kg/m³ from `AccretR.R`. With `"number"`, the code uses `material_prob` unchanged. The equation follows from mass = density × volume and has no range limit.
+where ρ is the particle density in kg/m³ from `AccretR_materials.csv`. With `"number"`, the code uses `material_prob` unchanged. The equation follows from mass = density × volume and has no range limit.
 
 ## Limits
 

@@ -1,6 +1,6 @@
 # Accretion energy
 
-v2.0.0 added G M/R once per particle, which is an energy per kilogram, and labeled the sum in joules. The result therefore depended on the number of particles. Each impact is now weighted by its mass, and the sum is in joules.
+A growing body releases gravitational energy with every impact. AccretR adds up this energy over all impacts. Version 2.0.0 left out the mass of each impact, so its accretion energies are wrong.
 
 ## Equation
 
