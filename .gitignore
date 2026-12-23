@@ -1,3 +1,5 @@
 AccretR_logo.svg
 .Rhistory
 testthat-problems.rds
+*.Rcheck
+AccretR_*.tar.gz

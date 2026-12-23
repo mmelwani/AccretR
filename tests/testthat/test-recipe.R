@@ -16,3 +16,11 @@ test_that("an unknown recipe is rejected", {
     expect_error(run_accretr(recipe = bad_recipe), "Unknown recipe")
   }
 })
+
+test_that("a size function can use an object from the user's workspace", {
+  assign("largest_share", 0.5, envir = globalenv())
+  on.exit(rm("largest_share", envir = globalenv()))
+  from_workspace <- eval(quote(function(r) runif(1, 0.1*r, largest_share*r)), globalenv())
+  run <- function(size) numeric_results(run_accretr(body = "Enceladus", particle_radius_fn = size, bootstrap_n = 4, cores = 2, seed = 1))
+  expect_identical(run(from_workspace), run(runaway_growth))
+})

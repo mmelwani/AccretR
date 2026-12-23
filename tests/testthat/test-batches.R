@@ -22,11 +22,9 @@ accrete_one_by_one <- function(body_preset, seed_radius_m, particle_radius_fn, p
   list(mass_by_material = mass_by_material, mass = mass, radius = radius, E_accretion = E_accretion, N_particles = N_particles)
 }
 
-# Run AccretR() with the loop above. The workers copy AccretR_accrete() from the global environment.
+# Run AccretR() with the loop above. The workers load the installed package and would not see the replacement, so the bodies are built in this session.
 with_one_by_one <- function(code) {
-  original <- AccretR_accrete
-  on.exit(assign("AccretR_accrete", original, envir = globalenv()))
-  assign("AccretR_accrete", accrete_one_by_one, envir = globalenv())
+  local_mocked_bindings(AccretR_accrete = accrete_one_by_one, parLapply = function(cl, X, fun) lapply(X, fun), .package = "AccretR")
   force(code)
 }
 

@@ -4,11 +4,10 @@ open_workers <- function() nrow(showConnections())
 # Count calls to stopCluster() while `code` runs. Open connections alone can miss a leak, because R closes forgotten ones whenever it next collects garbage.
 count_cluster_stops <- function(code) {
   stops <- 0
-  assign("stopCluster", function(cl) {
+  local_mocked_bindings(stopCluster = function(cl) {
     stops <<- stops + 1
     parallel::stopCluster(cl)
-  }, envir = globalenv())
-  on.exit(rm("stopCluster", envir = globalenv()))
+  }, .package = "AccretR")
   force(code)
   stops
 }
