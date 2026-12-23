@@ -15,26 +15,13 @@ where ρ is the particle density in kg/m³ from `AccretR.R`. With `"number"`, th
 - The mass fractions are averages over many particles. A single body differs from them by chance, and runaway growth, with few particles, gives the largest differences.
 - Particle size must not depend on material, which is true for every `particle_radius_fn`, because it receives only the radius of the body.
 
-## Expected results, set before the code was written
+## Effect on the 2021 recipe
 
-For many particles, the hydrogen of the mix gives the maximal water of the 2021 Europa recipe:
+For many particles, the hydrogen of the mix gives the maximal water by hand. The other columns are means ± standard deviations over bodies, with seed 2021.
 
-| `material_prob_type` | Weight of each material | Maximal water (wt. %) |
-|---|---|---|
-| `"number"` | probability × density | 3.548 |
-| `"mass"` | probability | 3.978 |
-
-The test builds 20 bodies from 100 km particles. A separate v2.0.0 run gave a standard deviation of 0.07 wt. % for this particle size, so the mean must be within four standard errors, 4 × 0.07/√20 = 0.063 wt. %.
+| `material_prob_type` | Weight of each material | Maximal water by hand (wt. %) | Runaway growth, 300 bodies | 100 km particles, 20 bodies |
+|---|---|---|---|---|
+| `"number"` | probability × density | 3.548 | 3.55 ± 0.62 | 3.57 ± 0.07 |
+| `"mass"` | probability | 3.978 | 3.97 ± 0.74 | 3.98 ± 0.10 |
 
 The default mix of ice and CI chondrite, `c(0.5, 0.5)`, is 36.9% ice by mass with `"number"` and 50% with `"mass"`.
-
-## Measured results
-
-These results are for maximal water in wt. %, with R 4.3.3 and seed 2021. Values are means ± standard deviations over bodies.
-
-| Particles | Bodies | `"number"` | `"mass"` |
-|---|---|---|---|
-| Runaway growth | 300 | 3.55 ± 0.62 | 3.97 ± 0.74 |
-| 100 km | 20 | 3.57 ± 0.07 | 3.98 ± 0.10 |
-
-The standard deviation with `"mass"` is larger than the 0.07 assumed for the test limit, so that test is stricter than four standard errors.

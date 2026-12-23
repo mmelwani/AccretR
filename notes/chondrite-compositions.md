@@ -54,7 +54,7 @@ All values are in wt. %.
 
 ## Heat capacities
 
-Every chondrite keeps the v2.0.0 heat capacity of 500 J/(kg K). Only the cited sources change, because v2.0.0 cited a compilation, Ostrowski and Bryson (2019). The primary papers support 500 as a rounded average over 77 to 300 K for CV, CO and CR. For CM it is about 10% too low, and CK and CI have no measurement in these papers.
+Every chondrite keeps the v2.0.0 heat capacity of 500 J/(kg K). The primary papers support 500 as a rounded average over 77 to 300 K for CV, CO and CR. For CM it is about 10% too low, and CK and CI have no measurement in these papers.
 
 | Material | Published value, J/(kg K) | Source |
 |---|---|---|
@@ -78,33 +78,12 @@ Limits:
 - **The CI value is probably too low.** Consolmagno et al. (2013) expect meteorites rich in OH, such as CM and CI, to have a higher heat capacity than their CR sample.
 - The heat capacity has no effect on the composition.
 
-Expected result: no output changes, because no value changes. The `_2021` rows keep the source stated in v2.0.0.
+The `_2021` rows keep the source stated in v2.0.0.
 
 ## Published values of the 2021 recipe
 
 The six chondrite compositions of v2.0.0 stay in `AccretR_materials.csv` as CI_2021, CM_2021, CV_2021, CO_2021, CK_2021 and CR_2021. Only the recipe `"Europa2021"` uses them.
 
-## Expected results, set before the new values were entered
+## Effect on the 2021 mix
 
-- The recipe `"Europa2021"` still gives 3.55 ± 0.62 wt. % maximal water with 300 bodies and seed 2021.
-- All seven v2.0.0 reference runs still match, because they now name the v2.0.0 compositions explicitly. No quantity is dropped from the comparison.
-- The elements of each material add up to 100 within 0.01 wt. %.
-- By hand, the mass-weighted hydrogen of the 2021 mix gives 3.548 wt. % maximal water with the old compositions and 3.450 with the new ones, a change of -0.098. With one seed, both runs accrete the same particles, so the change is known better than either mean. The CM fraction causes most of the spread between bodies. Replacing the old CM hydrogen with the new value changes the maximal water by about a quarter as much per unit of CM as the CM fraction does itself, so the change per body has a standard deviation of about 0.62 / 4 = 0.15. The limit for 300 bodies is 4 × 0.15 / √300 = 0.035.
-- Maximal water of each material, from H × 8.93648 (see `maximal-water.md`), in wt. %:
-
-| | CI | CM | CV | CO | CK | CR |
-|---|---|---|---|---|---|---|
-| v2.0.0 | 17.927 | 12.761 | 2.565 | 0.634 | 2.547 | 2.851 |
-| New | 16.836 | 10.491 | 2.556 | 0.912 | 2.547 | 3.834 |
-
-## Measured results
-
-These results are from R 4.3.3, for Europa with seed 2021 (first two rows, 300 bodies) or seed 1 (last row, 30 bodies).
-
-| Mix | Maximal water, v2.0.0 compositions (wt. %) | Maximal water, new compositions (wt. %) |
-|---|---|---|
-| Recipe `"Europa2021"`, which keeps the v2.0.0 compositions | 3.55 ± 0.62 | does not apply |
-| Same seven materials and fractions | 3.55 ± 0.62 | 3.46 ± 0.50 |
-| CI, CM and comet 67P, as in the README example | 12.82 ± 0.02 | 10.56 ± 0.02 |
-
-The change for the seven-material mix is -0.089, within the limit of -0.098 ± 0.035. All seven v2.0.0 reference runs match. The elements of each material add up to 100 within 0.001 wt. %. The mean surface temperature of the seven-material mix changes from 2105.2 to 2105.7 K.
+The seven-material mix of the 2021 recipe gives 3.55 ± 0.62 wt. % maximal water with the v2.0.0 compositions, and 3.40 ± 0.48 wt. % with the current ones (300 bodies, seed 2021).

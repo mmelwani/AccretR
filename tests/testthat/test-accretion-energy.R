@@ -1,4 +1,4 @@
-# A uniform sphere releases 3GM/5R per kilogram as it accretes, whatever the size of the particles. Limits are from notes/accretion-energy.md.
+# A uniform sphere releases 3GM/5R per kilogram as it accretes, whatever the size of the particles. The growth track gives 1.6% less, as described in notes/accretion-energy.md.
 europa_energy <- function(particle_radius_m) {
   # The 1% spread in size keeps the bodies from being identical, because the histograms fail when every value is the same.
   result <- run_accretr(body = "Europa", material_list = list(list("CM", CM_composition)), material_prob = 1,

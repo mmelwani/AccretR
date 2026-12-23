@@ -20,7 +20,8 @@ test_that("the 2021 Europa recipe keeps the compositions and result it had befor
 })
 
 test_that("the default compositions change the water of the 2021 mix as calculated by hand", {
-  # The change of -0.157 and its limit are from notes/comet-67p-composition.md. The same seed accretes the same particles in both runs.
+  # The change of -0.157 is the hand calculation in notes/comet-67p-composition.md. The same seed accretes the same particles in both runs, so the change has a smaller spread than either mean.
+  # Most of the spread of 0.62 comes from the CM fraction. The new CM hydrogen is 19% lower, which gives the change a standard deviation of about 0.16 per body. The limit is four standard errors, 4*0.16/sqrt(300) = 0.037.
   default_mix <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition), list("Comet", Comet_67P_ice_rich),
                       list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition))
   # The comet lacks only Ni, so the warning has one line.

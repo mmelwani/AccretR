@@ -42,7 +42,7 @@ AccretR_script_folder <- function(){
   getwd()
 }
 
-# Read the material data file. It has one row per material and quantity, described in notes/material-data-file.md.
+# Read the material data file. It has one row per material and quantity, described in README.md.
 AccretR_read_materials <- function(file){
   if (!file.exists(file)) {
     stop("The material data file was not found: ", file, ". Keep AccretR_materials.csv in the same folder as AccretR.R.", call. = FALSE)

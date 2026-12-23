@@ -73,23 +73,10 @@ The columns for `Comet_67P_ice_rich` and `Comet_67P_2021` add up to 100.001 beca
 - The other dust ratios are uncertain by a factor of about 2 or more. These uncertainties are not in `AccretR_materials.csv`, and AccretR does not use them.
 - The heat capacity is a constant 1000 J/(kg K), which ignores its change with temperature and dust-to-ice ratio. Hu et al. (2019) give 500 to 1500 J/(kg K) as the range of commonly adopted values. The value affects the surface temperature and has no effect on the composition.
 
-## Expected results, set before the code was written
+## Hand calculations
 
-- The weight percentages of the dust match Fig. 10 of Bardyn et al. (2017): O 41, C 30, Si 13, Fe 7.5, H 2.5 and Mg 1.3 wt. %. By hand they are 40.5, 30.4, 13.1, 7.4, 2.5 and 1.3.
+- The weight percentages of the dust are O 40.5, C 30.4, Si 13.1, Fe 7.4, H 2.5 and Mg 1.3. Fig. 10 of Bardyn et al. (2017) gives 41, 30, 13, 7.5, 2.5 and 1.3.
 - Maximal water of the pure comet is 37.265 wt. % at a ratio of 3 and 29.920 wt. % at a ratio of 7. Hydrogen sets the limit in both, because the oxygen would allow 57.4 and 51.5 wt. %. Oxygen sets the limit of 45.774 wt. % for `Comet_67P_2021`.
-- The recipe `"Europa2021"` still gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match.
-- The seven-material 2021 mix with the current compositions gives 3.391 wt. % by hand, which was 3.399 with the earlier comet. With one seed, the change from the recipe is 3.391 - 3.548 = -0.157, with the same limit of 0.037 as in `nickel-chromium-manganese-phosphorus.md`. Ni, Cr, Mn and P stay at 1.359, 0.355, 0.157 and 0.106 wt. %.
-- The README example of CI, CM and comet gives 10.33 wt. % by hand with a comet fraction in the middle of its range, which was 10.36.
-- The only warning for a mix of chondrites and comet names Ni.
+- The seven-material 2021 mix with the current compositions gives 3.391 wt. % maximal water, 0.157 less than with the compositions of the recipe.
 
-## Measured results
-
-These results are from R 4.3.3, for Europa with seed 2021 and 300 bodies (first two rows), or seed 1 and 30 bodies (last row). The last row uses one comet fraction drawn from the README range. All values are in wt. %.
-
-| Mix | Maximal water, earlier comet | Maximal water, current comet |
-|---|---|---|
-| Recipe `"Europa2021"` | 3.55 ± 0.62 | 3.55 ± 0.62, because the recipe keeps the earlier comet |
-| Same seven materials with the current compositions | 3.41 ± 0.49 | 3.40 ± 0.48 |
-| CI, CM and comet 67P, as in the README example | 10.34 ± 0.02 | 10.32 ± 0.01 |
-
-The maximal water of the seven-material mix changes by -0.150 from the recipe, within the limit of -0.157 ± 0.037. All seven v2.0.0 reference runs match.
+`AccretR()` gives 3.40 ± 0.48 wt. % for that mix with 300 bodies and seed 2021.

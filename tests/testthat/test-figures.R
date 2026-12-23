@@ -1,4 +1,4 @@
-# Both saved figures are pages of histograms in equal panels. See notes/saved-figures.md.
+# Both saved figures are pages of histograms in equal panels.
 
 # Share of dark pixels in each panel, row by row. Bars, axes and text are dark, and the page is white.
 dark_share <- function(file, rows, cols) {

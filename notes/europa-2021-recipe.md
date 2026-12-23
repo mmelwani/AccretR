@@ -1,6 +1,6 @@
 # The 2021 Europa recipe
 
-`AccretR(recipe = "Europa2021")` runs the model behind the 3.5 ± 0.6 wt. % maximal water in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143. The change adds no equation and alters no result.
+`AccretR(recipe = "Europa2021")` runs the model behind the 3.5 ± 0.6 wt. % maximal water in Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143.
 
 ## Settings
 
@@ -20,12 +20,6 @@ The comet fraction of 6.94e-3 is 1/12², the 15 AU end of the 15 to 30 AU range 
 - The spread of ± 0.6 wt. % comes from the small number of particles per body. It does not include the uncertainty of the compositions or fractions.
 - The recipe uses the comet composition of v2.0.0, stored as `Comet_67P_2021`.
 
-## Expected results, set before the code was written
-
-- The recipe gives the same numbers as the same settings passed as arguments, for the same seed.
-- 300 bodies give 3.57 ± 0.21 wt. % maximal water with a standard deviation of 0.63 ± 0.15 wt. %, the limits already used by the test of this recipe.
-- An argument in the call replaces the value in the recipe.
-
-## Measured results
+## Result
 
 With R 4.3.3 and seed 2021, 300 bodies give 3.55 ± 0.62 wt. % maximal water. The published value is 3.5 ± 0.6 wt. %.

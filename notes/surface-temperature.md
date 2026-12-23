@@ -33,27 +33,17 @@ The second term equals GM/(2R Cp). GM/(2R) is the kinetic energy per kilogram of
 - The paper also considers dehydration of serpentine and brucite for Europa, which is not included.
 - The paper states no range of validity, so the code has no warning for one.
 
-## Expected results, set before the code was changed
+## Hand calculations
 
-These are hand calculations for a Europa of 4.799e22 kg and 1560.8 km, for which GM/(2R) = 1.026e6 J/kg.
+These are for a Europa of 4.799e22 kg and 1560.8 km, for which GM/(2R) = 1.026e6 J/kg.
 
 | Cp (J/kg/K) | X | T_nebula (K) | T (K) | Case |
 |---|---|---|---|---|
 | 500 | 0 | 30 | 2082.1 | No water |
-| 500 | 0.1276 | 30 | 2003.0 | CM chondrite, cooled 10 K by melting and 69 K by vaporization |
+| 500 | 0.1276 | 30 | 2003.0 | CM chondrite of v2.0.0, cooled 10 K by melting and 69 K by vaporization |
 | 2510 | 0.1276 | 30 | 375.5 | Limited by vaporization |
 | 3000 | 0.8 | 30 | 308.2 | Melting only |
 | 4300 | 0.5 | 40 | 273.15 | Limited by melting |
 | 4300 | 0.1276 | 30 | 268.6 | Too cold to melt |
 
-A CM Europa built by `AccretR()` must be within 0.5% of 2003 K with both 100 km and 30 km particles, and the two must agree within 0.1%.
-
-## Measured results
-
-These results are from R 4.3.3, with T_nebula = 30 K.
-
-| Europa | T (K) |
-|---|---|
-| CM chondrite, 100 km particles | 2003.3 |
-| CM chondrite, 30 km particles | 2003.1 |
-| 2021 recipe, 300 bodies, seed 2021 | 2105 ± 37 |
+`AccretR()` gives 2003.3 K for a Europa of that CM chondrite with 100 km particles and 2003.1 K with 30 km particles. The 2021 recipe gives 2105 ± 37 K with 300 bodies and seed 2021.
