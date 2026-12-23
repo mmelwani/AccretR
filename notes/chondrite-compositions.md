@@ -52,6 +52,34 @@ All values are in wt. %.
 - The CI nitrogen uncertainty is from Table 4 (970 ppm). The text of the same paper gives 447 ppm.
 - AccretR does not use the uncertainties yet.
 
+## Heat capacities
+
+Every chondrite keeps the v2.0.0 heat capacity of 500 J/(kg K). Only the cited sources change, because v2.0.0 cited a compilation, Ostrowski and Bryson (2019). The primary papers support 500 as a rounded average over 77 to 300 K for CV, CO and CR. For CM it is about 10% too low, and CK and CI have no measurement in these papers.
+
+| Material | Published value, J/(kg K) | Source |
+|---|---|---|
+| CV | 511 ± 26, two meteorites | [Consolmagno et al. (2013)](https://doi.org/10.1016/j.pss.2013.07.009), Table 1c, average over 77 to 300 K |
+| CO | 501 ± 12, two meteorites | Same table |
+| CR | 535 ± 12, one meteorite | Same table |
+| CM | 475 to 595, mean 550, five meteorites | [Opeil et al. (2020)](https://doi.org/10.1111/maps.13556), fits in Table 3, averaged here over 77 to 300 K |
+| CK | 500 at 200 K, assumed | [Opeil et al. (2010)](https://doi.org/10.1016/j.icarus.2010.01.021), Table 2 |
+| CI | None in these papers | 500 is assumed |
+
+Consolmagno et al. (2013) call their results preliminary.
+
+Opeil et al. (2010) adapted the CK value from [Yomogida and Matsui (1983)](https://doi.org/10.1029/JB088iB11p09513), but do not explain the step to 500. Yomogida and Matsui give no heat capacity for a carbonaceous chondrite. Their values are calculated from the minerals of average H and L ordinary chondrites (Fig. 3).
+
+The CM average is the integral of c(T) = G + H T + J T² + L T³ + M T⁴ from 77 to 300 K, divided by 223 K. By hand it is 594.7 for Cold Bokkeveld, 556.7 for Jbilet Winselwan, 569.9 for Murchison, 555.3 for Murray and 475.2 for NWA 7309.
+
+Limits:
+
+- **Heat capacity rises with temperature.** The CM fits give 163 to 211 J/(kg K) at 77 K, 534 to 664 at 200 K and 681 to 859 at 300 K. The temperature rise from impacts depends on the average from the disk temperature to the final temperature. From the default 30 K, the five CM fits average 334 J/(kg K) up to 200 K, 409 up to 250 K and 474 up to 300 K. The constant 500 therefore underestimates the temperature of colder bodies and overestimates that of bodies that become warmer than about 300 K. If the heat capacity stayed at its 300 K value above 300 K, the change would come between 290 and 437 K for the five meteorites, and at 323 K for their mean. A constant 800 J/(kg K) would make the rise 0.625 times as large.
+- **The rise continues above 300 K.** The calculated values of Yomogida and Matsui (1983) increase up to at least 500 K. Dividing the conductivity in their Table 8 by the diffusivity and the bulk density gives about 550 J/(kg K) at 200 K, 720 at 300 K and 860 at 500 K for H chondrites, and 570, 760 and 910 for L chondrites.
+- **The CI value is probably too low.** Consolmagno et al. (2013) expect meteorites rich in OH, such as CM and CI, to have a higher heat capacity than their CR sample.
+- The heat capacity has no effect on the composition.
+
+Expected result: no output changes, because no value changes. The `_2021` rows keep the source stated in v2.0.0.
+
 ## Published values of the 2021 recipe
 
 The six chondrite compositions of v2.0.0 stay in `AccretR_materials.csv` as CI_2021, CM_2021, CV_2021, CO_2021, CK_2021 and CR_2021. Only the recipe `"Europa2021"` uses them.
