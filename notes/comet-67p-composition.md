@@ -1,6 +1,6 @@
 # Composition of comet 67P
 
-`Comet_67P` now uses the element ratios of [Rubin et al. (2019)](https://doi.org/10.1093/mnras/stz2086), with 3 parts dust to 1 part ice by mass. A second material, `Comet_67P_ice_rich`, uses equal masses of dust and ice. The composition of v2.0.0 stays available as `Comet_67P_2021`, and the recipe `"Europa2021"` uses it.
+`Comet_67P` now uses the element ratios of [Rubin et al. (2019)](https://doi.org/10.1093/mnras/stz2086), with 3 parts dust to 1 part ice by mass. A second material, `Comet_67P_dust_rich`, uses 7 parts dust to 1 part ice. The composition of v2.0.0 stays available as `Comet_67P_2021`, and the recipe `"Europa2021"` uses it.
 
 ## Equations
 
@@ -42,41 +42,41 @@ The ratios are the bulk ice and dust columns of Table 3 in Rubin et al. (2019). 
 
 ## Values
 
-| wt. % | `Comet_67P`, ratio 3 | `Comet_67P_ice_rich`, ratio 1 | `Comet_67P_2021` |
+| wt. % | `Comet_67P`, ratio 3 | `Comet_67P_dust_rich`, ratio 7 | `Comet_67P_2021` |
 |---|---|---|---|
-| H | 4.170 | 5.814 | 11.283 |
-| C | 24.088 | 17.771 | 26.814 |
-| Mg | 0.974 | 0.649 | 0.985 |
-| Al | 0.164 | 0.110 | 0.178 |
-| Si | 9.811 | 6.541 | 10.434 |
-| S | 2.242 | 2.349 | 1.789 |
-| Ca | 0.076 | 0.051 | 0.082 |
-| Fe | 5.577 | 3.718 | 6.035 |
-| O | 51.012 | 61.523 | 40.652 |
-| Na | 0.642 | 0.428 | 0.696 |
-| K | 0.029 | 0.019 | 0.031 |
-| Cl | 0.005 | 0.011 | 0.001 |
-| N | 1.077 | 0.923 | 1.021 |
+| H | 4.170 | 3.348 | 11.283 |
+| C | 24.088 | 27.246 | 26.814 |
+| Mg | 0.974 | 1.136 | 0.985 |
+| Al | 0.164 | 0.192 | 0.178 |
+| Si | 9.811 | 11.446 | 10.434 |
+| S | 2.242 | 2.188 | 1.789 |
+| Ca | 0.076 | 0.089 | 0.082 |
+| Fe | 5.577 | 6.506 | 6.035 |
+| O | 51.012 | 45.756 | 40.652 |
+| Na | 0.642 | 0.749 | 0.696 |
+| K | 0.029 | 0.034 | 0.031 |
+| Cl | 0.005 | 0.003 | 0.001 |
+| N | 1.077 | 1.153 | 1.021 |
 | Ni | no value | no value | no value |
-| Cr | 0.048 | 0.032 | no value |
-| Mn | 0.082 | 0.055 | no value |
-| P | 0.004 | 0.007 | no value |
+| Cr | 0.048 | 0.056 | no value |
+| Mn | 0.082 | 0.096 | no value |
+| P | 0.004 | 0.002 | no value |
 
-Each column adds up to 100.001 because of rounding.
+The columns for `Comet_67P` and `Comet_67P_2021` add up to 100.001 because of rounding. The column for `Comet_67P_dust_rich` adds up to 100.000.
 
 ## Limits
 
 - **P and Cl are lower limits.** They come from the ice only, because the papers give no value for the dust. The code cannot detect this, so it gives no warning.
 - **Ni has no value.** Neither paper gives one. A mix with the comet therefore reports Ni as a lower limit, with a warning.
-- **Dust hydrogen is uncertain.** At a ratio of 3, dust supplies 45% of the hydrogen. With the H/C of 1.04 ± 0.16 from Isnard et al. (2019), and C/O fixed at 1.00, the maximal water of the pure comet is 38.1 wt. %, with a range of 35.4 to 40.7. The comet keeps the published H/O of 0.99, which gives 37.3 and lies inside this range. The published range of H/O in the dust is wider, 0.42 to 2.13, because C/O is also uncertain. That range alone changes the maximal water of the pure comet from 37.3 to between 27.6 and 55.7 wt. %.
-- **The dust-to-ice ratio is uncertain.** A ratio of 7, the upper end of the range in Pätzold et al. (2019), gives 29.9 wt. % maximal water. `Comet_67P_ice_rich` is an ice-rich limit, and its ratio of 1 is outside that range.
+- **Dust hydrogen is uncertain.** Dust supplies 45% of the hydrogen at a ratio of 3, and 66% at a ratio of 7. At a ratio of 3, with the H/C of 1.04 ± 0.16 from Isnard et al. (2019), and C/O fixed at 1.00, the maximal water of the pure comet is 38.1 wt. %, with a range of 35.4 to 40.7. The comet keeps the published H/O of 0.99, which gives 37.3 and lies inside this range. The published range of H/O in the dust is wider, 0.42 to 2.13, because C/O is also uncertain. That range alone changes the maximal water of the pure comet from 37.3 to between 27.6 and 55.7 wt. %.
+- **The dust-to-ice ratio is uncertain.** The two materials are the ends of the range of 3 to 7 in Pätzold et al. (2019). The maximal water of the pure comet falls from 37.3 to 29.9 wt. % across this range.
 - The other dust ratios are uncertain by a factor of about 2 or more. These uncertainties are not in `AccretR_materials.csv`, and AccretR does not use them.
 - The heat capacity is a constant 1000 J/(kg K), which ignores its change with temperature and dust-to-ice ratio. Hu et al. (2019) give 500 to 1500 J/(kg K) as the range of commonly adopted values. The value affects the surface temperature and has no effect on the composition.
 
 ## Expected results, set before the code was written
 
 - The weight percentages of the dust match Fig. 10 of Bardyn et al. (2017): O 41, C 30, Si 13, Fe 7.5, H 2.5 and Mg 1.3 wt. %. By hand they are 40.5, 30.4, 13.1, 7.4, 2.5 and 1.3.
-- Maximal water of the pure comet is 37.265 wt. % at a ratio of 3 and 51.957 wt. % at a ratio of 1. Hydrogen sets the limit in both, because the oxygen would allow 57.4 and 69.3 wt. %. Oxygen sets the limit of 45.774 wt. % for `Comet_67P_2021`.
+- Maximal water of the pure comet is 37.265 wt. % at a ratio of 3 and 29.920 wt. % at a ratio of 7. Hydrogen sets the limit in both, because the oxygen would allow 57.4 and 51.5 wt. %. Oxygen sets the limit of 45.774 wt. % for `Comet_67P_2021`.
 - The recipe `"Europa2021"` still gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match.
 - The seven-material 2021 mix with the current compositions gives 3.391 wt. % by hand, which was 3.399 with the earlier comet. With one seed, the change from the recipe is 3.391 - 3.548 = -0.157, with the same limit of 0.037 as in `nickel-chromium-manganese-phosphorus.md`. Ni, Cr, Mn and P stay at 1.359, 0.355, 0.157 and 0.106 wt. %.
 - The README example of CI, CM and comet gives 10.33 wt. % by hand with a comet fraction in the middle of its range, which was 10.36.
