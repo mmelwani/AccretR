@@ -1,6 +1,6 @@
 # Surface temperature
 
-The surface temperature is now calculated once, from the final mass and radius of the body. v2.0.0 added the full temperature rise again for every particle, so it reported millions of kelvin and the value depended on particle size. The second temperature output, "temperature difference at body surface over accretion disk temperature", had the same error and is withdrawn.
+AccretR estimates how hot impacts could make the surface of a body when it reaches its final mass and radius. The estimate is an upper limit for impacts at orbital speed, because it leaves out the heat that the surface radiates to space. Version 2.0.0 added the full temperature rise again for every particle, so its surface temperatures of up to millions of kelvin are wrong.
 
 ## Equation
 
@@ -12,7 +12,7 @@ This is Equation 25 of Lunine and Stevenson (1982), https://doi.org/10.1016/0019
 |---|---|---|
 | T_nebula | Disk temperature, K | Argument of `AccretR()` |
 | ρ, R | Mean density (kg/m³) and radius (m) of the body | Growth track |
-| Cp | Specific heat of the accreted material, J/kg/K | Mass-weighted mean of the values in `AccretR.R` |
+| Cp | Specific heat of the accreted material, J/kg/K | Mass-weighted mean of the values in `AccretR_materials.csv` |
 | Xᵢ | Mass fraction of species i in the accreted material | Water only, with the maximal water content from `notes/maximal-water.md` |
 | Lᵢ | Latent heat, J/kg | 3.34e5 for melting and 2.26e6 for vaporization |
 | Cᵢ | Specific heat of species i, J/kg/K | 4184 for water |
@@ -33,27 +33,19 @@ The second term equals GM/(2R Cp). GM/(2R) is the kinetic energy per kilogram of
 - The paper also considers dehydration of serpentine and brucite for Europa, which is not included.
 - The paper states no range of validity, so the code has no warning for one.
 
-## Expected results, set before the code was changed
+## Hand calculations
 
-These are hand calculations for a Europa of 4.799e22 kg and 1560.8 km, for which GM/(2R) = 1.026e6 J/kg.
+These values were calculated independently of the code. The tests compare most of them with its results.
+
+These are for a Europa of 4.799e22 kg and 1560.8 km, for which GM/(2R) = 1.026e6 J/kg.
 
 | Cp (J/kg/K) | X | T_nebula (K) | T (K) | Case |
 |---|---|---|---|---|
 | 500 | 0 | 30 | 2082.1 | No water |
-| 500 | 0.1276 | 30 | 2003.0 | CM chondrite, cooled 10 K by melting and 69 K by vaporization |
+| 500 | 0.1276 | 30 | 2003.0 | CM chondrite of the 2021 recipe, cooled 10 K by melting and 69 K by vaporization |
 | 2510 | 0.1276 | 30 | 375.5 | Limited by vaporization |
 | 3000 | 0.8 | 30 | 308.2 | Melting only |
 | 4300 | 0.5 | 40 | 273.15 | Limited by melting |
 | 4300 | 0.1276 | 30 | 268.6 | Too cold to melt |
 
-A CM Europa built by `AccretR()` must be within 0.5% of 2003 K with both 100 km and 30 km particles, and the two must agree within 0.1%.
-
-## Measured results
-
-These results are from R 4.3.3, with T_nebula = 30 K.
-
-| Europa | T (K) |
-|---|---|
-| CM chondrite, 100 km particles | 2003.3 |
-| CM chondrite, 30 km particles | 2003.1 |
-| 2021 recipe, 300 bodies, seed 2021 | 2105 ± 37 |
+`AccretR()` gives 2003.3 K for a Europa of that CM chondrite with 100 km particles and 2003.1 K with 30 km particles. The 2021 recipe gives 2105 ± 37 K with 300 bodies and seed 2021.

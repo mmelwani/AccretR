@@ -1,4 +1,4 @@
-# Expected values and limits are from notes/number-or-mass-fractions.md.
+# Expected values are the hand calculations in notes/number-or-mass-fractions.md. The standard deviation over bodies was 0.07 wt. % with 100 km particles in v2.0.0, so the limit for the mean of 20 bodies is four standard errors, 4*0.07/sqrt(20) = 0.063.
 europa_water <- function(...) {
   recipe <- modifyList(europa_2021_recipe(), list(particle_radius_fn = embryos_100km))
   do.call(run_accretr, c(recipe, list(bootstrap_n = 20, cores = 2, seed = 1, ...)))[["Mean maximum H2O wt. %"]]
