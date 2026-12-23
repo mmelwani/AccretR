@@ -274,15 +274,24 @@ AccretR_statistics <- function(all_runs){
   results
 }
 
+# Axis labels with at least three digits, and enough to place each label within 1% of the distance between ticks. format() uses scientific notation where it is shorter.
+AccretR_axis_labels <- function(ticks){
+  spacing <- diff(sort(unique(ticks))) # sort() drops missing values.
+  spacing <- if (length(spacing) > 0) min(spacing) else 0 # A single tick gets all of its digits.
+  digits <- 3
+  while (digits < 15 && any(abs(signif(ticks, digits) - ticks) > 0.01*spacing, na.rm = TRUE)) digits <- digits + 1
+  ifelse(is.na(ticks), NA, format(signif(ticks, digits), digits = 15, trim = TRUE))
+}
+
 # Histogram of one quantity over all bodies, with its median and mean.
-AccretR_histogram <- function(values, label, scientific_axis = FALSE){
-  histogram <- ggplot(data.frame(value = values), aes(x = value)) +
+AccretR_histogram <- function(values, label){
+  ggplot(data.frame(value = values), aes(x = value)) +
     geom_histogram(bins = 15) +
     geom_vline(aes(xintercept = median(value)), color = "red", linetype = "dashed") +
     geom_vline(aes(xintercept = mean(value)), color = "blue", linetype = "dotdash") +
-    xlab(label) + theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean")
-  if (scientific_axis) histogram <- histogram + scale_x_continuous(labels = scientific)
-  histogram
+    scale_x_continuous(labels = AccretR_axis_labels) +
+    xlab(label) + theme_bw() + labs(caption = "Red dashed = median; blue dot-dash = mean") +
+    theme(plot.margin = margin(5.5, 20, 5.5, 5.5)) # Space on the right for the last label
 }
 
 # AccretR() builds a body particle-by-particle via Monte Carlo accretion, bootstrapping `bootstrap_n` full-body realizations to report summary statistics and histograms.
@@ -472,12 +481,12 @@ AccretR <- function(body = "OceanWorld",
 
   # AccretR histogram plots sensu strictu. An element has a histogram only if a material in the mix has a value for it.
   body_plots <- list(
-    N_particles = AccretR_histogram(all_runs[, "number of particles"], "Number of accreting planetesimals", scientific_axis = TRUE),
-    Total_body_radius = AccretR_histogram(all_runs[, "total body radius (m)"], "Total body radius (m)", scientific_axis = TRUE),
-    Total_body_mass = AccretR_histogram(all_runs[, "total body mass (kg)"], "Total body mass (kg)", scientific_axis = TRUE),
+    N_particles = AccretR_histogram(all_runs[, "number of particles"], "Number of accreting planetesimals"),
+    Total_body_radius = AccretR_histogram(all_runs[, "total body radius (m)"], "Total body radius (m)"),
+    Total_body_mass = AccretR_histogram(all_runs[, "total body mass (kg)"], "Total body mass (kg)"),
     Total_body_density = AccretR_histogram(all_runs[, "body bulk density"], expression(paste("Bulk body densities (",kg/m^3,")"))),
-    Accretion_energy = AccretR_histogram(all_runs[, "accretion energy (J)"], "Accretion energies (J)", scientific_axis = TRUE),
-    Temperature_LS1982 = AccretR_histogram(all_runs[, "surface temperature, upper limit without radiation (K)"], "Surface temperature, upper limit without radiation (K)", scientific_axis = TRUE)
+    Accretion_energy = AccretR_histogram(all_runs[, "accretion energy (J)"], "Accretion energies (J)"),
+    Temperature_LS1982 = AccretR_histogram(all_runs[, "surface temperature, upper limit without radiation (K)"], "Surface temperature, upper limit without radiation (K)")
   )
   element_plots <- lapply(setNames(nm = AccretR_elements[tracked]), function(element) AccretR_histogram(all_runs[, paste(element, "wt. %")], paste("Bulk", element, "wt. %")))
   main_plots <- setNames(element_plots[AccretR_main_elements], paste0(AccretR_main_elements, "_wt_perc"))
