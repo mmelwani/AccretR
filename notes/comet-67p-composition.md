@@ -33,8 +33,9 @@ The ratios are the bulk ice and dust columns of Table 3 in Rubin et al. (2019). 
 | Fe | not listed | 0.0526 |
 
 - Bardyn et al. (2017) detected hydrogen and sulfur in the dust but did not quantify them. The paper assumes H/C = 1, and S/Fe = 0.5 as in chondrites. Table 3 of Rubin et al. (2019) leaves dust sulfur blank, so the S/Fe of Bardyn et al. (2017) fills the gap. The CI values in Table 4 of [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w), 5.18 wt. % S and 18.5 wt. % Fe, give an S/Fe of 0.49 by atoms.
+- The dust nitrogen comes from [Fray et al. (2017)](https://doi.org/10.1093/mnras/stx2002), who measured N/C = 0.035 ± 0.011 by atoms, the average of 27 dust particles. The dust column above gives 0.0347 / 1.00 = 0.035.
 - The density is 537.8 ± 0.6 kg/m³, from Table 1 of [Pätzold et al. (2019)](https://doi.org/10.1093/mnras/sty3171), rounded to 538. It is the bulk density before perihelion. The value after perihelion is 537.3 ± 0.6 kg/m³. Both materials use 538, because it is the density of the whole porous nucleus.
-- The heat capacity stays at the v2.0.0 value of 1000 J/(kg K).
+- The heat capacity stays at the v2.0.0 value of 1000 J/(kg K). It is an assumed value. [Hu et al. (2019)](https://doi.org/10.1051/0004-6361/201834631) state in Section 2.3 that little is known about the heat capacity of the comet, and adopt 1000 J/(kg K) for the bulk material (Table 2). Version 2.0.0 cited "Hu et al. (2017)", which fits two papers: [MNRAS 469, S295](https://doi.org/10.1093/mnras/stx1607) and [A&A 604, A114](https://doi.org/10.1051/0004-6361/201629910). Both use 1000 J/(kg K) without giving a reason, so the current comet cites the 2019 paper.
 - Rubin et al. (2019) use dust-to-ice ratios of 1 and 3 as examples. Pätzold et al. (2019) find that a ratio of 3 to 7 is reasonable for the nucleus, and that a ratio of 1 or less is unrealistic, because the nucleus would then be a porous icy body with little dust. The review by [Choukroun et al. (2020)](https://doi.org/10.1007/s11214-020-00662-1) finds it difficult to set firm limits, and describes opposing views.
 
 ## Values
@@ -68,7 +69,7 @@ Each column adds up to 100.001 because of rounding.
 - **Dust hydrogen is assumed.** At a ratio of 3, dust supplies 45% of the hydrogen. The published range of H/O in the dust is 0.42 to 2.13. That range alone changes the maximal water of the pure comet from 37.3 to between 27.6 and 55.7 wt. %.
 - **The dust-to-ice ratio is uncertain.** A ratio of 7, the upper end of the range in Pätzold et al. (2019), gives 29.9 wt. % maximal water. `Comet_67P_ice_rich` is an ice-rich limit, and its ratio of 1 is outside that range.
 - The other dust ratios are uncertain by a factor of about 2 or more. These uncertainties are not in `AccretR_materials.csv`, and AccretR does not use them.
-- The heat capacity is a constant 1000 J/(kg K), which ignores its change with temperature and dust-to-ice ratio.
+- The heat capacity is a constant 1000 J/(kg K), which ignores its change with temperature and dust-to-ice ratio. Hu et al. (2019) give 500 to 1500 J/(kg K) as the range of commonly adopted values. The value affects the surface temperature and has no effect on the composition.
 
 ## Expected results, set before the code was written
 

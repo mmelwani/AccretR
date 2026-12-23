@@ -70,7 +70,7 @@ Comet_67P,K,0.029,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio
 Comet_67P,Cl,0.005,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 3 by mass. Lower limit, because the dust has no value"
 Comet_67P,N,1.077,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
 Comet_67P,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion"
-Comet_67P,heat_capacity,1000,J/(kg K),,Hu et al. (2017)
+Comet_67P,heat_capacity,1000,J/(kg K),,"Hu et al. (2019), Table 2, assumed value"
 Comet_67P,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)"
 Comet_67P,Cr,0.048,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
 Comet_67P,Mn,0.082,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
@@ -89,7 +89,7 @@ Comet_67P_ice_rich,K,0.019,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-
 Comet_67P_ice_rich,Cl,0.011,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 1 by mass. Lower limit, because the dust has no value"
 Comet_67P_ice_rich,N,0.923,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 1 by mass"
 Comet_67P_ice_rich,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion"
-Comet_67P_ice_rich,heat_capacity,1000,J/(kg K),,Hu et al. (2017)
+Comet_67P_ice_rich,heat_capacity,1000,J/(kg K),,"Hu et al. (2019), Table 2, assumed value"
 Comet_67P_ice_rich,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)"
 Comet_67P_ice_rich,Cr,0.032,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 1 by mass"
 Comet_67P_ice_rich,Mn,0.055,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 1 by mass"
@@ -274,4 +274,4 @@ Comet_67P_2021,K,0.031,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et a
 Comet_67P_2021,Cl,0.001,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
 Comet_67P_2021,N,1.021,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
 Comet_67P_2021,density,533,kg/m^3,,Pätzold et al. (2016)
-Comet_67P_2021,heat_capacity,1000,J/(kg K),,Hu et al. (2017)
+Comet_67P_2021,heat_capacity,1000,J/(kg K),,"Hu et al. (2017, MNRAS 469, S295), Table 1, and Hu et al. (2017, A&A 604, A114), Section 4.2.1, assumed value"
