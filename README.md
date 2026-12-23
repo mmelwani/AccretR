@@ -4,7 +4,7 @@
 
 AccretR is a Monte Carlo code that calculates the mass, radius and bulk composition of a planetary body as it accretes along a specified growth track. Accretion can be orderly/hierarchical, runaway, or random. The model tracks the concentrations of H, C, N, O, Na, Mg, Al, Si, P, S, Cl, K, Ca, Cr, Mn, Fe and Ni. It also calculates accretional heat, and the maximal water content, which is limited by the available H or O.
 
-The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from CI, CM, CR, CK, CO and CV carbonaceous chondrite meteorites, cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. Their compositions, densities and heat capacities are in `AccretR_materials.csv`.
+The code can build Jupiter's moon Europa, Saturn's moons Titan and Enceladus, the dwarf planet Ceres, and generic ocean-world/telluric-world super-Earths, from CI, CM, CR, CK, CO and CV carbonaceous chondrite meteorites, the asteroids Ryugu and Bennu, cometary material (using comet 67P/Churyumov-Gerasimenko), and pure water ice. Their compositions, densities and heat capacities are in `AccretR_materials.csv`.
 
 ## Requirements
 
@@ -48,7 +48,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | Argument | Description | Default |
 |---|---|---|
 | `body` | Preset name: one of `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"`, `"TelluricWorld"`. Each preset sets both the growth track and the termination radius. | `"OceanWorld"` |
-| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P_ice_rich`, `Comet_67P_dust_rich`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
+| `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P_ice_rich`, `Comet_67P_dust_rich`, `Ryugu`, `Bennu`, `Water_ice`). `AccretR_materials.csv` lists the full set. | 50/50 water ice + CI chondrite |
 | `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
 | `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
@@ -68,11 +68,12 @@ Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob
 
 - The chondrite compositions are from Lodders et al. (2025) for CI and Lodders (2021) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
 - `Comet_67P_ice_rich` has 3 parts dust to 1 part ice by mass, and `Comet_67P_dust_rich` has 7 parts dust to 1 part ice. `Comet_67P_ice_rich` is the icier end of the range of 3 to 7 in Pätzold et al. (2019), and is still mostly dust. Both use the element ratios of Rubin et al. (2019). Their P and Cl are lower limits because the dust has no values, and the code does not warn about this. The name `Comet_67P` of v2.0.0 no longer exists. `AccretR_material(AccretR_materials, "Comet_67P_2021")` returns its composition. `notes/comet-67p-composition.md` gives the sources and limits.
+- `Ryugu` and `Bennu` are the compositions of the returned asteroid samples, scaled to 100 wt. % over the 17 elements. Ryugu is from Yokoyama et al. (2025), and Bennu from Wang et al. (2027), with O, Si and Cl from Yurimoto et al. (2026). Those three rest on one 22.2 mg analysis, and the silicon may be too high. `notes/ryugu-bennu-compositions.md` gives the sources and limits, including those of the densities.
 - The rows whose material ends in `_2021` are the chondrite and comet compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.
-- The chondrite heat capacities are a constant 500 J/(kg K), rounded from measurements between 77 and 300 K for CM, CV, CO and CR, and assumed for CI and CK. Heat capacity rises with temperature, so the constant value overestimates the surface temperature of bodies that become warmer than about 300 K, and underestimates that of colder bodies. `notes/chondrite-compositions.md` gives the sources.
+- The chondrite heat capacities are a constant 500 J/(kg K), rounded from measurements between 77 and 300 K for CM, CV, CO and CR, and assumed for CI and CK. Heat capacity rises with temperature, so the constant value overestimates the surface temperature of bodies that become warmer than about 300 K, and underestimates that of colder bodies. `notes/chondrite-compositions.md` gives the sources. Ryugu and Bennu use the same 500 J/(kg K), although about 820 to 870 was measured near 300 K.
 - The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
 - Ni, Cr, Mn and P may be missing, as Ni is for comet 67P and all four are for the `_2021` rows. Other values may not.
-- Only CI elements and the comet density have uncertainties in the file, and AccretR does not use them yet. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
+- Only the elements of CI, Ryugu and Bennu and the densities of the comet, Ryugu and Bennu have uncertainties in the file. They are 1 sigma, and AccretR does not use them yet. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
 
 `source("AccretR.R")` reads the file into objects such as `CI_composition` and `Comet_67P_ice_rich`. It works from any working directory, for example `source("path/to/AccretR.R")`, and stops with an error if the data file is missing. `sys.source()`, `eval(parse())` and `source()` on a connection look for the data file only in the working directory.
 

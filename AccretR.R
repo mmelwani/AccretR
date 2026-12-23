@@ -87,6 +87,8 @@ Comet_67P_dust_rich <- AccretR_material(AccretR_materials, "Comet_67P_dust_rich"
 CO_composition <- AccretR_material(AccretR_materials, "CO")
 CK_composition <- AccretR_material(AccretR_materials, "CK")
 CR_composition <- AccretR_material(AccretR_materials, "CR")
+Ryugu <- AccretR_material(AccretR_materials, "Ryugu")
+Bennu <- AccretR_material(AccretR_materials, "Bennu")
 Water_ice <- AccretR_material(AccretR_materials, "Water_ice")
 
 # Growth-track and termination-radius presets, keyed by body name (Sotin et al. 2007, Icarus, modified to fit specific bodies; termination radii from the JPL SSD Planetary Satellites Physical Parameters site). Pass one of these names as AccretR()'s `body` argument: growth track and termination radius are looked up together so they can't get out of sync with each other.

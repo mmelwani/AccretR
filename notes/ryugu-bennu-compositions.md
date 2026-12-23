@@ -63,3 +63,7 @@ All values are in wt. %. The published uncertainties are 2 sigma for Ryugu and 1
 - Maximal water, from H × 8.93648 (see `maximal-water.md`), is 9.258 wt. % for pure Ryugu and 8.204 for pure Bennu. Hydrogen sets the limit in both, because the oxygen would allow 44.8 and 44.4 wt. %. Pure CI gives 16.559 wt. %.
 - The recipe `"Europa2021"` still gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match, because no existing row changes.
 - A mix of Ryugu, Bennu and chondrites gives no warning, because both have values for Ni, Cr, Mn and P.
+
+## Measured results
+
+With R 4.3.3, all 12 test files pass, with 212 checks. The elements of Ryugu and Bennu each add up to 100.000 wt. %. The maximal water of pure Ryugu and pure Bennu matches the expected 9.258 and 8.204 wt. %. The recipe `"Europa2021"` gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match.

@@ -1,8 +1,8 @@
 materials_file <- normalizePath(test_path("..", "..", "AccretR_materials.csv"))
 script_file <- normalizePath(test_path("..", "..", "AccretR.R"))
 data_file <- AccretR_read_materials(materials_file)
-# The names of v2.0.0, with the two current comets in place of Comet_67P.
-material_names <- c(setdiff(names(v2_materials), "Comet_67P"), "Comet_67P_ice_rich", "Comet_67P_dust_rich")
+# The names of v2.0.0, with the two current comets in place of Comet_67P, and the two asteroids.
+material_names <- c(setdiff(names(v2_materials), "Comet_67P"), "Comet_67P_ice_rich", "Comet_67P_dust_rich", "Ryugu", "Bennu")
 
 # Source a script from another working directory, and return the materials it defines.
 source_from <- function(folder, script, ...) {
@@ -77,6 +77,29 @@ test_that("comet 67P matches the published ratios of dust and ice", {
   for (material in list(Comet_67P_ice_rich, Comet_67P_dust_rich)) expect_identical(material[14:16], c(538, 1000, NA))
 })
 
+test_that("Ryugu and Bennu match the published tables, scaled to 100 wt. % over 17 elements", {
+  # Concentrations in ppm. Ryugu: Yokoyama et al. (2025), Table 1, with 2 sigma. Bennu: Wang et al. (2027), Table 7, except O, Si and Cl from Yurimoto et al. (2026), Table 1, with 1 sigma.
+  published <- list(
+    #         H,     C,     Mg,     Al,   Si,     S,     Ca,    Fe,     O,      Na,   K,   Cl,  N,    Ni,    Cr,   Mn,   P
+    Ryugu = c(10291, 44928, 110722, 9131, 125520, 57013, 13908, 199692, 395000, 6099, 522, 776, 1454, 11873, 2681, 2489, 1302),
+    Bennu = c(9100,  40900, 104279, 9069, 134100, 66725, 9599,  198433, 391000, 5968, 618, 840, 2277, 11853, 2880, 2040, 1103)
+  )
+  one_sigma <- list(
+    Ryugu = c(85, 1702, 633, 64, 738, 259, 151, 1091, 2844, 54, 8, 21, 17, 68, 20, 17, 19)/2,
+    Bennu = c(300, 361, 4198, 626, 700, 1223, 782, 11466, 3000, 323, 69, 20, 142, 737, 310, 108, 91)
+  )
+  density <- list(Ryugu = c(1790, 310), Bennu = c(1640, 110))
+  elements <- c(1:13, 16:19)
+  for (name in names(published)) {
+    total <- sum(published[[name]])
+    expect_equal(loaded_materials[[name]][elements], round(100*published[[name]]/total, 3), tolerance = 1e-9, info = name)
+    expect_identical(loaded_materials[[name]][14:15], c(density[[name]][1], 500), info = name)
+    uncertainty <- data_file$uncertainty[data_file$material == name]
+    expect_equal(uncertainty[elements], round(100*one_sigma[[name]]/total, 4), tolerance = 1e-9, info = name)
+    expect_identical(uncertainty[14:15], c(density[[name]][2], NA), info = name)
+  }
+})
+
 test_that("chondrite densities and heat capacities are those of v2.0.0", {
   for (name in paste0(chondrites, "_composition")) expect_identical(loaded_materials[[name]][14:15], v2_materials[[name]][14:15], info = name)
 })
@@ -84,13 +107,13 @@ test_that("chondrite densities and heat capacities are those of v2.0.0", {
 test_that("the elements of each material add up to 100 wt. %", {
   elements <- data_file[data_file$unit == "wt. %", ]
   totals <- tapply(elements$value, elements$material, sum, na.rm = TRUE)
-  expect_length(totals, 16)
+  expect_length(totals, 18)
   expect_lt(max(abs(totals - 100)), 0.01)
 })
 
 test_that("every row has a source, and an uncertainty is blank or positive", {
   expect_named(data_file, c("material", "quantity", "value", "unit", "uncertainty", "source"))
-  expect_identical(nrow(data_file), 276L)
+  expect_identical(nrow(data_file), 314L)
   expect_true(all(nzchar(data_file$source)))
   expect_true(all(is.na(data_file$uncertainty) | data_file$uncertainty > 0))
 })
