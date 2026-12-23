@@ -57,13 +57,6 @@ All values are in wt. %. The published uncertainties are 2 sigma for Ryugu and 1
 - **The heat capacity of 500 J/(kg K) is too low above about 150 K.** It is kept so that Ryugu and Bennu can be compared with the chondrites, which use the same constant. Nakamura et al. (2023), Table 1, measured 865 ± 16 J/(kg K) for Ryugu at 298 K. For Bennu, Fig. 1 of Opeil et al. (2025, 56th Lunar and Planetary Science Conference, abstract 2089) shows about 500 J/(kg K) at 150 K and 630 at 200 K, and Fig. 1 of Biele et al. (2025, same conference, abstract 2062) shows about 820 at 300 K. The value affects the surface temperature and has no effect on the composition.
 - AccretR does not use the uncertainties yet.
 
-## Expected results, set before the values were entered
+## Maximal water by hand
 
-- The elements of each material add up to 100.000 wt. %.
-- Maximal water, from H × 8.93648 (see `maximal-water.md`), is 9.258 wt. % for pure Ryugu and 8.204 for pure Bennu. Hydrogen sets the limit in both, because the oxygen would allow 44.8 and 44.4 wt. %. Pure CI gives 16.559 wt. %.
-- The recipe `"Europa2021"` still gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match, because no existing row changes.
-- A mix of Ryugu, Bennu and chondrites gives no warning, because both have values for Ni, Cr, Mn and P.
-
-## Measured results
-
-With R 4.3.3, all 12 test files pass, with 252 checks. The elements of Ryugu and Bennu each add up to 100.000 wt. %. The maximal water of pure Ryugu and pure Bennu matches the expected 9.258 and 8.204 wt. %. The recipe `"Europa2021"` gives 3.55 ± 0.62 wt. %, and all seven v2.0.0 reference runs match.
+Maximal water is H × 8.93648 (see `maximal-water.md`), which gives 9.258 wt. % for pure Ryugu and 8.204 for pure Bennu. Hydrogen sets the limit in both, because the oxygen would allow 44.8 and 44.4 wt. %. Pure CI gives 16.559 wt. %.
