@@ -136,12 +136,12 @@ AccretR_complete_materials <- function(material_list){
   })
 }
 
-# Text of the warning about elements that are lower limits, or NULL if there are none. missing_share is the mean share of the body's mass without a value, in %, for each optional element.
-AccretR_missing_value_warning <- function(material_list, material_prob, missing_share, tracked){
+# Text of the warning about elements that are lower limits, or NULL if there are none. in_mix tells which materials are in the mix of at least one body. missing_share is the mean share of the body's mass without a value, in %, for each optional element.
+AccretR_missing_value_warning <- function(material_list, in_mix, missing_share, tracked){
   lower_limit <- names(which(tracked & missing_share > 0))
   if (length(lower_limit) == 0) return(NULL)
   lines <- vapply(lower_limit, function(element) {
-    lacks <- material_prob > 0 & vapply(material_list, function(material) is.na(material[[2]][[element]]), logical(1))
+    lacks <- in_mix & vapply(material_list, function(material) is.na(material[[2]][[element]]), logical(1))
     paste0(element, ": no value for ", paste(vapply(material_list[lacks], `[[`, character(1), 1), collapse = ", "), " (", signif(missing_share[[element]], 3), "% of the mass on average)")
   }, character(1))
   paste0("These elements are lower limits, and the other elements are slightly too high:\n", paste(lines, collapse = "\n"))

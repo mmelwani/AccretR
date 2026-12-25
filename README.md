@@ -76,7 +76,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 |---|---|---|
 | `body` | Preset name: one of `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"`, `"TelluricWorld"`. Each preset sets both the growth track and the termination radius. | `"OceanWorld"` |
 | `material_list` | List of `list(name, composition_vector)` building blocks to accrete from (e.g. `CI_composition`, `CM_composition`, `Comet_67P_ice_rich`, `Comet_67P_dust_rich`, `Ryugu`, `Bennu`, `Water_ice`). `?materials` lists the full set. | 50/50 water ice + CI chondrite |
-| `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. | `c(0.5, 0.5)` |
+| `material_prob` | Fraction of each entry of `material_list`, by number of particles or by mass (see `material_prob_type`). Must be the same length as `material_list`. Normalized automatically. A function gives every body its own mix, as described in [Uncertain mixes](#uncertain-mixes). | `c(0.5, 0.5)` |
 | `seed_radius_m` | Starting ("seed") body radius, in meters. | `500` |
 | `T_nebula` | Nebula/circumplanetary disk temperature, in Kelvin, used for the surface temperature, from Lunine and Stevenson (1982). | `30` |
 | `particle_radius_fn` | `function(total_body_radius, n)` returning the radii of the next `n` particles in meters, as described in [Particle size](#particle-size). A function without the argument `n` must return one radius, and is slower for small particles. | 50 to 150 km |
@@ -99,6 +99,32 @@ The particle size affects how much the composition varies between bodies. With l
 | B, impactors on Jupiter's large moons | 1 to 1,000 m | `function(r, n) runif(n, 1, 1000)` | About 45 minutes for each Europa |
 | C, pebbles | 0.005 to 0.5 m | `function(r, n) runif(n, 0.005, 0.5)` | Not feasible, because a Europa needs about 10²⁰ particles |
 | D, embryos (default) | 50 to 150 km | `function(r, n) runif(n, 0.5, 1.5)*100000` | Seconds for 100 Europas |
+
+### Uncertain mixes
+
+The fractions of the materials that built a moon are poorly known. A function in `material_prob` draws new fractions for every body, so that the results show the effect. The package has two:
+
+- `AccretR_distance_rule()` keeps the rule of the 2021 model, in which the fraction of a material is 1/(distance from Jupiter)², and varies the distances. The user chooses how much, because the source of the chondrite distances gives one modeled distance for each group, without an error.
+- `AccretR_any_mix()` makes every mix of the materials equally likely.
+
+```r
+chondrites <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition),
+                   list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition))
+
+# Each distance (in AU) varies by a factor of about 1.2, because exp(0.2) = 1.22
+result <- AccretR(body = "Europa", material_list = chondrites,
+                  material_prob = AccretR_distance_rule(c(12, 0.76, 0.6, 0.72, 0.6, 0.84), width = 0.2),
+                  bootstrap_n = 2000, seed = 2021)
+
+# Any mix
+result <- AccretR(body = "Europa", material_list = chondrites,
+                  material_prob = AccretR_any_mix(6), material_prob_type = "mass",
+                  bootstrap_n = 2000, seed = 2021)
+result[["2.5th percentile maximum H2O wt. %"]]  # 2.754261
+result[["97.5th percentile maximum H2O wt. %"]] # 10.91938
+```
+
+With the distance rule, 95% of the bodies have 2.7 to 4.4 wt. % maximal water. With any mix, 95% have 2.8 to 10.9 wt. %. These ranges answer different questions and should be reported separately. `notes/material-mixes.md` gives the method and its limits.
 
 ### Material data
 
@@ -128,7 +154,7 @@ With `seed`, a run gives the same result every time, for any number of `cores`:
 result <- AccretR(body = "Europa", seed = 2021)
 ```
 
-`seed` does not apply to random numbers in the arguments themselves, such as `runif()` inside `material_prob` above, because R draws those in the calling session. Call `set.seed()` before `AccretR()` to make them repeatable as well.
+`seed` also applies to functions given as `particle_radius_fn` and `material_prob`. It does not apply to random numbers in the arguments themselves, such as `runif()` inside `material_prob` in the first examples, because R draws those in the calling session. Call `set.seed()` before `AccretR()` to make them repeatable as well.
 
 ### Running on an HPC
 

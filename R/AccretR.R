@@ -14,9 +14,13 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-# Median, mean and standard deviation of each column of all_runs, which has one row per body. The names of the result start with the statistic, such as "Median H wt. %".
-AccretR_statistics <- function(all_runs){
+# Median, mean and standard deviation of each column of all_runs, which has one row per body. The names of the result start with the statistic, such as "Median H wt. %". With percentiles = TRUE, the result also has the two limits that contain the middle 95% of the bodies.
+AccretR_statistics <- function(all_runs, percentiles = FALSE){
   statistics <- list("Median" = median, "Mean" = mean, "Standard deviation" = sd)
+  if (percentiles) {
+    percentile <- function(probability) function(values) if (anyNA(values)) NA_real_ else quantile(values, probability, names = FALSE)
+    statistics <- c(statistics, list("2.5th percentile" = percentile(0.025), "97.5th percentile" = percentile(0.975)))
+  }
   results <- list()
   for (quantity in colnames(all_runs)) {
     results[paste(names(statistics), quantity)] <- lapply(statistics, function(statistic) statistic(all_runs[, quantity]))
@@ -30,14 +34,14 @@ AccretR_statistics <- function(all_runs){
 #'
 #' @param body Name of the body to build, which sets its growth track and final radius: `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"` or `"TelluricWorld"`. [AccretR_body_presets] has the values.
 #' @param material_list List of the materials to accrete, each as `list(name, composition)`. The composition is one of the [materials] of the package, such as `CI_composition`, or a vector of 15 numbers (H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl and N in wt. %, density in kg/m^3 and heat capacity in J/(kg K)), or 19 with Ni, Cr, Mn and P in wt. % last. `NA` marks a missing value of the last four.
-#' @param material_prob Fraction of each material in `material_list`, in the same order. The fractions need not add up to 1.
+#' @param material_prob Fraction of each material in `material_list`, in the same order. The fractions need not add up to 1. A function without arguments that returns such fractions gives every body its own mix. [material_mixes] has two functions of this kind, and the result then also has the 2.5th and 97.5th percentiles of each quantity.
 #' @param seed_radius_m Radius in meters of the body at the start.
 #' @param T_nebula Temperature in kelvin of the nebula or circumplanetary disk, used for the surface temperature.
 #' @param particle_radius_fn `function(total_body_radius, n)` that returns the radii of the next `n` particles in meters. A function without the argument `n` must return one radius, and is slower for small particles. See the section on particle size.
 #' @param bootstrap_n Number of separate bodies to build.
 #' @param cores Number of parallel workers. The default is one fewer than the number of cores.
 #' @param out_file File for a text summary of the result. `NULL` names the file from `body`, and `NA` writes no file.
-#' @param seed Whole number that makes a run repeatable, for any number of `cores`. `NULL` gives a different result every run. Random numbers in the arguments themselves, such as `runif()` inside `material_prob`, are drawn in the calling session. Call `set.seed()` before `AccretR()` to make those repeatable as well.
+#' @param seed Whole number that makes a run repeatable, for any number of `cores`. `NULL` gives a different result every run. It also applies to the functions given as `particle_radius_fn` and `material_prob`. Random numbers in the arguments themselves, such as `material_prob = runif(2)`, are drawn in the calling session. Call `set.seed()` before `AccretR()` to make those repeatable as well.
 #' @param material_prob_type `"number"`: `material_prob` is the fraction of particles made of each material, so dense materials supply more than that fraction of the mass. `"mass"`: `material_prob` is the fraction of the accreted mass, averaged over many particles.
 #' @param recipe Name of a published recipe in [AccretR_recipes], such as `"Europa2021"`. It replaces the defaults of the arguments it lists. An argument given in the call takes priority over the recipe.
 #'
@@ -54,7 +58,7 @@ AccretR_statistics <- function(all_runs){
 #'
 #' The surface temperature follows Equation 25 of Lunine and Stevenson (1982), <https://doi.org/10.1016/0019-1035(82)90166-X>. It is not realistic, above all for the super-Earths, because the equation includes no radiation and no melting or vaporization of rock.
 #'
-#' The standard deviations describe the variation between bodies. They do not include the uncertainty of the material compositions.
+#' The standard deviations describe the variation between bodies. With fixed fractions in `material_prob`, this variation comes only from the number and size of the particles. The standard deviations do not include the uncertainty of the material compositions.
 #'
 #' @return A named list with the median, mean and standard deviation over all bodies of each quantity: elements and maximal water in wt. %, number of particles, radius, mass, density, accretion energy and surface temperature. It also has the mean share of the mass without a value for Ni, Cr, Mn and P, the type and number of workers, and the elapsed time. Print `names()` of the result to see all of them.
 #'
@@ -84,7 +88,7 @@ AccretR_statistics <- function(all_runs){
 #' @importFrom ggplot2 .data aes geom_histogram geom_vline ggplot ggsave labs margin scale_x_continuous theme theme_bw xlab
 #' @importFrom grid grid.grab grid.layout grid.newpage pushViewport viewport
 #' @importFrom parallel clusterCall clusterExport makeCluster parLapply stopCluster
-#' @importFrom stats median runif sd setNames
+#' @importFrom stats median quantile rexp rnorm runif sd setNames
 #' @importFrom utils read.csv
 #' @export
 AccretR <- function(body = "OceanWorld",
@@ -115,11 +119,13 @@ AccretR <- function(body = "OceanWorld",
   if (!body %in% names(AccretR_body_presets)) {
     stop("Unknown body '", body, "'. Choose one of: ", paste(names(AccretR_body_presets), collapse = ", "))
   }
-  if (length(material_prob) != length(material_list)) {
-    stop("material_prob must have the same length as material_list (", length(material_list), " entries).")
-  }
+  mix_varies <- is.function(material_prob)
+  if (!mix_varies) AccretR_check_fractions(material_prob, length(material_list))
   if (!(identical(material_prob_type, "number") || identical(material_prob_type, "mass"))) {
     stop("material_prob_type must be \"number\" or \"mass\".")
+  }
+  if (inherits(material_prob, "AccretR_any_mix") && material_prob_type != "mass") {
+    stop("AccretR_any_mix() gives fractions of the mass, so it needs material_prob_type = \"mass\".")
   }
   if (!is.null(seed) && !(is.numeric(seed) && length(seed) == 1 && is.finite(seed) && seed == round(seed) && abs(seed) <= .Machine$integer.max)) {
     stop("seed must be NULL or a single whole number.")
@@ -138,10 +144,6 @@ AccretR <- function(body = "OceanWorld",
   composition[no_value] <- 0
   density <- vapply(material_list, function(material) material[[2]][["density"]], numeric(1)) # kg/m^3
   heat_capacity <- vapply(material_list, function(material) material[[2]][["heat_capacity"]], numeric(1)) # J/(kg K)
-  # An element is tracked if at least one material in the mix has a value for it. Otherwise its result is NA.
-  tracked <- rowSums(!no_value[, material_prob > 0, drop = FALSE]) > 0
-
-  particle_prob <- AccretR_particle_prob(material_list, material_prob, material_prob_type)
 
   # Whether the run succeeds, fails or is interrupted, put the session back as it was and stop the workers.
   restore_session <- AccretR_session_restorer()
@@ -152,10 +154,13 @@ AccretR <- function(body = "OceanWorld",
   on.exit(stopCluster(cl), add = TRUE, after = FALSE)
   # The workers load the installed package, so they need the library that it is in.
   clusterCall(cl, eval, call(".libPaths", c(dirname(getNamespaceInfo("AccretR", "path")), .libPaths())), envir = globalenv())
-  # particle_radius_fn may use objects from the user's workspace.
+  # particle_radius_fn and material_prob may use objects from the user's workspace.
   clusterExport(cl, varlist = ls(envir = globalenv()), envir = globalenv())
 
   AccretR_main_subroutine <- function(){
+    # A function draws the fractions of this body from its own random number stream, before its first particle.
+    fractions <- if (mix_varies) AccretR_check_fractions(material_prob(), length(material_list)) else material_prob
+    particle_prob <- AccretR_particle_prob(material_list, fractions, material_prob_type)
     accreted <- AccretR_accrete(body_preset, seed_radius_m, particle_radius_fn, particle_prob, density)
     element_mass_kg <- drop(composition %*% accreted$mass_by_material)
     share_without_value <- 100*drop(no_value %*% accreted$mass_by_material)/accreted$mass
@@ -165,14 +170,13 @@ AccretR <- function(body = "OceanWorld",
     # Normalize composition to 100 wt. %
     wt_perc <- 100*element_mass_kg/sum(element_mass_kg)
     maximal_water <- AccretR_maximal_water(wt_perc[["H"]], wt_perc[["O"]])
-    wt_perc[!tracked] <- NA
 
     # Surface temperature at the final radius, with the maximal water content. Bierson and Nimmo (2020), based on Kuramoto and Matsui (1994), give an alternative that includes radiation.
     Temperature_LS1982 <- AccretR_surface_temperature(accreted$mass, accreted$radius, total_body_heat_capacity, maximal_water/100, T_nebula)
     results <- c(wt_perc, maximal_water, accreted$N_particles, accreted$radius, accreted$mass, total_body_bulk_density, accreted$E_accretion, Temperature_LS1982)
     names(results) <- c(paste(AccretR_elements, "wt. %"), "maximum H2O wt. %", "number of particles", "total body radius (m)", "total body mass (kg)", "body bulk density",
                         "accretion energy (J)", "surface temperature, upper limit without radiation (K)")
-    list(results = results, share_without_value = share_without_value)
+    list(results = results, share_without_value = share_without_value, in_mix = fractions > 0)
   }
 
   # Number of full bodies to build for statistics. Repeat the main subroutine bootstrap_n times and put the results in a matrix with one row per body.
@@ -183,6 +187,11 @@ AccretR <- function(body = "OceanWorld",
   })
   all_runs <- do.call(rbind, lapply(Total_bootstrap_run, `[[`, "results"))
   share_without_value_mean <- colMeans(do.call(rbind, lapply(Total_bootstrap_run, `[[`, "share_without_value")))[AccretR_optional_elements]
+
+  # Materials that are in the mix of at least one body. An element is tracked if at least one of them has a value for it. Otherwise its result is NA.
+  in_mix <- Reduce(`|`, lapply(Total_bootstrap_run, `[[`, "in_mix"))
+  tracked <- rowSums(!no_value[, in_mix, drop = FALSE]) > 0
+  all_runs[, paste(AccretR_elements, "wt. %")[!tracked]] <- NA
 
   # Output the type of parallelization used, and the number of workers
   Workers_used <- c(class(cl)[1], length(cl))
@@ -210,7 +219,7 @@ AccretR <- function(body = "OceanWorld",
   # Return results
   element_columns <- seq_along(AccretR_elements)
   missing_shares <- as.list(setNames(share_without_value_mean, paste("Mean mass share without", AccretR_optional_elements, "value (%)")))
-  AccretR_result <- c(AccretR_statistics(all_runs[, element_columns, drop = FALSE]), missing_shares, AccretR_statistics(all_runs[, -element_columns, drop = FALSE]),
+  AccretR_result <- c(AccretR_statistics(all_runs[, element_columns, drop = FALSE], mix_varies), missing_shares, AccretR_statistics(all_runs[, -element_columns, drop = FALSE], mix_varies),
                        list("Workers used" = Workers_used, "Elapsed time" = proc.time()-time_stamp))
 
   # Keep the result, both figures and the histograms (as H_wt_perc_all_runs_plot and so on) in the user's workspace.
@@ -227,7 +236,7 @@ AccretR <- function(body = "OceanWorld",
     print(AccretR_result)
   }
 
-  missing_values <- AccretR_missing_value_warning(material_list, material_prob, share_without_value_mean, tracked[AccretR_optional_elements])
+  missing_values <- AccretR_missing_value_warning(material_list, in_mix, share_without_value_mean, tracked[AccretR_optional_elements])
   if (!is.null(missing_values)) warning(missing_values, call. = FALSE)
 
   return(AccretR_result)
