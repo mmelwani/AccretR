@@ -25,7 +25,7 @@ AccretR(
 
 \item{material_list}{List of the materials to accrete, each as \code{list(name, composition)}. The composition is one of the \link{materials} of the package, such as \code{CI_composition}, or a vector of 15 numbers (H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl and N in wt. \%, density in kg/m^3 and heat capacity in J/(kg K)), or 19 with Ni, Cr, Mn and P in wt. \% last. \code{NA} marks a missing value of the last four.}
 
-\item{material_prob}{Fraction of each material in \code{material_list}, in the same order. The fractions need not add up to 1.}
+\item{material_prob}{Fraction of each material in \code{material_list}, in the same order. The fractions need not add up to 1. A function without arguments that returns such fractions gives every body its own mix. \link{material_mixes} has two functions of this kind, and the result then also has the 2.5th and 97.5th percentiles of each quantity.}
 
 \item{seed_radius_m}{Radius in meters of the body at the start.}
 
@@ -39,7 +39,7 @@ AccretR(
 
 \item{out_file}{File for a text summary of the result. \code{NULL} names the file from \code{body}, and \code{NA} writes no file.}
 
-\item{seed}{Whole number that makes a run repeatable, for any number of \code{cores}. \code{NULL} gives a different result every run. Random numbers in the arguments themselves, such as \code{runif()} inside \code{material_prob}, are drawn in the calling session. Call \code{set.seed()} before \code{AccretR()} to make those repeatable as well.}
+\item{seed}{Whole number that makes a run repeatable, for any number of \code{cores}. \code{NULL} gives a different result every run. It also applies to the functions given as \code{particle_radius_fn} and \code{material_prob}. Random numbers in the arguments themselves, such as \code{material_prob = runif(2)}, are drawn in the calling session. Call \code{set.seed()} before \code{AccretR()} to make those repeatable as well.}
 
 \item{material_prob_type}{\code{"number"}: \code{material_prob} is the fraction of particles made of each material, so dense materials supply more than that fraction of the mass. \code{"mass"}: \code{material_prob} is the fraction of the accreted mass, averaged over many particles.}
 
@@ -70,7 +70,7 @@ The maximal water content is the water that would form if all the hydrogen of th
 
 The surface temperature follows Equation 25 of Lunine and Stevenson (1982), \url{https://doi.org/10.1016/0019-1035(82)90166-X}. It is not realistic, above all for the super-Earths, because the equation includes no radiation and no melting or vaporization of rock.
 
-The standard deviations describe the variation between bodies. They do not include the uncertainty of the material compositions.
+The standard deviations describe the variation between bodies. With fixed fractions in \code{material_prob}, this variation comes only from the number and size of the particles. The standard deviations do not include the uncertainty of the material compositions.
 }
 
 \examples{

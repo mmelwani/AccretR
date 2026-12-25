@@ -13,6 +13,7 @@ where ρ is the particle density in kg/m³ from `AccretR_materials.csv`. With `"
 ## Limits
 
 - The mass fractions are averages over many particles. A single body differs from them by chance, and runaway growth, with few particles, gives the largest differences.
+- `material-mixes.md` describes fractions that differ between bodies.
 - Particle size must not depend on material, which is true for every `particle_radius_fn`, because it receives only the radius of the body.
 
 ## Effect on the 2021 recipe
