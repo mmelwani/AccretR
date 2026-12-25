@@ -136,7 +136,7 @@ Hydrogen sets the maximal water, but the hydrogen of some meteorite groups is po
 result <- AccretR(body = "Europa", material_list = chondrites,
                   material_prob = 1/c(12, 0.76, 0.6, 0.72, 0.6, 0.84)^2,
                   vary_hydrogen = TRUE, bootstrap_n = 2000, seed = 2021)
-result[["2.5th percentile maximum H2O wt. %"]]  # 2.483755
+result[["2.5th percentile maximum H2O wt. %"]]  # 2.483754
 result[["97.5th percentile maximum H2O wt. %"]] # 4.212479
 ```
 
