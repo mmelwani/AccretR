@@ -5,7 +5,7 @@ AccretR_read_materials <- function(file){
   }
   lines <- readLines(file, encoding = "UTF-8", warn = FALSE)
   lines[1] <- sub("^\xef\xbb\xbf", "", lines[1], useBytes = TRUE) # Excel starts a "CSV UTF-8" file with a byte order mark
-  read.csv(text = lines, colClasses = c(value = "numeric", uncertainty = "numeric"))
+  read.csv(text = lines, colClasses = c(value = "numeric", uncertainty = "numeric", minimum = "numeric", maximum = "numeric"))
 }
 
 # Elements that every material must have, and elements that a material may lack. notes/nickel-chromium-manganese-phosphorus.md explains how missing values are treated.
@@ -48,7 +48,7 @@ AccretR_material <- function(materials, name){
 #'
 #' Composition, density and heat capacity of every material in AccretR, with units, uncertainties and sources. The installed file is `system.file("extdata", "AccretR_materials.csv", package = "AccretR")`.
 #'
-#' Names that end in `_2021` are the chondrite and comet compositions of version 2.0.0, which the recipe `"Europa2021"` uses. AccretR does not use the uncertainties yet. The sources, scaling and limits are described in the [notes](https://github.com/mmelwani/AccretR/tree/master/notes).
+#' Names that end in `_2021` are the chondrite and comet compositions of version 2.0.0, which the recipe `"Europa2021"` uses. [AccretR()] uses only the uncertainties of hydrogen, and only with `vary_hydrogen = TRUE`, as described in [hydrogen_uncertainty]. The sources, scaling and limits are described in the [notes](https://github.com/mmelwani/AccretR/tree/master/notes).
 #'
 #' @format A data frame with one row for each material and quantity:
 #' \describe{
@@ -57,7 +57,8 @@ AccretR_material <- function(materials, name){
 #'   \item{value}{Value, or `NA` if there is none.}
 #'   \item{unit}{`wt. %`, `kg/m^3` or `J/(kg K)`.}
 #'   \item{uncertainty}{1 sigma, in the same unit. `NA` if it is unknown.}
-#'   \item{source}{Where the value comes from.}
+#'   \item{source}{Where the value and its uncertainty come from.}
+#'   \item{minimum, maximum}{Range of published values, in the same unit, for hydrogen in CO, CV and CK chondrites. `NA` for all other rows.}
 #' }
 #' @export
 AccretR_materials <- AccretR_read_materials(system.file("extdata", "AccretR_materials.csv", package = "AccretR"))

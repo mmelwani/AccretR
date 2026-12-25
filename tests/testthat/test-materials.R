@@ -101,10 +101,14 @@ test_that("the elements of each material add up to 100 wt. %", {
 })
 
 test_that("every row has a source, and an uncertainty is blank or positive", {
-  expect_named(data_file, c("material", "quantity", "value", "unit", "uncertainty", "source"))
+  expect_named(data_file, c("material", "quantity", "value", "unit", "uncertainty", "source", "minimum", "maximum"))
   expect_identical(nrow(data_file), 314L)
   expect_true(all(nzchar(data_file$source)))
   expect_true(all(is.na(data_file$uncertainty) | data_file$uncertainty > 0))
+  # Only hydrogen in three chondrite groups has a range, which includes its value.
+  ranges <- data_file[!is.na(data_file$minimum) | !is.na(data_file$maximum), ]
+  expect_identical(paste(ranges$material, ranges$quantity), c("CV H", "CO H", "CK H"))
+  expect_true(all(is.na(ranges$uncertainty) & ranges$minimum < ranges$maximum & ranges$minimum <= ranges$value & ranges$value <= ranges$maximum))
 })
 
 test_that("the package provides every material as it is in the data file", {

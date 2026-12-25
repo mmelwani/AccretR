@@ -44,6 +44,7 @@ AccretR_statistics <- function(all_runs, percentiles = FALSE){
 #' @param seed Whole number that makes a run repeatable, for any number of `cores`. `NULL` gives a different result every run. It also applies to the functions given as `particle_radius_fn` and `material_prob`. Random numbers in the arguments themselves, such as `material_prob = runif(2)`, are drawn in the calling session. Call `set.seed()` before `AccretR()` to make those repeatable as well.
 #' @param material_prob_type `"number"`: `material_prob` is the fraction of particles made of each material, so dense materials supply more than that fraction of the mass. `"mass"`: `material_prob` is the fraction of the accreted mass, averaged over many particles.
 #' @param recipe Name of a published recipe in [AccretR_recipes], such as `"Europa2021"`. It replaces the defaults of the arguments it lists. An argument given in the call takes priority over the recipe.
+#' @param vary_hydrogen `TRUE` draws the hydrogen of the materials for every body from its uncertainty, as described in [hydrogen_uncertainty]. The result then also has the 2.5th and 97.5th percentiles of each quantity. `FALSE` uses the same compositions in every body.
 #'
 #' @section Particle size:
 #' Large particles make the composition vary more between bodies, because fewer of them make up a body. These functions give the sizes proposed for different settings:
@@ -58,7 +59,7 @@ AccretR_statistics <- function(all_runs, percentiles = FALSE){
 #'
 #' The surface temperature follows Equation 25 of Lunine and Stevenson (1982), <https://doi.org/10.1016/0019-1035(82)90166-X>. It is not realistic, above all for the super-Earths, because the equation includes no radiation and no melting or vaporization of rock.
 #'
-#' The standard deviations describe the variation between bodies. With fixed fractions in `material_prob`, this variation comes only from the number and size of the particles. The standard deviations do not include the uncertainty of the material compositions.
+#' The standard deviations describe the variation between bodies. With fixed fractions in `material_prob`, this variation comes only from the number and size of the particles. `vary_hydrogen = TRUE` adds the uncertainty of the hydrogen in the materials. The uncertainty of the other elements is not included.
 #'
 #' @return A named list with the median, mean and standard deviation over all bodies of each quantity: elements and maximal water in wt. %, number of particles, radius, mass, density, accretion energy and surface temperature. It also has the mean share of the mass without a value for Ni, Cr, Mn and P, the type and number of workers, and the elapsed time. Print `names()` of the result to see all of them.
 #'
@@ -102,7 +103,8 @@ AccretR <- function(body = "OceanWorld",
                      out_file = NULL,
                      seed = NULL,
                      material_prob_type = "number",
-                     recipe = NULL){
+                     recipe = NULL,
+                     vary_hydrogen = FALSE){
 
   # Take from the recipe every setting that is not given in the call.
   if (!is.null(recipe)) {
@@ -130,6 +132,7 @@ AccretR <- function(body = "OceanWorld",
   if (!is.null(seed) && !(is.numeric(seed) && length(seed) == 1 && is.finite(seed) && seed == round(seed) && abs(seed) <= .Machine$integer.max)) {
     stop("seed must be NULL or a single whole number.")
   }
+  if (!(isTRUE(vary_hydrogen) || isFALSE(vary_hydrogen))) stop("vary_hydrogen must be TRUE or FALSE.")
   body_preset <- AccretR_body_presets[[body]]
 
   # Evaluate these arguments before touching the random number generator, so that an argument such as T_nebula = runif(1, 50, 150) draws from the user's own random numbers and not from those made for `seed`.
@@ -137,7 +140,12 @@ AccretR <- function(body = "OceanWorld",
   force(T_nebula)
   force(particle_radius_fn)
 
-  material_list <- AccretR_complete_materials(material_list)
+  material_entries <- material_list
+  material_list <- AccretR_complete_materials(material_entries)
+  hydrogen <- if (vary_hydrogen) AccretR_hydrogen_uncertainties(material_entries, material_list) else NULL
+  if (vary_hydrogen && any(lengths(hydrogen) == 0)) {
+    message("The hydrogen of these materials stays fixed, because they have no uncertainty: ", paste(vapply(material_list[lengths(hydrogen) == 0], `[[`, character(1), 1), collapse = ", "))
+  }
   # Concentration of each element (row) in each material (column), in wt. %. A missing value counts as zero, and the mass without a value is added up separately.
   composition <- vapply(material_list, function(material) material[[2]][AccretR_elements], numeric(length(AccretR_elements)))
   no_value <- is.na(composition)
@@ -162,6 +170,8 @@ AccretR <- function(body = "OceanWorld",
     fractions <- if (mix_varies) AccretR_check_fractions(material_prob(), length(material_list)) else material_prob
     particle_prob <- AccretR_particle_prob(material_list, fractions, material_prob_type)
     accreted <- AccretR_accrete(body_preset, seed_radius_m, particle_radius_fn, particle_prob, density)
+    # The hydrogen is drawn after the last particle, so a run with the same seed has the same particles with and without vary_hydrogen.
+    if (vary_hydrogen) composition <- AccretR_vary_hydrogen(composition, hydrogen)
     element_mass_kg <- drop(composition %*% accreted$mass_by_material)
     share_without_value <- 100*drop(no_value %*% accreted$mass_by_material)/accreted$mass
     total_body_heat_capacity <- sum(heat_capacity*accreted$mass_by_material)/accreted$mass
@@ -219,7 +229,7 @@ AccretR <- function(body = "OceanWorld",
   # Return results
   element_columns <- seq_along(AccretR_elements)
   missing_shares <- as.list(setNames(share_without_value_mean, paste("Mean mass share without", AccretR_optional_elements, "value (%)")))
-  AccretR_result <- c(AccretR_statistics(all_runs[, element_columns, drop = FALSE], mix_varies), missing_shares, AccretR_statistics(all_runs[, -element_columns, drop = FALSE], mix_varies),
+  AccretR_result <- c(AccretR_statistics(all_runs[, element_columns, drop = FALSE], mix_varies || vary_hydrogen), missing_shares, AccretR_statistics(all_runs[, -element_columns, drop = FALSE], mix_varies || vary_hydrogen),
                        list("Workers used" = Workers_used, "Elapsed time" = proc.time()-time_stamp))
 
   # Keep the result, both figures and the histograms (as H_wt_perc_all_runs_plot and so on) in the user's workspace.

@@ -1,315 +1,315 @@
-material,quantity,value,unit,uncertainty,source
-CI,H,1.853,wt. %,0.171,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,C,3.768,wt. %,0.658,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Mg,9.525,wt. %,0.299,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Al,0.844,wt. %,0.048,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Si,10.621,wt. %,0.399,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,S,5.161,wt. %,0.458,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Ca,0.911,wt. %,0.055,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Fe,18.433,wt. %,0.598,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,O,46.401,wt. %,0.797,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Na,0.494,wt. %,0.051,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,K,0.054,wt. %,0.004,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Cl,0.071,wt. %,0.011,"Lodders and Fegley (2023), as listed in Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,N,0.196,wt. %,0.097,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,density,1570,kg/m^3,,Flynn et al. (2018)
-CI,heat_capacity,500,J/(kg K),,Assumed value
-CI,Ni,1.114,wt. %,0.030,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Cr,0.261,wt. %,0.012,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,Mn,0.193,wt. %,0.015,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CI,P,0.099,wt. %,0.009,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements"
-CM,H,1.152,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,C,2.324,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Mg,11.922,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Al,1.142,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Si,13.224,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,S,3.005,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Ca,1.202,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Fe,21.138,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,O,42.487,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Na,0.401,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,K,0.041,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Cl,0.019,wt. %,,"Clay et al. (2017), scaled to 100 wt. % over 17 elements"
-CM,N,0.112,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,density,2270,kg/m^3,,Flynn et al. (2018)
-CM,heat_capacity,500,J/(kg K),,"Approximated from 475 to 595 J/(kg K), the averages over 77 to 300 K of the fits in Opeil et al. (2020), Table 3"
-CM,Ni,1.252,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Cr,0.310,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,Mn,0.170,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CM,P,0.098,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,H,0.281,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,C,0.491,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Mg,14.729,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Al,1.693,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Si,15.932,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,S,2.124,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Ca,1.804,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Fe,23.647,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,O,36.853,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Na,0.341,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,K,0.031,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Cl,0.028,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,N,0.026,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,density,2970,kg/m^3,,Flynn et al. (2018)
-CV,heat_capacity,500,J/(kg K),,"Rounded from 511 ± 26 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c"
-CV,Ni,1.403,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Cr,0.361,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,Mn,0.147,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CV,P,0.110,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-Comet_67P_ice_rich,H,4.170,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass. Dust hydrogen is assumed, with H/C = 1 from Bardyn et al. (2017)"
-Comet_67P_ice_rich,C,24.088,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Mg,0.974,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Al,0.164,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Si,9.811,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,S,2.242,wt. %,,"Rubin et al. (2019), Table 3, for the ice, and S/Fe = 0.5 by atoms for the dust, assumed by Bardyn et al. (2017), with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Ca,0.076,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Fe,5.577,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,O,51.012,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Na,0.642,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,K,0.029,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Cl,0.005,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 3 by mass. Lower limit, because the dust has no value"
-Comet_67P_ice_rich,N,1.077,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion"
-Comet_67P_ice_rich,heat_capacity,1000,J/(kg K),,"Hu et al. (2019), Table 2, assumed value"
-Comet_67P_ice_rich,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)"
-Comet_67P_ice_rich,Cr,0.048,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,Mn,0.082,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass"
-Comet_67P_ice_rich,P,0.004,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 3 by mass. Lower limit, because the dust has no value"
-Comet_67P_dust_rich,H,3.348,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass. Dust hydrogen is assumed, with H/C = 1 from Bardyn et al. (2017)"
-Comet_67P_dust_rich,C,27.246,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Mg,1.136,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Al,0.192,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Si,11.446,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,S,2.188,wt. %,,"Rubin et al. (2019), Table 3, for the ice, and S/Fe = 0.5 by atoms for the dust, assumed by Bardyn et al. (2017), with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Ca,0.089,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Fe,6.506,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,O,45.756,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Na,0.749,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,K,0.034,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Cl,0.003,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 7 by mass. Lower limit, because the dust has no value"
-Comet_67P_dust_rich,N,1.153,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion"
-Comet_67P_dust_rich,heat_capacity,1000,J/(kg K),,"Hu et al. (2019), Table 2, assumed value"
-Comet_67P_dust_rich,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)"
-Comet_67P_dust_rich,Cr,0.056,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,Mn,0.096,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass"
-Comet_67P_dust_rich,P,0.002,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 7 by mass. Lower limit, because the dust has no value"
-CO,H,0.100,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,C,0.491,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Mg,14.527,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Al,1.403,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Si,15.830,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,S,2.184,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Ca,1.573,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Fe,24.847,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,O,36.489,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Na,0.406,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,K,0.036,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Cl,0.029,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,N,0.037,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,density,3100,kg/m^3,,Flynn et al. (2018)
-CO,heat_capacity,500,J/(kg K),,"Rounded from 501 ± 12 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c"
-CO,Ni,1.413,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Cr,0.356,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,Mn,0.164,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CO,P,0.115,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,H,0.285,wt. %,,"Unchanged from v2.0.0: value for CV chondrites from Lodders and Fegley (1998), because published CK values disagree"
-CK,C,0.100,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Mg,14.655,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Al,1.536,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Si,15.860,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,S,1.606,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Ca,1.636,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Fe,23.589,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,O,38.404,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Na,0.321,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,K,0.035,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Cl,0.023,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,N,0.006,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,density,2900,kg/m^3,,Flynn et al. (2018)
-CK,heat_capacity,500,J/(kg K),,"Opeil et al. (2010), Table 2, assumed value at 200 K"
-CK,Ni,1.325,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Cr,0.363,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,Mn,0.145,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CK,P,0.110,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,H,0.421,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,C,1.262,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Mg,13.691,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Al,1.192,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Si,15.023,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,S,1.602,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Ca,1.342,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Fe,23.806,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,O,39.329,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Na,0.250,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,K,0.031,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Cl,0.007,wt. %,,"Clay et al. (2017), scaled to 100 wt. % over 17 elements"
-CR,N,0.060,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,density,3110,kg/m^3,,Flynn et al. (2018)
-CR,heat_capacity,500,J/(kg K),,"Rounded from 535 ± 12 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c"
-CR,Ni,1.362,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Cr,0.365,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,Mn,0.173,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-CR,P,0.084,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements"
-Ryugu,H,1.036,wt. %,0.0043,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,C,4.523,wt. %,0.0857,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Mg,11.146,wt. %,0.0319,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Al,0.919,wt. %,0.0032,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Si,12.635,wt. %,0.0371,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,S,5.739,wt. %,0.0130,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Ca,1.400,wt. %,0.0076,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Fe,20.102,wt. %,0.0549,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,O,39.762,wt. %,0.1431,"Yokoyama et al. (2025), Table 1, all samples, one 24.1 mg analysis, scaled to 100 wt. % over 17 elements"
-Ryugu,Na,0.614,wt. %,0.0027,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,K,0.053,wt. %,0.0004,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Cl,0.078,wt. %,0.0011,"Yokoyama et al. (2025), Table 1, all samples, one 24.1 mg analysis, scaled to 100 wt. % over 17 elements"
-Ryugu,N,0.146,wt. %,0.0009,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,density,1790,kg/m^3,310,"Miyazaki et al. (2023), mean of 637 grains"
-Ryugu,heat_capacity,500,J/(kg K),,Assumed value
-Ryugu,Ni,1.195,wt. %,0.0034,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Cr,0.270,wt. %,0.0010,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,Mn,0.251,wt. %,0.0009,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Ryugu,P,0.131,wt. %,0.0010,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements"
-Bennu,H,0.918,wt. %,0.0303,"Wang et al. (2027), Table 7, average of measurements by Foustoukos et al. (2026), scaled to 100 wt. % over 17 elements"
-Bennu,C,4.128,wt. %,0.0364,"Wang et al. (2027), Table 7, average of measurements by Foustoukos et al. (2026), scaled to 100 wt. % over 17 elements"
-Bennu,Mg,10.525,wt. %,0.4237,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,Al,0.915,wt. %,0.0632,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,Si,13.535,wt. %,0.0707,"Yurimoto et al. (2026), Table 1, one 22.2 mg analysis, scaled to 100 wt. % over 17 elements"
-Bennu,S,6.735,wt. %,0.1234,"Wang et al. (2027), Table 7, one laboratory, scaled to 100 wt. % over 17 elements"
-Bennu,Ca,0.969,wt. %,0.0789,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,Fe,20.028,wt. %,1.1573,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,O,39.464,wt. %,0.3028,"Yurimoto et al. (2026), Table 1, one 22.2 mg analysis, scaled to 100 wt. % over 17 elements"
-Bennu,Na,0.602,wt. %,0.0326,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,K,0.062,wt. %,0.0070,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,Cl,0.085,wt. %,0.0020,"Yurimoto et al. (2026), Table 1, one 22.2 mg analysis, scaled to 100 wt. % over 17 elements"
-Bennu,N,0.230,wt. %,0.0143,"Wang et al. (2027), Table 7, average of measurements by Foustoukos et al. (2026), scaled to 100 wt. % over 17 elements"
-Bennu,density,1640,kg/m^3,110,"Ryan et al. (2026), Supplementary Table 2, mean of 28 particles"
-Bennu,heat_capacity,500,J/(kg K),,Assumed value
-Bennu,Ni,1.196,wt. %,0.0744,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,Cr,0.291,wt. %,0.0313,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,Mn,0.206,wt. %,0.0109,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Bennu,P,0.111,wt. %,0.0092,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements"
-Water_ice,H,11.191,wt. %,,not confirmed
-Water_ice,C,0,wt. %,,not confirmed
-Water_ice,Mg,0,wt. %,,not confirmed
-Water_ice,Al,0,wt. %,,not confirmed
-Water_ice,Si,0,wt. %,,not confirmed
-Water_ice,S,0,wt. %,,not confirmed
-Water_ice,Ca,0,wt. %,,not confirmed
-Water_ice,Fe,0,wt. %,,not confirmed
-Water_ice,O,88.809,wt. %,,not confirmed
-Water_ice,Na,0,wt. %,,not confirmed
-Water_ice,K,0,wt. %,,not confirmed
-Water_ice,Cl,0,wt. %,,not confirmed
-Water_ice,N,0,wt. %,,not confirmed
-Water_ice,density,916.9,kg/m^3,,not confirmed
-Water_ice,heat_capacity,1800,J/(kg K),,not confirmed
-Water_ice,Ni,0,wt. %,,Pure H2O contains none
-Water_ice,Cr,0,wt. %,,Pure H2O contains none
-Water_ice,Mn,0,wt. %,,Pure H2O contains none
-Water_ice,P,0,wt. %,,Pure H2O contains none
-CI_2021,H,2.006,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,C,3.543,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,Mg,9.714,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,Al,0.855,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,Si,10.895,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,S,5.448,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,Ca,0.928,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,Fe,19.000,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,O,46.737,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,Na,0.505,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,K,0.057,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,Cl,0.012,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
-CI_2021,N,0.300,wt. %,,"Palme et al. (2014), normalized to 100 wt. %"
-CI_2021,density,1570,kg/m^3,,Flynn et al. (2018)
-CI_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
-CM_2021,H,1.428,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,C,2.244,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,Mg,11.733,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,Al,1.153,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,Si,12.957,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,S,2.755,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,Ca,1.316,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,Fe,21.731,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,O,44.073,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,Na,0.398,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,K,0.038,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,Cl,0.019,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
-CM_2021,N,0.155,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CM_2021,density,2270,kg/m^3,,Flynn et al. (2018)
-CM_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
-CV_2021,H,0.287,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,C,0.544,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,Mg,14.679,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,Al,1.725,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,Si,16.116,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,S,2.258,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,Ca,1.889,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,Fe,24.123,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,O,37.980,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,Na,0.349,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,K,0.037,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,Cl,0.005,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
-CV_2021,N,0.008,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CV_2021,density,2970,kg/m^3,,Flynn et al. (2018)
-CV_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
-CO_2021,H,0.071,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,C,0.447,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,Mg,14.727,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,Al,1.422,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,Si,16.047,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,S,2.234,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,Ca,1.605,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,Fe,25.391,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,O,37.578,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,Na,0.427,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,K,0.037,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,Cl,0.006,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
-CO_2021,N,0.009,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CO_2021,density,3100,kg/m^3,,Flynn et al. (2018)
-CO_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
-CK_2021,H,0.285,wt. %,,"Value for CV chondrites from Lodders and Fegley (1998), which has no H for CK chondrites, normalized to 100 wt. %"
-CK_2021,C,0.224,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,Mg,14.942,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,Al,1.494,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,Si,16.060,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,S,1.728,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,Ca,1.728,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,Fe,23.379,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,O,39.802,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,Na,0.315,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,K,0.029,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,Cl,0.005,wt. %,,"Clay et al. (2017), average of CV chondrites, normalized to 100 wt. %"
-CK_2021,N,0.008,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CK_2021,density,2900,kg/m^3,,Flynn et al. (2018)
-CK_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
-CR_2021,H,0.319,wt. %,,"Estimated from DTA/DTG of 10 CR chondrites in Garenne et al. (2014), assuming that mass lost at 200 to 400 C is H2O from oxyhydroxides and at 400 to 770 C is OH- from phyllosilicates, normalized to 100 wt. %"
-CR_2021,C,2.038,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,Mg,13.961,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,Al,1.172,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,Si,15.286,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,S,1.936,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,Ca,1.315,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,Fe,24.254,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,O,39.280,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,Na,0.336,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,K,0.032,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,Cl,0.007,wt. %,,"Clay et al. (2017), normalized to 100 wt. %"
-CR_2021,N,0.063,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %"
-CR_2021,density,3110,kg/m^3,,Flynn et al. (2018)
-CR_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K
-Comet_67P_2021,H,11.283,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,C,26.814,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,Mg,0.985,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,Al,0.178,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,Si,10.434,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,S,1.789,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,Ca,0.082,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,Fe,6.035,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,O,40.652,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,Na,0.696,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,K,0.031,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,Cl,0.001,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,N,1.021,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)"
-Comet_67P_2021,density,533,kg/m^3,,Pätzold et al. (2016)
-Comet_67P_2021,heat_capacity,1000,J/(kg K),,"Hu et al. (2017, MNRAS 469, S295), Table 1, and Hu et al. (2017, A&A 604, A114), Section 4.2.1, assumed value"
+material,quantity,value,unit,uncertainty,source,minimum,maximum
+CI,H,1.853,wt. %,0.171,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,C,3.768,wt. %,0.658,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Mg,9.525,wt. %,0.299,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Al,0.844,wt. %,0.048,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Si,10.621,wt. %,0.399,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,S,5.161,wt. %,0.458,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Ca,0.911,wt. %,0.055,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Fe,18.433,wt. %,0.598,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,O,46.401,wt. %,0.797,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Na,0.494,wt. %,0.051,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,K,0.054,wt. %,0.004,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Cl,0.071,wt. %,0.011,"Lodders and Fegley (2023), as listed in Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,N,0.196,wt. %,0.097,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,density,1570,kg/m^3,,Flynn et al. (2018),,
+CI,heat_capacity,500,J/(kg K),,Assumed value,,
+CI,Ni,1.114,wt. %,0.030,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Cr,0.261,wt. %,0.012,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,Mn,0.193,wt. %,0.015,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,P,0.099,wt. %,0.009,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CM,H,1.152,wt. %,0.024,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. 1 sigma: standard error of the mean of 37 meteorites or groups of paired meteorites in Alexander et al. (2012), Table S1",,
+CM,C,2.324,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Mg,11.922,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Al,1.142,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Si,13.224,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,S,3.005,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Ca,1.202,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Fe,21.138,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,O,42.487,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Na,0.401,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,K,0.041,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Cl,0.019,wt. %,,"Clay et al. (2017), scaled to 100 wt. % over 17 elements",,
+CM,N,0.112,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,density,2270,kg/m^3,,Flynn et al. (2018),,
+CM,heat_capacity,500,J/(kg K),,"Approximated from 475 to 595 J/(kg K), the averages over 77 to 300 K of the fits in Opeil et al. (2020), Table 3",,
+CM,Ni,1.252,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Cr,0.310,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,Mn,0.170,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CM,P,0.098,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,H,0.281,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. Minimum: Kaba in Alexander et al. (2012), Table S1. Maximum: the value in this row",0.225,0.281
+CV,C,0.491,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Mg,14.729,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Al,1.693,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Si,15.932,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,S,2.124,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Ca,1.804,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Fe,23.647,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,O,36.853,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Na,0.341,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,K,0.031,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Cl,0.028,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,N,0.026,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,density,2970,kg/m^3,,Flynn et al. (2018),,
+CV,heat_capacity,500,J/(kg K),,"Rounded from 511 ± 26 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c",,
+CV,Ni,1.403,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Cr,0.361,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,Mn,0.147,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CV,P,0.110,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+Comet_67P_ice_rich,H,4.170,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass. Dust hydrogen is assumed, with H/C = 1 from Bardyn et al. (2017)",,
+Comet_67P_ice_rich,C,24.088,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Mg,0.974,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Al,0.164,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Si,9.811,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,S,2.242,wt. %,,"Rubin et al. (2019), Table 3, for the ice, and S/Fe = 0.5 by atoms for the dust, assumed by Bardyn et al. (2017), with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Ca,0.076,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Fe,5.577,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,O,51.012,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Na,0.642,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,K,0.029,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Cl,0.005,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 3 by mass. Lower limit, because the dust has no value",,
+Comet_67P_ice_rich,N,1.077,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion",,
+Comet_67P_ice_rich,heat_capacity,1000,J/(kg K),,"Hu et al. (2019), Table 2, assumed value",,
+Comet_67P_ice_rich,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)",,
+Comet_67P_ice_rich,Cr,0.048,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,Mn,0.082,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 3 by mass",,
+Comet_67P_ice_rich,P,0.004,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 3 by mass. Lower limit, because the dust has no value",,
+Comet_67P_dust_rich,H,3.348,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass. Dust hydrogen is assumed, with H/C = 1 from Bardyn et al. (2017)",,
+Comet_67P_dust_rich,C,27.246,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Mg,1.136,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Al,0.192,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Si,11.446,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,S,2.188,wt. %,,"Rubin et al. (2019), Table 3, for the ice, and S/Fe = 0.5 by atoms for the dust, assumed by Bardyn et al. (2017), with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Ca,0.089,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Fe,6.506,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,O,45.756,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Na,0.749,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,K,0.034,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Cl,0.003,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 7 by mass. Lower limit, because the dust has no value",,
+Comet_67P_dust_rich,N,1.153,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,density,538,kg/m^3,0.6,"Pätzold et al. (2019), Table 1, before perihelion",,
+Comet_67P_dust_rich,heat_capacity,1000,J/(kg K),,"Hu et al. (2019), Table 2, assumed value",,
+Comet_67P_dust_rich,Ni,,wt. %,,"No value in Rubin et al. (2019) or Bardyn et al. (2017)",,
+Comet_67P_dust_rich,Cr,0.056,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,Mn,0.096,wt. %,,"Rubin et al. (2019), Table 3, with a dust-to-ice ratio of 7 by mass",,
+Comet_67P_dust_rich,P,0.002,wt. %,,"Rubin et al. (2019), Table 3, ice only, with a dust-to-ice ratio of 7 by mass. Lower limit, because the dust has no value",,
+CO,H,0.100,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. Minimum: the value in this row. Maximum: ALH 77307 in Alexander et al. (2012), Table S1",0.1,0.546
+CO,C,0.491,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Mg,14.527,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Al,1.403,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Si,15.830,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,S,2.184,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Ca,1.573,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Fe,24.847,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,O,36.489,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Na,0.406,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,K,0.036,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Cl,0.029,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,N,0.037,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,density,3100,kg/m^3,,Flynn et al. (2018),,
+CO,heat_capacity,500,J/(kg K),,"Rounded from 501 ± 12 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c",,
+CO,Ni,1.413,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Cr,0.356,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,Mn,0.164,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CO,P,0.115,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,H,0.285,wt. %,,"Unchanged from v2.0.0: value for CV chondrites from Lodders and Fegley (1998), because published CK values disagree. Minimum: Altunayar-Unsalan and Unsalan (2022). Maximum: Lodders (2021), Table 1",0.11,0.48
+CK,C,0.100,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Mg,14.655,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Al,1.536,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Si,15.860,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,S,1.606,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Ca,1.636,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Fe,23.589,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,O,38.404,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Na,0.321,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,K,0.035,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Cl,0.023,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,N,0.006,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,density,2900,kg/m^3,,Flynn et al. (2018),,
+CK,heat_capacity,500,J/(kg K),,"Opeil et al. (2010), Table 2, assumed value at 200 K",,
+CK,Ni,1.325,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Cr,0.363,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,Mn,0.145,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CK,P,0.110,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,H,0.421,wt. %,0.087,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. 1 sigma: standard error of the mean of 11 meteorites in Alexander et al. (2012), Table S1",,
+CR,C,1.262,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Mg,13.691,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Al,1.192,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Si,15.023,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,S,1.602,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Ca,1.342,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Fe,23.806,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,O,39.329,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Na,0.250,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,K,0.031,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Cl,0.007,wt. %,,"Clay et al. (2017), scaled to 100 wt. % over 17 elements",,
+CR,N,0.060,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,density,3110,kg/m^3,,Flynn et al. (2018),,
+CR,heat_capacity,500,J/(kg K),,"Rounded from 535 ± 12 J/(kg K), the average over 77 to 300 K in Consolmagno et al. (2013), Table 1c",,
+CR,Ni,1.362,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Cr,0.365,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,Mn,0.173,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+CR,P,0.084,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
+Ryugu,H,1.036,wt. %,0.0043,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,C,4.523,wt. %,0.0857,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Mg,11.146,wt. %,0.0319,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Al,0.919,wt. %,0.0032,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Si,12.635,wt. %,0.0371,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,S,5.739,wt. %,0.0130,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Ca,1.400,wt. %,0.0076,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Fe,20.102,wt. %,0.0549,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,O,39.762,wt. %,0.1431,"Yokoyama et al. (2025), Table 1, all samples, one 24.1 mg analysis, scaled to 100 wt. % over 17 elements",,
+Ryugu,Na,0.614,wt. %,0.0027,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,K,0.053,wt. %,0.0004,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Cl,0.078,wt. %,0.0011,"Yokoyama et al. (2025), Table 1, all samples, one 24.1 mg analysis, scaled to 100 wt. % over 17 elements",,
+Ryugu,N,0.146,wt. %,0.0009,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,density,1790,kg/m^3,310,"Miyazaki et al. (2023), mean of 637 grains",,
+Ryugu,heat_capacity,500,J/(kg K),,Assumed value,,
+Ryugu,Ni,1.195,wt. %,0.0034,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Cr,0.270,wt. %,0.0010,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,Mn,0.251,wt. %,0.0009,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Ryugu,P,0.131,wt. %,0.0010,"Yokoyama et al. (2025), Table 1, all samples, scaled to 100 wt. % over 17 elements",,
+Bennu,H,0.918,wt. %,0.0303,"Wang et al. (2027), Table 7, average of measurements by Foustoukos et al. (2026), scaled to 100 wt. % over 17 elements",,
+Bennu,C,4.128,wt. %,0.0364,"Wang et al. (2027), Table 7, average of measurements by Foustoukos et al. (2026), scaled to 100 wt. % over 17 elements",,
+Bennu,Mg,10.525,wt. %,0.4237,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,Al,0.915,wt. %,0.0632,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,Si,13.535,wt. %,0.0707,"Yurimoto et al. (2026), Table 1, one 22.2 mg analysis, scaled to 100 wt. % over 17 elements",,
+Bennu,S,6.735,wt. %,0.1234,"Wang et al. (2027), Table 7, one laboratory, scaled to 100 wt. % over 17 elements",,
+Bennu,Ca,0.969,wt. %,0.0789,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,Fe,20.028,wt. %,1.1573,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,O,39.464,wt. %,0.3028,"Yurimoto et al. (2026), Table 1, one 22.2 mg analysis, scaled to 100 wt. % over 17 elements",,
+Bennu,Na,0.602,wt. %,0.0326,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,K,0.062,wt. %,0.0070,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,Cl,0.085,wt. %,0.0020,"Yurimoto et al. (2026), Table 1, one 22.2 mg analysis, scaled to 100 wt. % over 17 elements",,
+Bennu,N,0.230,wt. %,0.0143,"Wang et al. (2027), Table 7, average of measurements by Foustoukos et al. (2026), scaled to 100 wt. % over 17 elements",,
+Bennu,density,1640,kg/m^3,110,"Ryan et al. (2026), Supplementary Table 2, mean of 28 particles",,
+Bennu,heat_capacity,500,J/(kg K),,Assumed value,,
+Bennu,Ni,1.196,wt. %,0.0744,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,Cr,0.291,wt. %,0.0313,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,Mn,0.206,wt. %,0.0109,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Bennu,P,0.111,wt. %,0.0092,"Wang et al. (2027), Table 7, scaled to 100 wt. % over 17 elements",,
+Water_ice,H,11.191,wt. %,,not confirmed,,
+Water_ice,C,0,wt. %,,not confirmed,,
+Water_ice,Mg,0,wt. %,,not confirmed,,
+Water_ice,Al,0,wt. %,,not confirmed,,
+Water_ice,Si,0,wt. %,,not confirmed,,
+Water_ice,S,0,wt. %,,not confirmed,,
+Water_ice,Ca,0,wt. %,,not confirmed,,
+Water_ice,Fe,0,wt. %,,not confirmed,,
+Water_ice,O,88.809,wt. %,,not confirmed,,
+Water_ice,Na,0,wt. %,,not confirmed,,
+Water_ice,K,0,wt. %,,not confirmed,,
+Water_ice,Cl,0,wt. %,,not confirmed,,
+Water_ice,N,0,wt. %,,not confirmed,,
+Water_ice,density,916.9,kg/m^3,,not confirmed,,
+Water_ice,heat_capacity,1800,J/(kg K),,not confirmed,,
+Water_ice,Ni,0,wt. %,,Pure H2O contains none,,
+Water_ice,Cr,0,wt. %,,Pure H2O contains none,,
+Water_ice,Mn,0,wt. %,,Pure H2O contains none,,
+Water_ice,P,0,wt. %,,Pure H2O contains none,,
+CI_2021,H,2.006,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,C,3.543,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,Mg,9.714,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,Al,0.855,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,Si,10.895,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,S,5.448,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,Ca,0.928,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,Fe,19.000,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,O,46.737,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,Na,0.505,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,K,0.057,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,Cl,0.012,wt. %,,"Clay et al. (2017), normalized to 100 wt. %",,
+CI_2021,N,0.300,wt. %,,"Palme et al. (2014), normalized to 100 wt. %",,
+CI_2021,density,1570,kg/m^3,,Flynn et al. (2018),,
+CI_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K,,
+CM_2021,H,1.428,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,C,2.244,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,Mg,11.733,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,Al,1.153,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,Si,12.957,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,S,2.755,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,Ca,1.316,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,Fe,21.731,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,O,44.073,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,Na,0.398,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,K,0.038,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,Cl,0.019,wt. %,,"Clay et al. (2017), normalized to 100 wt. %",,
+CM_2021,N,0.155,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CM_2021,density,2270,kg/m^3,,Flynn et al. (2018),,
+CM_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K,,
+CV_2021,H,0.287,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,C,0.544,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,Mg,14.679,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,Al,1.725,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,Si,16.116,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,S,2.258,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,Ca,1.889,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,Fe,24.123,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,O,37.980,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,Na,0.349,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,K,0.037,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,Cl,0.005,wt. %,,"Clay et al. (2017), normalized to 100 wt. %",,
+CV_2021,N,0.008,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CV_2021,density,2970,kg/m^3,,Flynn et al. (2018),,
+CV_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K,,
+CO_2021,H,0.071,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,C,0.447,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,Mg,14.727,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,Al,1.422,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,Si,16.047,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,S,2.234,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,Ca,1.605,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,Fe,25.391,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,O,37.578,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,Na,0.427,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,K,0.037,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,Cl,0.006,wt. %,,"Clay et al. (2017), normalized to 100 wt. %",,
+CO_2021,N,0.009,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CO_2021,density,3100,kg/m^3,,Flynn et al. (2018),,
+CO_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K,,
+CK_2021,H,0.285,wt. %,,"Value for CV chondrites from Lodders and Fegley (1998), which has no H for CK chondrites, normalized to 100 wt. %",,
+CK_2021,C,0.224,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,Mg,14.942,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,Al,1.494,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,Si,16.060,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,S,1.728,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,Ca,1.728,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,Fe,23.379,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,O,39.802,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,Na,0.315,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,K,0.029,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,Cl,0.005,wt. %,,"Clay et al. (2017), average of CV chondrites, normalized to 100 wt. %",,
+CK_2021,N,0.008,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CK_2021,density,2900,kg/m^3,,Flynn et al. (2018),,
+CK_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K,,
+CR_2021,H,0.319,wt. %,,"Estimated from DTA/DTG of 10 CR chondrites in Garenne et al. (2014), assuming that mass lost at 200 to 400 C is H2O from oxyhydroxides and at 400 to 770 C is OH- from phyllosilicates, normalized to 100 wt. %",,
+CR_2021,C,2.038,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,Mg,13.961,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,Al,1.172,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,Si,15.286,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,S,1.936,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,Ca,1.315,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,Fe,24.254,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,O,39.280,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,Na,0.336,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,K,0.032,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,Cl,0.007,wt. %,,"Clay et al. (2017), normalized to 100 wt. %",,
+CR_2021,N,0.063,wt. %,,"Lodders and Fegley (1998), normalized to 100 wt. %",,
+CR_2021,density,3110,kg/m^3,,Flynn et al. (2018),,
+CR_2021,heat_capacity,500,J/(kg K),,Approximated from Ostrowski and Bryson (2019) at 200 K,,
+Comet_67P_2021,H,11.283,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,C,26.814,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,Mg,0.985,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,Al,0.178,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,Si,10.434,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,S,1.789,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,Ca,0.082,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,Fe,6.035,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,O,40.652,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,Na,0.696,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,K,0.031,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,Cl,0.001,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,N,1.021,wt. %,,"Synthesis of Pätzold et al. (2016), Dhooghe et al. (2017), Le Roy et al. (2015) and Bardyn et al. (2017), with a dust-to-ice ratio of 4 by mass from Pätzold et al. (2016)",,
+Comet_67P_2021,density,533,kg/m^3,,Pätzold et al. (2016),,
+Comet_67P_2021,heat_capacity,1000,J/(kg K),,"Hu et al. (2017, MNRAS 469, S295), Table 1, and Hu et al. (2017, A&A 604, A114), Section 4.2.1, assumed value",,

@@ -17,7 +17,8 @@ AccretR(
   out_file = NULL,
   seed = NULL,
   material_prob_type = "number",
-  recipe = NULL
+  recipe = NULL,
+  vary_hydrogen = FALSE
 )
 }
 \arguments{
@@ -44,6 +45,8 @@ AccretR(
 \item{material_prob_type}{\code{"number"}: \code{material_prob} is the fraction of particles made of each material, so dense materials supply more than that fraction of the mass. \code{"mass"}: \code{material_prob} is the fraction of the accreted mass, averaged over many particles.}
 
 \item{recipe}{Name of a published recipe in \link{AccretR_recipes}, such as \code{"Europa2021"}. It replaces the defaults of the arguments it lists. An argument given in the call takes priority over the recipe.}
+
+\item{vary_hydrogen}{\code{TRUE} draws the hydrogen of the materials for every body from its uncertainty, as described in \link{hydrogen_uncertainty}. The result then also has the 2.5th and 97.5th percentiles of each quantity. \code{FALSE} uses the same compositions in every body.}
 }
 \value{
 A named list with the median, mean and standard deviation over all bodies of each quantity: elements and maximal water in wt. \%, number of particles, radius, mass, density, accretion energy and surface temperature. It also has the mean share of the mass without a value for Ni, Cr, Mn and P, the type and number of workers, and the elapsed time. Print \code{names()} of the result to see all of them.
@@ -70,7 +73,7 @@ The maximal water content is the water that would form if all the hydrogen of th
 
 The surface temperature follows Equation 25 of Lunine and Stevenson (1982), \url{https://doi.org/10.1016/0019-1035(82)90166-X}. It is not realistic, above all for the super-Earths, because the equation includes no radiation and no melting or vaporization of rock.
 
-The standard deviations describe the variation between bodies. With fixed fractions in \code{material_prob}, this variation comes only from the number and size of the particles. The standard deviations do not include the uncertainty of the material compositions.
+The standard deviations describe the variation between bodies. With fixed fractions in \code{material_prob}, this variation comes only from the number and size of the particles. \code{vary_hydrogen = TRUE} adds the uncertainty of the hydrogen in the materials. The uncertainty of the other elements is not included.
 }
 
 \examples{

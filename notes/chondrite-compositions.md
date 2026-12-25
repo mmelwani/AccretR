@@ -50,9 +50,9 @@ All values are in wt. %.
 - **CR chlorine rests on two Antarctic finds.** Lodders (2021) gives no chlorine for CR.
 - **CM chlorine differs between sources.** Lodders (2021) gives 470 ppm, and Clay et al. (2017) give 190 ppm.
 - **CI chlorine differs between sources.** Clay et al. (2017) measured 115 ± 36 ppm in Orgueil, which Lodders and Fegley (2023) exclude from their average because it seems to be an analytical artifact.
-- Lodders (2021) gives no uncertainty for each element in CM, CV, CO, CK and CR, so those stay blank. The paper states that typical uncertainties are below 10%, and considerably larger for elements such as C, N and the halogens.
+- Lodders (2021) gives no uncertainty for each element in CM, CV, CO, CK and CR, so those stay blank, except for the hydrogen of CM and CR. The paper states that typical uncertainties are below 10%, and considerably larger for elements such as C, N and the halogens.
 - The CI nitrogen uncertainty is from Table 4 (970 ppm). The text of the same paper gives 447 ppm.
-- AccretR does not use the uncertainties yet.
+- AccretR uses the uncertainties of hydrogen only, and only with `vary_hydrogen = TRUE`. `hydrogen-uncertainty.md` gives their sources and limits.
 
 ## Heat capacities
 
