@@ -45,7 +45,7 @@ All values are in wt. %.
 
 ## Limits
 
-- **CK hydrogen is unsettled.** Published values range from 0.11 to 0.48 wt. %. The low value is from heating the find Northwest Africa 4964, reported by [Altunayar-Unsalan and Unsalan (2022)](https://doi.org/10.1007/s10765-022-03064-3). The high value is from Lodders (2021), Table 1. The CK chondrite ALH 85002 has no detectable water, as `hydrogen-uncertainty.md` describes. In the seven-material mix of the 2021 recipe, with the current compositions, this range changes the maximal water from 2.98 to 3.85 wt. %.
+- **CK hydrogen is unsettled.** Published values range from 0.11 to 0.48 wt. %. The low value is from heating the find Northwest Africa 4964, reported by [Altunayar-Unsalan and Unsalan (2022)](https://doi.org/10.1007/s10765-022-03064-3). The high value is from Lodders (2021), Table 1. In the seven-material mix of the 2021 recipe, with the current compositions, this range changes the maximal water from 2.98 to 3.85 wt. %. The CK chondrite ALH 85002 has no detectable water, as `hydrogen-uncertainty.md` describes.
 - **CI hydrogen may include terrestrial water.** [Yokoyama et al. (2023)](https://doi.org/10.1126/science.abn7850) measured 0.94 ± 0.05 wt. % in samples returned from the asteroid Ryugu, and 1.59 ± 0.08 wt. % in the CI chondrite Ivuna. They suggest that Ryugu lost interlayer water to space, so 0.94 is a lower limit for CI material before that loss.
 - **CR chlorine rests on two Antarctic finds.** Lodders (2021) gives no chlorine for CR.
 - **CM chlorine differs between sources.** Lodders (2021) gives 470 ppm, and Clay et al. (2017) give 190 ppm.
