@@ -15,7 +15,7 @@ Only hydrogen varies. Five of the six chondrite groups have no published uncerta
 
 \itemize{
 \item CI, CM and CR chondrites, Ryugu and Bennu: a normal distribution around the value in \link{AccretR_materials}, with the standard deviation in its column \code{uncertainty}. A draw of 0 or less is repeated. For CM and CR, it is the uncertainty of the group average, which is smaller than the difference between meteorites.
-\item CO, CV and CK chondrites: any value between the columns \code{minimum} and \code{maximum} is equally likely. These are two published values for each group and not a measured distribution. The value in \link{AccretR_materials} is at one end of the range for CO and CV, so the average hydrogen changes.
+\item CO, CV and CK chondrites: any value between the columns \code{minimum} and \code{maximum} is equally likely. The limits come from published values for each group and are not a measured distribution. The value in \link{AccretR_materials} is not in the middle of these ranges, so the average hydrogen changes.
 \item Comets, water ice and the compositions of the 2021 model have no uncertainty, so their hydrogen stays fixed. A message names such materials.
 }
 

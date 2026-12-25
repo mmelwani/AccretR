@@ -37,7 +37,7 @@ CM,Ni,1.252,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 element
 CM,Cr,0.310,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CM,Mn,0.170,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CM,P,0.098,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
-CV,H,0.281,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. Minimum: Kaba in Alexander et al. (2012), Table S1. Maximum: the value in this row",0.225,0.281
+CV,H,0.281,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. Minimum: mean of two samples of Allende in Braukmüller et al. (2018), Table 1. Maximum: the value in this row",0.03,0.281
 CV,C,0.491,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CV,Mg,14.729,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CV,Al,1.693,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
@@ -113,7 +113,7 @@ CO,Ni,1.413,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 element
 CO,Cr,0.356,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CO,Mn,0.164,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CO,P,0.115,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
-CK,H,0.285,wt. %,,"Unchanged from v2.0.0: value for CV chondrites from Lodders and Fegley (1998), because published CK values disagree. Minimum: Altunayar-Unsalan and Unsalan (2022). Maximum: Lodders (2021), Table 1",0.11,0.48
+CK,H,0.285,wt. %,,"Unchanged from v2.0.0: value for CV chondrites from Lodders and Fegley (1998), because published CK values disagree. Minimum: ALH 85002 in Braukmüller et al. (2018), Table 1. Maximum: Lodders (2021), Table 1",0,0.48
 CK,C,0.100,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CK,Mg,14.655,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CK,Al,1.536,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,

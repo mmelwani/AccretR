@@ -136,17 +136,17 @@ Hydrogen sets the maximal water, but the hydrogen of some meteorite groups is po
 result <- AccretR(body = "Europa", material_list = chondrites,
                   material_prob = 1/c(12, 0.76, 0.6, 0.72, 0.6, 0.84)^2,
                   vary_hydrogen = TRUE, bootstrap_n = 2000, seed = 2021)
-result[["2.5th percentile maximum H2O wt. %"]]  # 3.025873
-result[["97.5th percentile maximum H2O wt. %"]] # 4.417711
+result[["2.5th percentile maximum H2O wt. %"]]  # 2.483755
+result[["97.5th percentile maximum H2O wt. %"]] # 4.212479
 ```
 
-In this example, 95% of the bodies have 3.0 to 4.4 wt. % maximal water, compared with 3.3 to 3.5 wt. % if the hydrogen is fixed. CO and CK chondrites cause most of the difference. For CO, CV and CK, any value between two published ones is taken as equally likely, which is an assumption. The other elements do not have an uncertainty of their own, because the source of five of the six chondrite groups gives none. `notes/hydrogen-uncertainty.md` gives the sources, the method and the limits, and `?hydrogen_uncertainty` explains how to give the uncertainty of another material.
+In this example, 95% of the bodies have 2.5 to 4.2 wt. % maximal water, compared with 3.3 to 3.5 wt. % if the hydrogen is fixed. CK, CO and CV chondrites cause most of the difference. For these three, any value between a low and a high published one is taken as equally likely, which is an assumption. The other elements do not have an uncertainty of their own, because the source of five of the six chondrite groups gives none. `notes/hydrogen-uncertainty.md` gives the sources, the method and the limits, and `?hydrogen_uncertainty` explains how to give the uncertainty of another material.
 
 ### Material data
 
 The data frame `AccretR_materials` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity. It is read from [`inst/extdata/AccretR_materials.csv`](inst/extdata/AccretR_materials.csv).
 
-- The chondrite compositions are from [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w) for CI and [Lodders (2021)](https://doi.org/10.1007/s11214-021-00825-8) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
+- The chondrite compositions are from [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w) for CI and [Lodders (2021)](https://doi.org/10.1007/s11214-021-00825-8) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published values for CK chondrites range from no detectable water to 0.48 wt. % hydrogen.
 - `Comet_67P_ice_rich` has 3 parts dust to 1 part ice by mass, and `Comet_67P_dust_rich` has 7 parts dust to 1 part ice. `Comet_67P_ice_rich` is the icier end of the range of 3 to 7 in [Pätzold et al. (2019)](https://doi.org/10.1093/mnras/sty3171), and is still mostly dust. Both use the element ratios of [Rubin et al. (2019)](https://doi.org/10.1093/mnras/stz2086). Their P and Cl are lower limits because the dust has no values, and the code does not warn about this. The name `Comet_67P` of v2.0.0 no longer exists. `AccretR_material(AccretR_materials, "Comet_67P_2021")` returns its composition. `notes/comet-67p-composition.md` gives the sources and limits.
 - `Ryugu` and `Bennu` are the compositions of the returned asteroid samples, scaled to 100 wt. % over the 17 elements. Ryugu is from [Yokoyama et al. (2025)](https://doi.org/10.2343/geochemj.GJ25002), and Bennu from [Wang et al. (2027)](https://doi.org/10.1016/j.gca.2026.11.022), with O, Si and Cl from [Yurimoto et al. (2026)](https://doi.org/10.1111/maps.70158). Those three rest on one 22.2 mg analysis, and the silicon may be too high. `notes/ryugu-bennu-compositions.md` gives the sources and limits, including those of the densities.
 - The rows whose material ends in `_2021` are the chondrite and comet compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.

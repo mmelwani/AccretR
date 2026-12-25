@@ -8,7 +8,7 @@
 #'
 #' @section Uncertainties in the package:
 #' - CI, CM and CR chondrites, Ryugu and Bennu: a normal distribution around the value in [AccretR_materials], with the standard deviation in its column `uncertainty`. A draw of 0 or less is repeated. For CM and CR, it is the uncertainty of the group average, which is smaller than the difference between meteorites.
-#' - CO, CV and CK chondrites: any value between the columns `minimum` and `maximum` is equally likely. These are two published values for each group and not a measured distribution. The value in [AccretR_materials] is at one end of the range for CO and CV, so the average hydrogen changes.
+#' - CO, CV and CK chondrites: any value between the columns `minimum` and `maximum` is equally likely. The limits come from published values for each group and are not a measured distribution. The value in [AccretR_materials] is not in the middle of these ranges, so the average hydrogen changes.
 #' - Comets, water ice and the compositions of the 2021 model have no uncertainty, so their hydrogen stays fixed. A message names such materials.
 #'
 #' A material is recognized by its elements and not by its name. A composition with other numbers has no uncertainty unless the call gives one.

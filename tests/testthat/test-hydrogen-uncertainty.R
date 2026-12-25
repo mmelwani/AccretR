@@ -12,7 +12,7 @@ test_that("adding or removing water gives the composition calculated by hand", {
   expect_equal(drier[["O"]], 41.78556, tolerance = 1e-6)
   expect_equal(drier[["C"]], 2.359191, tolerance = 1e-6)
   expect_equal(AccretR_set_hydrogen(CM, CM[["H"]]), CM)
-  for (hydrogen in c(0.01, 0.5, 2, 10)) {
+  for (hydrogen in c(0, 0.01, 0.5, 2, 10)) {
     changed <- AccretR_set_hydrogen(CM, hydrogen)
     expect_equal(changed[["H"]], hydrogen)
     expect_equal(sum(changed), sum(CM), tolerance = 1e-5) # The rounded values add up to 100 within 0.002.
@@ -22,7 +22,7 @@ test_that("adding or removing water gives the composition calculated by hand", {
 })
 
 test_that("the uncertainties are those of the data file", {
-  expect_equal(uncertainties_of(six_chondrites), list(c(sd = 0.171), c(sd = 0.024), c(min = 0.225, max = 0.281), c(min = 0.1, max = 0.546), c(min = 0.11, max = 0.48), c(sd = 0.087)))
+  expect_equal(uncertainties_of(six_chondrites), list(c(sd = 0.171), c(sd = 0.024), c(min = 0.03, max = 0.281), c(min = 0.1, max = 0.546), c(min = 0, max = 0.48), c(sd = 0.087)))
   # The elements identify a material. Its name and density do not matter, but another composition has no uncertainty.
   denser <- replace(CM_composition, 14, 3000)
   other <- replace(CM_composition, 1, 1.2)
@@ -39,10 +39,11 @@ test_that("the draws have the mean and spread calculated by hand", {
   n <- 20000
   hydrogen <- replicate(n, AccretR_vary_hydrogen(composition, uncertainties)["H", ])
   water <- hydrogen*8.936484
-  spread <- c(1.528, 0.2145, 0.1445, 1.1506, 0.9545, 0.7775)
-  expect_lt(max(abs(rowMeans(water) - c(16.559, 10.295, 2.261, 2.886, 2.636, 3.762))/spread), 4/sqrt(n))
+  spread <- c(1.528, 0.2145, 0.6475, 1.1506, 1.2383, 0.7775)
+  expect_lt(max(abs(rowMeans(water) - c(16.559, 10.295, 1.390, 2.886, 2.145, 3.762))/spread), 4/sqrt(n))
   expect_lt(max(abs(apply(water, 1, sd)/spread - 1)), 4/sqrt(2*n))
-  expect_true(all(hydrogen[3, ] > 0.225 & hydrogen[3, ] < 0.281))
+  expect_true(all(hydrogen[3, ] > 0.03 & hydrogen[3, ] < 0.281))
+  expect_true(all(hydrogen[5, ] > 0 & hydrogen[5, ] < 0.48))
   expect_lt(max(abs(cor(t(hydrogen))[upper.tri(diag(6))])), 4/sqrt(n)) # The materials vary independently.
   # Draws of 0 or less are repeated.
   wide <- replicate(2000, AccretR_vary_hydrogen(composition[, 4, drop = FALSE], list(c(sd = 0.3)))["H", 1])
@@ -53,9 +54,9 @@ test_that("Europa has the mean and spread calculated by hand", {
   bodies <- 200
   expect_message(expect_warning(result <- run_accretr(body = "Europa", material_list = mix_2021, material_prob = fractions_2021, vary_hydrogen = TRUE, bootstrap_n = bodies, cores = 2, seed = 1), "Ni: no value for Comet"),
                  "stays fixed, because they have no uncertainty: Comet\n")
-  # The number of particles adds a standard deviation of 0.056 to the 0.358 from hydrogen.
-  spread <- sqrt(0.358^2 + 0.056^2)
-  expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 3.738), 4*spread/sqrt(bodies))
+  # The number of particles adds a standard deviation of 0.056 to the 0.447 from hydrogen.
+  spread <- sqrt(0.447^2 + 0.056^2)
+  expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 3.374), 4*spread/sqrt(bodies))
   expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - spread), 4*spread/sqrt(2*bodies))
   expect_lt(result[["2.5th percentile maximum H2O wt. %"]], result[["97.5th percentile maximum H2O wt. %"]])
 })
