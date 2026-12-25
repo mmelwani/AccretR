@@ -25,5 +25,6 @@ Collate:
     'AccretR.R'
     'accretion.R'
     'figures.R'
+    'hydrogen-uncertainty.R'
     'material-mixes.R'
     'random-numbers.R'

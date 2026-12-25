@@ -57,7 +57,7 @@ All values are in wt. %. The published uncertainties are 2 sigma for Ryugu and 1
 - **Ryugu P, Ca and Mn vary between particles.** Yokoyama et al. (2025) attribute this to unevenly distributed minor minerals such as dolomite and apatite. The paper estimates that at least 750 mg from sample chamber A and 400 mg from chamber C are needed to average the variation to within 5%. The uncertainties in the table come from the measurements and do not include this variation.
 - **The densities are those of grains and particles** of up to about 1 cm for Ryugu and 6 g for Bennu. The asteroids are less dense, because they are rubble piles with large voids. The spread of 310 kg/m³ for Ryugu comes mainly from the estimate of the grain volumes. [Nakamura et al. (2023)](https://doi.org/10.1126/science.abn8671) measured 1790 ± 80 kg/m³ for 16 grains with X-ray tomography.
 - **The heat capacity of 500 J/(kg K) is too low above about 150 K.** It is kept so that Ryugu and Bennu can be compared with the chondrites, which use the same constant. Nakamura et al. (2023), Table 1, measured 865 ± 16 J/(kg K) for Ryugu at 298 K. For Bennu, Fig. 1 of Opeil et al. (2025, 56th Lunar and Planetary Science Conference, abstract 2089) shows about 500 J/(kg K) at 150 K and 630 at 200 K, and Fig. 1 of Biele et al. (2025, same conference, abstract 2062) shows about 820 at 300 K. The value affects the surface temperature and has no effect on the composition.
-- AccretR does not use the uncertainties yet.
+- AccretR uses the uncertainties of hydrogen only, and only with `vary_hydrogen = TRUE`, as described in `hydrogen-uncertainty.md`.
 
 ## Maximal water by hand
 

@@ -59,4 +59,4 @@ This gives W = 3.393 wt. % and a standard deviation of 0.425 wt. % for a width o
 - The distance rule tests the distances and not the rule itself. Whether the fractions follow 1/d² is a separate question.
 - The range of any mix depends on the list of materials. Leaving out CI, the wettest chondrite, or adding a comet or ice would change it. "Equally likely" describes a lack of knowledge and is not a measured probability.
 - The spread also contains the chance variation from the number of particles. With 50 to 150 km particles this is about 0.1 wt. % or less, which hardly changes the standard deviations above. Runaway growth adds about 0.5 wt. % for the mix of the distance rule, so it hides the effect of the distances.
-- The uncertainty of the material compositions is not included.
+- The uncertainty of the material compositions is not included in these results. `hydrogen-uncertainty.md` shows the effect of the uncertain hydrogen.

@@ -16,7 +16,7 @@ This page describes the development version. The latest release, v2.0.0 "Banana"
 2. Each particle is made of one material, such as CM chondrite or ice, picked at random. The user sets the probability of each material.
 3. After each particle, the radius of the body is calculated from its mass with a growth track, which is an equation that relates mass to radius for each type of body. The density of the body therefore follows from the growth track and does not depend on the materials.
 4. The body is complete when it reaches its final radius, which is the measured radius for the moons and Ceres, for example 1,560.8 km for Europa, and twice the radius of the Earth for the super-Earths. Its composition is the sum of its particles.
-5. Many bodies are built in this way. Their mean is the expected composition, and their standard deviation shows how much it varies by chance. This variation is larger for large particles, because fewer of them make up a body. It does not include the uncertainty of the material compositions.
+5. Many bodies are built in this way. Their mean is the expected composition, and their standard deviation shows how much it varies by chance. This variation is larger for large particles, because fewer of them make up a body. It includes the uncertainty of the materials only if the user asks for it, as described in [Uncertain hydrogen](#uncertain-hydrogen).
 
 The maximal water content is the water that would form if all the hydrogen of the body combined with its oxygen. A real body has less, because some hydrogen and oxygen stay in rock and organic matter.
 
@@ -86,6 +86,7 @@ The surface temperature is not realistic, above all for the super-Earths, becaus
 | `seed` | Whole number that makes a run repeatable, for any number of `cores`. `NULL` gives a different result every run. | `NULL` |
 | `material_prob_type` | `"number"`: `material_prob` is the fraction of particles made of each material, so dense materials supply more of the mass. For example, equal numbers of ice and CI particles give 37% ice by mass. `"mass"`: `material_prob` is the fraction of the accreted mass, averaged over many particles. | `"number"` |
 | `recipe` | Name of a published recipe. `"Europa2021"` sets the body, materials, fractions, a 10 m seed body and runaway growth. Arguments given in the call take priority over the recipe. | `NULL` |
+| `vary_hydrogen` | `TRUE` draws the hydrogen of the materials for every body from its uncertainty, as described in [Uncertain hydrogen](#uncertain-hydrogen). | `FALSE` |
 
 Passing an unknown `body`, `recipe` or `material_prob_type`, or a `material_prob` whose length doesn't match `material_list`, stops the run with an error that names the problem.
 
@@ -126,18 +127,33 @@ result[["97.5th percentile maximum H2O wt. %"]] # 10.91938
 
 With the distance rule, 95% of the bodies have 2.7 to 4.4 wt. % maximal water. With any mix, 95% have 2.8 to 10.9 wt. %. These ranges answer different questions and should be reported separately. `notes/material-mixes.md` gives the method and its limits.
 
+### Uncertain hydrogen
+
+Hydrogen sets the maximal water, but the hydrogen of some meteorite groups is poorly known. With `vary_hydrogen = TRUE`, every body gets its own hydrogen in each material, drawn at random from the uncertainty. Water is added to the material or removed from it to reach that value.
+
+```r
+# Europa from the chondrites of the previous example, with the fractions of the 2021 model
+result <- AccretR(body = "Europa", material_list = chondrites,
+                  material_prob = 1/c(12, 0.76, 0.6, 0.72, 0.6, 0.84)^2,
+                  vary_hydrogen = TRUE, bootstrap_n = 2000, seed = 2021)
+result[["2.5th percentile maximum H2O wt. %"]]  # 2.483754
+result[["97.5th percentile maximum H2O wt. %"]] # 4.212479
+```
+
+In this example, 95% of the bodies have 2.5 to 4.2 wt. % maximal water, compared with 3.3 to 3.5 wt. % if the hydrogen is fixed. CK, CO and CV chondrites cause most of the difference. For these three, any value between a low and a high published one is taken as equally likely, which is an assumption. The other elements do not have an uncertainty of their own, because the source of five of the six chondrite groups gives none. `notes/hydrogen-uncertainty.md` gives the sources, the method and the limits, and `?hydrogen_uncertainty` explains how to give the uncertainty of another material.
+
 ### Material data
 
 The data frame `AccretR_materials` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity. It is read from [`inst/extdata/AccretR_materials.csv`](inst/extdata/AccretR_materials.csv).
 
-- The chondrite compositions are from [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w) for CI and [Lodders (2021)](https://doi.org/10.1007/s11214-021-00825-8) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published hydrogen in CK chondrites ranges from 0.11 to 0.48 wt. %.
+- The chondrite compositions are from [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w) for CI and [Lodders (2021)](https://doi.org/10.1007/s11214-021-00825-8) for the others, scaled to 100 wt. % over the 17 elements. `notes/chondrite-compositions.md` lists the exceptions and the limits. For example, published values for CK chondrites range from no detectable water to 0.48 wt. % hydrogen.
 - `Comet_67P_ice_rich` has 3 parts dust to 1 part ice by mass, and `Comet_67P_dust_rich` has 7 parts dust to 1 part ice. `Comet_67P_ice_rich` is the icier end of the range of 3 to 7 in [Pätzold et al. (2019)](https://doi.org/10.1093/mnras/sty3171), and is still mostly dust. Both use the element ratios of [Rubin et al. (2019)](https://doi.org/10.1093/mnras/stz2086). Their P and Cl are lower limits because the dust has no values, and the code does not warn about this. The name `Comet_67P` of v2.0.0 no longer exists. `AccretR_material(AccretR_materials, "Comet_67P_2021")` returns its composition. `notes/comet-67p-composition.md` gives the sources and limits.
 - `Ryugu` and `Bennu` are the compositions of the returned asteroid samples, scaled to 100 wt. % over the 17 elements. Ryugu is from [Yokoyama et al. (2025)](https://doi.org/10.2343/geochemj.GJ25002), and Bennu from [Wang et al. (2027)](https://doi.org/10.1016/j.gca.2026.11.022), with O, Si and Cl from [Yurimoto et al. (2026)](https://doi.org/10.1111/maps.70158). Those three rest on one 22.2 mg analysis, and the silicon may be too high. `notes/ryugu-bennu-compositions.md` gives the sources and limits, including those of the densities.
 - The rows whose material ends in `_2021` are the chondrite and comet compositions of v2.0.0, which the recipe `"Europa2021"` uses. `AccretR_material(AccretR_materials, "CM_2021")` returns one of them.
 - The chondrite heat capacities are a constant 500 J/(kg K), rounded from measurements between 77 and 300 K for CM, CV, CO and CR, and assumed for CI and CK. Heat capacity rises with temperature, so the constant value overestimates the surface temperature of bodies that become warmer than about 300 K, and underestimates that of colder bodies. `notes/chondrite-compositions.md` gives the sources. Ryugu and Bennu use the same 500 J/(kg K), although about 820 to 870 was measured near 300 K.
 - The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
 - Ni, Cr, Mn and P may be missing, as Ni is for comet 67P and all four are for the `_2021` rows. Other values may not.
-- Only the elements of CI, Ryugu and Bennu and the densities of the comet, Ryugu and Bennu have uncertainties in the file. They are 1 sigma, and AccretR does not use them yet. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
+- The elements of CI, Ryugu and Bennu, the hydrogen of CM and CR, and the densities of the comet, Ryugu and Bennu have uncertainties in the file, given as 1 sigma. The hydrogen of CO, CV and CK has a range, in the columns `minimum` and `maximum`. AccretR uses only those of hydrogen, and only with `vary_hydrogen = TRUE`. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
 
 ### Materials without Ni, Cr, Mn or P
 
