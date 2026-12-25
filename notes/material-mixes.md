@@ -26,7 +26,7 @@ Maximal water in wt. %, for the current compositions and 2,000 bodies of 50 to 1
 | Distance rule with a width of 0.2, six chondrites and the ice-rich comet | 3.34 | 3.39 ± 0.43 | 2.70 to 4.36 |
 | Any mix of six chondrites | 5.84 | 6.11 ± 2.18 | 2.75 to 10.92 |
 
-The distances are 12 AU for CI and the comet, 0.76 for CM, 0.60 for CV and CK, 0.72 for CO and 0.84 for CR. They give the fractions of the 2021 recipe.
+The distances are 12 AU for CI and the comet, 0.76 for CM, 0.60 for CV and CK, 0.72 for CO and 0.84 for CR. They give the fractions of the 2021 recipe. The chondrite distances are based on Desch et al. (2018), and that of the comet is a choice of the 2021 model.
 
 The two ranges must not be added together. The second already includes every mix of the six chondrites, and so also those that the distance rule gives.
 
@@ -53,7 +53,9 @@ This gives W = 3.393 wt. % and a standard deviation of 0.425 wt. % for a width o
 
 ## Limits
 
-- The width is an assumption. Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f, the source of the chondrite distances, give no uncertainty. A width of 0.1 gives a standard deviation of 0.21 wt. %, and 0.4 gives 0.87 wt. %. A result should always be reported with its width.
+- The width is an assumption. Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f, the source of the chondrite distances, give one modeled distance for each group, without an error (Tables 3 and 4). Without the chance variation from the number of particles, a width of 0.1 gives a standard deviation of 0.21 wt. %, 0.2 gives 0.43 wt. % and 0.4 gives 0.87 wt. %. A result should always be reported with its width.
+- The distances assume that Jupiter formed 3.0 AU from the Sun, while Desch et al. (2018) allow 2.9 to 3.2 AU. A different place for Jupiter would change all distances together, but the distance rule varies each one independently. This is also an assumption.
+- CI chondrites formed 15 AU from the Sun or farther, so their 12 AU from Jupiter is a lower limit. The 12 AU of the comet is the choice of the 2021 model and does not come from Desch et al. (2018).
 - The distance rule tests the distances and not the rule itself. Whether the fractions follow 1/d² is a separate question.
 - The range of any mix depends on the list of materials. Leaving out CI, the wettest chondrite, or adding a comet or ice would change it. "Equally likely" describes a lack of knowledge and is not a measured probability.
 - The spread also contains the chance variation from the number of particles. With 50 to 150 km particles this is about 0.1 wt. % or less, which hardly changes the standard deviations above. Runaway growth adds about 0.5 wt. % for the mix of the distance rule, so it hides the effect of the distances.

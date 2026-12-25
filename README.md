@@ -104,7 +104,7 @@ The particle size affects how much the composition varies between bodies. With l
 
 The fractions of the materials that built a moon are poorly known. A function in `material_prob` draws new fractions for every body, so that the results show the effect. The package has two:
 
-- `AccretR_distance_rule()` keeps the rule of the 2021 model, in which the fraction of a material is 1/(distance from Jupiter)², and varies the distances. The user chooses how much, because the source of the distances gives no uncertainty.
+- `AccretR_distance_rule()` keeps the rule of the 2021 model, in which the fraction of a material is 1/(distance from Jupiter)², and varies the distances. The user chooses how much, because the source of the chondrite distances gives one modeled distance for each group, without an error.
 - `AccretR_any_mix()` makes every mix of the materials equally likely.
 
 ```r
