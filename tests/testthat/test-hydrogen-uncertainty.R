@@ -77,7 +77,7 @@ test_that("only the composition and the values that depend on it change", {
 test_that("hydrogen varies together with mixes that differ between bodies", {
   run <- function(...) quick_run(material_list = six_chondrites, cores = 2, seed = 2, ...)
   any_mix <- list(material_prob = AccretR_any_mix(6), material_prob_type = "mass")
-  distance_rule <- list(material_prob = AccretR_distance_rule(c(12, 0.76, 0.6, 0.72, 0.6, 0.84), width = 0.2))
+  distance_rule <- list(material_prob = AccretR_jupiter_distance_rule(c(12, 0.76, 0.6, 0.72, 0.6, 0.84), width = 0.2))
   for (mix in list(any_mix, distance_rule)) {
     fixed <- do.call(run, mix)
     varied <- do.call(run, c(mix, vary_hydrogen = TRUE))

@@ -18,8 +18,8 @@ water <- function(...) {
 }
 
 # A function that returns the same fractions every time gives percentiles as well.
-fixed <- list(material_list = mix_2021, material_prob = AccretR_distance_rule(distance, width = 0))
-distances <- list(material_list = mix_2021, material_prob = AccretR_distance_rule(distance, width = 0.2))
+fixed <- list(material_list = mix_2021, material_prob = AccretR_jupiter_distance_rule(distance, width = 0))
+distances <- list(material_list = mix_2021, material_prob = AccretR_jupiter_distance_rule(distance, width = 0.2))
 any_mix <- list(material_list = chondrites, material_prob = AccretR_any_mix(6), material_prob_type = "mass")
 large <- list(particle_radius_fn = runaway_growth)
 hydrogen <- list(vary_hydrogen = TRUE)

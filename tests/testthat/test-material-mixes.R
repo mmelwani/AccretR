@@ -24,9 +24,9 @@ test_that("every body gets its own mix, which does not depend on the number of c
 })
 
 test_that("the distance rule gives 1/d^2, and the width is the spread of ln(d)", {
-  expect_equal(AccretR_distance_rule(distance_2021, width = 0)(), 1/distance_2021^2)
+  expect_equal(AccretR_jupiter_distance_rule(distance_2021, width = 0)(), 1/distance_2021^2)
   set.seed(1)
-  draw <- AccretR_distance_rule(distance_2021, width = 0.2)
+  draw <- AccretR_jupiter_distance_rule(distance_2021, width = 0.2)
   n <- 20000
   log_factor <- log(replicate(n, draw())*distance_2021^2)/-2 # One row per material, one column per draw
   expect_lt(max(abs(rowMeans(log_factor))), 4*0.2/sqrt(n))
@@ -54,7 +54,7 @@ test_that("bodies from any mix have the mean and spread calculated by hand", {
 test_that("bodies from the distance rule have the mean and spread calculated by hand", {
   bodies <- 200
   # The comet has no nickel.
-  expect_warning(result <- run_accretr(body = "Europa", material_list = mix_2021, material_prob = AccretR_distance_rule(distance_2021, width = 0.2), bootstrap_n = bodies, cores = 2, seed = 1), "Ni: no value for Comet")
+  expect_warning(result <- run_accretr(body = "Europa", material_list = mix_2021, material_prob = AccretR_jupiter_distance_rule(distance_2021, width = 0.2), bootstrap_n = bodies, cores = 2, seed = 1), "Ni: no value for Comet")
   # Expected values from one million draws of the distances with the equations of the note, without AccretR.
   expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 2.774), 4*0.507/sqrt(bodies))
   expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - 0.507), 4*0.507/sqrt(2*bodies))
@@ -138,9 +138,9 @@ test_that("fractions that cannot be used are rejected", {
   }
   expect_error(quick_run(material_list = mix, material_prob = AccretR_any_mix(3), material_prob_type = "mass", cores = 1), "same length as material_list \\(2 entries\\)")
   expect_error(quick_run(material_list = mix, material_prob = AccretR_any_mix(2), cores = 1), "needs material_prob_type = \"mass\"")
-  expect_error(AccretR_distance_rule(distance_2021), "width must be")
-  expect_error(AccretR_distance_rule(distance_2021, -0.1), "width must be")
-  expect_error(AccretR_distance_rule(c(1, 0), 0.2), "distance above zero")
+  expect_error(AccretR_jupiter_distance_rule(distance_2021), "width must be")
+  expect_error(AccretR_jupiter_distance_rule(distance_2021, -0.1), "width must be")
+  expect_error(AccretR_jupiter_distance_rule(c(1, 0), 0.2), "distance above zero")
   expect_error(AccretR_any_mix(2.5), "whole number")
   outer_inner <- AccretR_supply_delivery(c("outer", "inner"), supply = list(inner = 1, outer = 3), delivery = list(inner = 1, outer = 0.1))
   expect_error(quick_run(material_list = mix, material_prob = outer_inner, cores = 1), "needs material_prob_type = \"mass\"")

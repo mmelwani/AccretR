@@ -2,7 +2,9 @@
 #'
 #' Functions for the argument `material_prob` of [AccretR()] that give every body its own mix. They show how much the results depend on fractions that are poorly known. They answer different questions, so their ranges should be reported separately and not added together.
 #'
-#' `AccretR_distance_rule()` keeps the rule of Melwani Daswani et al. (2021), in which the fraction of a material is 1/d^2, where d is its distance from Jupiter. For every body, it multiplies each distance by exp(z), where z is a random number from a normal distribution with a mean of 0 and a standard deviation of `width`. With a width of 0.2, about two thirds of the distances are within a factor of 1.22 of the given value. The width is an assumption and has no default, because Desch et al. (2018), the source of the chondrite distances, give one modeled distance for each group, without an error. The 2021 model used the rule with `material_prob_type = "number"`.
+#' `AccretR_jupiter_distance_rule()` keeps the rule of Melwani Daswani et al. (2021), in which the fraction of a material is 1/d^2, where d is its distance from Jupiter. For every body, it multiplies each distance by exp(z), where z is a random number from a normal distribution with a mean of 0 and a standard deviation of `width`. With a width of 0.2, about two thirds of the distances are within a factor of 1.22 of the given value. The width is an assumption and has no default, because Desch et al. (2018), the source of the chondrite distances, give one modeled distance for each group, without an error. The 2021 model used the rule with `material_prob_type = "number"`.
+#'
+#' **The distance rule is only for the moons of Jupiter.** The rule has no upper limit close to the planet, so distances from another planet do not give meaningful fractions. For the moons of other planets, use `AccretR_supply_delivery()` with inputs for that planet.
 #'
 #' `AccretR_any_mix()` makes every set of mass fractions that adds up to 1 equally likely (a Dirichlet distribution with all parameters equal to 1). It needs `material_prob_type = "mass"`. It shows what the materials allow if nothing is known about their fractions. The result depends on which materials are in the list.
 #'
@@ -22,7 +24,7 @@
 #' Desch et al. (2018), <https://doi.org/10.3847/1538-4365/aad95f>.
 #' @examples
 #' # Fractions for two bodies, from materials 0.6 and 0.76 AU from Jupiter
-#' fractions <- AccretR_distance_rule(c(0.6, 0.76), width = 0.2)
+#' fractions <- AccretR_jupiter_distance_rule(c(0.6, 0.76), width = 0.2)
 #' fractions()
 #' fractions()
 #'
@@ -46,7 +48,7 @@ NULL
 
 #' @rdname material_mixes
 #' @export
-AccretR_distance_rule <- function(distance_AU, width){
+AccretR_jupiter_distance_rule <- function(distance_AU, width){
   if (!(is.numeric(distance_AU) && length(distance_AU) > 0 && all(is.finite(distance_AU)) && all(distance_AU > 0))) {
     stop("distance_AU must have a distance above zero for each material.")
   }

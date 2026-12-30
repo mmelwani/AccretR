@@ -105,9 +105,9 @@ The particle size affects how much the composition varies between bodies. With l
 
 The fractions of the materials that built a moon are poorly known. A function in `material_prob` draws new fractions for every body, so that the results show the effect. The package has three:
 
-- `AccretR_distance_rule()` keeps the rule of the 2021 model, in which the fraction of a material is 1/(distance from Jupiter)², and varies the distances. The user chooses how much, because the source of the chondrite distances gives one modeled distance for each group, without an error.
+- `AccretR_jupiter_distance_rule()` keeps the rule of the 2021 model, in which the fraction of a material is 1/(distance from Jupiter)², and varies the distances. It is only for the moons of Jupiter. The user chooses how much, because the source of the chondrite distances gives one modeled distance for each group, without an error.
 - `AccretR_any_mix()` makes every mix of the materials equally likely.
-- `AccretR_supply_delivery()` groups the materials into reservoirs. The mass fraction of a reservoir is proportional to its mass (supply) and to the share of it that reached the disk in which the moon formed (delivery). Unlike the distance rule, it can be used for other planets, if values for them are known.
+- `AccretR_supply_delivery()` groups the materials into reservoirs. The mass fraction of a reservoir is proportional to its mass (supply) and to the share of it that reached the disk in which the moon formed (delivery). It can also be used for the moons of other planets, with supply and delivery values for that planet.
 
 ```r
 chondrites <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition),
@@ -115,7 +115,7 @@ chondrites <- list(list("CI", CI_composition), list("CM", CM_composition), list(
 
 # Each distance (in AU) varies by a factor of about 1.2, because exp(0.2) = 1.22
 result <- AccretR(body = "Europa", material_list = chondrites,
-                  material_prob = AccretR_distance_rule(c(12, 0.76, 0.6, 0.72, 0.6, 0.84), width = 0.2),
+                  material_prob = AccretR_jupiter_distance_rule(c(12, 0.76, 0.6, 0.72, 0.6, 0.84), width = 0.2),
                   bootstrap_n = 2000, seed = 2021)
 
 # Any mix

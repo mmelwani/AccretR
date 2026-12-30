@@ -3,7 +3,7 @@
 export(AccretR)
 export(AccretR_any_mix)
 export(AccretR_body_presets)
-export(AccretR_distance_rule)
+export(AccretR_jupiter_distance_rule)
 export(AccretR_material)
 export(AccretR_materials)
 export(AccretR_recipes)

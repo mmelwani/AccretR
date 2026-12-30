@@ -1,11 +1,11 @@
 # Mixes from supply and delivery
 
-`AccretR_distance_rule()` sets the fraction of a material from its distance to Jupiter. The rule has no upper limit close to the planet, so it cannot be moved to another planet by changing the distances. `AccretR_supply_delivery()` replaces the distance with two inputs for each reservoir of material:
+`AccretR_jupiter_distance_rule()` sets the fraction of a material from its distance to Jupiter. The rule has no upper limit close to the planet, so it cannot be moved to another planet by changing the distances. `AccretR_supply_delivery()` replaces the distance with two inputs for each reservoir of material:
 
 - supply: the mass of the reservoir
 - delivery: the fraction of that mass that reached the disk in which the moon formed
 
-`AccretR_distance_rule()` stays, so that the 2021 results can be reproduced.
+`AccretR_jupiter_distance_rule()` stays, so that the 2021 results can be reproduced.
 
 ## Equations
 
