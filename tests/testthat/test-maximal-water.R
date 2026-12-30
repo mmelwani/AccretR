@@ -2,7 +2,7 @@
 materials <- list(CI = CI_composition, CM = CM_composition, CV = CV_composition, CO = CO_composition,
                   CK = CK_composition, CR = CR_composition, Comet_ice_rich = Comet_67P_ice_rich, Comet_dust_rich = Comet_67P_dust_rich,
                   Ryugu = Ryugu, Bennu = Bennu, Comet_2021 = v2_materials$Comet_67P, Ice = Water_ice)
-expected <- c(CI = 16.559, CM = 10.295, CV = 2.511, CO = 0.894, CK = 2.547, CR = 3.762, Comet_ice_rich = 37.265, Comet_dust_rich = 29.920, Ryugu = 9.258, Bennu = 8.204, Comet_2021 = 45.774, Ice = 99.999)
+expected <- c(CI = 16.559, CM = 10.295, CV = 2.511, CO = 0.894, CK = 0.116, CR = 3.762, Comet_ice_rich = 37.265, Comet_dust_rich = 29.920, Ryugu = 9.258, Bennu = 8.204, Comet_2021 = 45.774, Ice = 99.999)
 
 test_that("maximal water is limited by the scarcer of hydrogen and oxygen", {
   water <- vapply(materials, function(m) AccretR_maximal_water(m[1], m[9]), numeric(1))

@@ -44,9 +44,9 @@ test_that("the default chondrites match the published tables, scaled to 100 wt. 
     expected <- round(100*published[[name]]/sum(published[[name]]), 3)
     expect_equal(loaded_materials[[paste0(name, "_composition")]][elements], expected, tolerance = 1e-9, info = name)
   }
-  # CK hydrogen stays at 0.285 wt. %, and the other 16 elements fill the rest.
+  # CK hydrogen is 0.013 wt. %, from Vacher et al. (2020), and the other 16 elements fill the rest.
   CK <- c(1000, 146000, 15300, 158000, 16000, 16300, 235000, 382600, 3200, 350, 230, 60, 13200, 3620, 1440, 1100)
-  expect_equal(CK_composition[elements], c(0.285, round((100 - 0.285)*CK/sum(CK), 3)), tolerance = 1e-9)
+  expect_equal(CK_composition[elements], c(0.013, round((100 - 0.013)*CK/sum(CK), 3)), tolerance = 1e-9)
 
   CI_sd <- c(1719, 6600, 3000, 480, 4000, 4600, 554, 6000, 8000, 512, 41, 110, 970)
   expect_equal(data_file$uncertainty[data_file$material == "CI"], c(round(100*CI_sd/sum(published$CI), 3), NA, NA, round(100*c(300, 116, 153, 89)/sum(published$CI), 3)), tolerance = 1e-9)

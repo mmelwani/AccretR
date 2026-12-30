@@ -23,8 +23,8 @@ Maximal water in wt. %, for the current compositions and 2,000 bodies of 50 to 1
 
 | Mix | Median | Mean ± standard deviation | 95% range |
 |---|---|---|---|
-| Distance rule with a width of 0.2, six chondrites and the ice-rich comet | 3.34 | 3.39 ± 0.43 | 2.70 to 4.36 |
-| Any mix of six chondrites | 5.84 | 6.11 ± 2.18 | 2.75 to 10.92 |
+| Distance rule with a width of 0.2, six chondrites and the ice-rich comet | 2.69 | 2.74 ± 0.50 | 1.89 to 3.87 |
+| Any mix of six chondrites | 5.45 | 5.71 ± 2.31 | 2.03 to 10.74 |
 
 The distances are 12 AU for CI and the comet, 0.76 for CM, 0.60 for CV and CK, 0.72 for CO and 0.84 for CR. They give the fractions of the 2021 recipe. The chondrite distances are based on Desch et al. (2018), and that of the comet is a choice of the 2021 model.
 
@@ -34,7 +34,7 @@ The two ranges must not be added together. The second already includes every mix
 
 These values were calculated independently of the code. The tests compare its results with them. The water of each pure chondrite is in `maximal-water.md`. Hydrogen sets the limit in all of them, so the water of a mix is the mean of its materials, weighted by mass.
 
-Any mix: the mean is the mean of the n materials, and the variance is their variance (with divisor n) divided by n + 1. For CI 16.559, CM 10.295, CV 2.511, CO 0.894, CK 2.547 and CR 3.762 wt. %, this gives 6.095 ± 2.099 wt. %.
+Any mix: the mean is the mean of the n materials, and the variance is their variance (with divisor n) divided by n + 1. For CI 16.559, CM 10.295, CV 2.511, CO 0.894, CK 0.116 and CR 3.762 wt. %, this gives 5.690 ± 2.221 wt. %.
 
 Distance rule: the mass fractions for a width of 0 are
 
@@ -47,13 +47,13 @@ where ρ is the particle density in kg/m³. For small widths, the standard devia
 | | CI | CM | CV | Comet | CO | CK | CR |
 |---|---|---|---|---|---|---|---|
 | f (%) | 0.04 | 12.83 | 26.93 | 0.01 | 19.52 | 26.29 | 14.39 |
-| f × (Wⱼ - W) (wt. %) | 0.005 | 0.885 | -0.237 | 0.004 | -0.488 | -0.222 | 0.053 |
+| f × (Wⱼ - W) (wt. %) | 0.005 | 0.967 | -0.065 | 0.004 | -0.363 | -0.693 | 0.145 |
 
-This gives W = 3.393 wt. % and a standard deviation of 0.425 wt. % for a width of 0.2. CM causes most of the spread.
+This gives W = 2.753 wt. % and a standard deviation of 0.502 wt. % for a width of 0.2. CM causes most of the spread. The exact equation, evaluated for one million sets of distances, gives 2.774 ± 0.507 wt. %.
 
 ## Limits
 
-- The width is an assumption. Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f, the source of the chondrite distances, give one modeled distance for each group, without an error (Tables 3 and 4). Without the chance variation from the number of particles, a width of 0.1 gives a standard deviation of 0.21 wt. %, 0.2 gives 0.43 wt. % and 0.4 gives 0.87 wt. %. A result should always be reported with its width.
+- The width is an assumption. Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f, the source of the chondrite distances, give one modeled distance for each group, without an error (Tables 3 and 4). Without the chance variation from the number of particles, a width of 0.1 gives a standard deviation of 0.25 wt. %, 0.2 gives 0.51 wt. % and 0.4 gives 1.01 wt. %. A result should always be reported with its width.
 - The distances assume that Jupiter formed 3.0 AU from the Sun, while Desch et al. (2018) allow 2.9 to 3.2 AU. A different place for Jupiter would change all distances together, but the distance rule varies each one independently. This is also an assumption.
 - CI chondrites formed 15 AU from the Sun or farther, so their 12 AU from Jupiter is a lower limit. The 12 AU of the comet is the choice of the 2021 model and does not come from Desch et al. (2018).
 - The distance rule tests the distances and not the rule itself. Whether the fractions follow 1/d² is a separate question.

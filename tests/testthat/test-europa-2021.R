@@ -20,12 +20,12 @@ test_that("the 2021 Europa recipe keeps the compositions and result it had befor
 })
 
 test_that("the default compositions change the water of the 2021 mix as calculated by hand", {
-  # The change of -0.157 is the hand calculation in notes/comet-67p-composition.md. The same seed accretes the same particles in both runs, so the change has a smaller spread than either mean.
-  # Most of the spread of 0.62 comes from the CM fraction. The new CM hydrogen is 19% lower, which gives the change a standard deviation of about 0.16 per body. The limit is four standard errors, 4*0.16/sqrt(300) = 0.037.
+  # The change of -0.796 is the hand calculation in notes/comet-67p-composition.md. The same seed accretes the same particles in both runs, so the change has a smaller spread than either mean.
+  # The change differs between bodies because their fractions differ. The spread of the water, 0.62, is proportional to the spread of the materials around the mean. The same ratio for the change of each material gives a standard deviation of 0.25 per body. The limit is four standard errors, 4*0.25/sqrt(300) = 0.058.
   default_mix <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition), list("Comet", Comet_67P_ice_rich),
                       list("CO", CO_composition), list("CK", CK_composition), list("CR", CR_composition))
   # The comet lacks only Ni, so the warning has one line.
   expect_warning(result <- run_accretr(recipe = "Europa2021", material_list = default_mix, bootstrap_n = 300, cores = 2, seed = 2021), "too high:\nNi: no value for Comet \\([0-9.]+% of the mass on average\\)$")
   change <- result[["Mean maximum H2O wt. %"]] - recipe_2021[["Mean maximum H2O wt. %"]]
-  expect_lt(abs(change + 0.157), 0.037)
+  expect_lt(abs(change + 0.796), 0.058)
 })

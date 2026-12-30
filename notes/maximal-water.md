@@ -23,7 +23,7 @@ These values were calculated independently of the code. The tests compare most o
 | CM | 10.29 | 47.84 | 10.29 |
 | CV | 2.51 | 41.50 | 2.51 |
 | CO | 0.89 | 41.09 | 0.89 |
-| CK | 2.55 | 43.24 | 2.55 |
+| CK | 0.12 | 43.36 | 0.12 |
 | CR | 3.76 | 44.28 | 3.76 |
 | Comet_67P_ice_rich | 37.27 | 57.44 | 37.27 |
 | Comet_67P_dust_rich | 29.92 | 51.52 | 29.92 |
