@@ -58,7 +58,7 @@ AccretR_material <- function(materials, name){
 #'   \item{unit}{`wt. %`, `kg/m^3` or `J/(kg K)`.}
 #'   \item{uncertainty}{1 sigma, in the same unit. `NA` if it is unknown.}
 #'   \item{source}{Where the value and its uncertainty come from.}
-#'   \item{minimum, maximum}{Range of published values, in the same unit, for hydrogen in CO, CV and CK chondrites. `NA` for all other rows.}
+#'   \item{minimum, maximum}{Range of published values, in the same unit, for hydrogen in CI, CM, CV, CO and CK chondrites. `NA` for all other rows. [AccretR()] uses the range and not the uncertainty if a row has both.}
 #' }
 #' @export
 AccretR_materials <- AccretR_read_materials(system.file("extdata", "AccretR_materials.csv", package = "AccretR"))

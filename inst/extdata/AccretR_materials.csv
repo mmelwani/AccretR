@@ -1,5 +1,5 @@
 material,quantity,value,unit,uncertainty,source,minimum,maximum
-CI,H,1.853,wt. %,0.171,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
+CI,H,1.853,wt. %,0.171,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements. Minimum: mean of Alais and Orgueil in Vacher et al. (2020), Table 1. Maximum: the value itself",0.947,1.853
 CI,C,3.768,wt. %,0.658,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
 CI,Mg,9.525,wt. %,0.299,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
 CI,Al,0.844,wt. %,0.048,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
@@ -18,7 +18,7 @@ CI,Ni,1.114,wt. %,0.030,"Lodders et al. (2025), Table 4, scaled to 100 wt. % ove
 CI,Cr,0.261,wt. %,0.012,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
 CI,Mn,0.193,wt. %,0.015,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
 CI,P,0.099,wt. %,0.009,"Lodders et al. (2025), Table 4, scaled to 100 wt. % over 17 elements",,
-CM,H,1.152,wt. %,0.024,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. 1 sigma: standard error of the mean of 37 meteorites or groups of paired meteorites in Alexander et al. (2012), Table S1",,
+CM,H,1.152,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements. Minimum: mean of eight CM chondrites in Vacher et al. (2020), Table 1. Maximum: the value itself",0.837,1.152
 CM,C,2.324,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CM,Mg,11.922,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
 CM,Al,1.142,wt. %,,"Lodders (2021), Table 1, scaled to 100 wt. % over 17 elements",,
