@@ -67,6 +67,8 @@ The moments of the distributions, calculated without random numbers, give 9.078 
 
 - Delivery to the asteroid belt stands in for delivery to the disk around Jupiter. The two need not agree. In Shibata and Izidoro (2026), the bodies that reach the belt start closer to the Sun than those captured around Jupiter.
 - The delivery of CI chondrites could be close to zero. Anderson et al. (2025) argue that CI bodies reached the belt only after the gas was gone. If the same applies to Europa, only the inner reservoir remains, with 3.52 ± 1.48 wt. % water.
+- The supply depends on the inner edge of the inner reservoir. The supply above uses 7 AU, the start of the simulations that give the delivery. The distances in `material-mixes.md` place the CM, CV, CO, CK and CR chondrites 3.6 to 3.8 AU from the Sun. With an inner edge of 3.6 AU, the supply is 1.1 to 2.7, partly below the range used here. The mean water of Europa is then 7.1 wt. % with the comet and 5.5 wt. % without it, compared with 9.1 and 6.6 wt. %.
+- The uncertainty of the hydrogen is not included in the results above. The default hydrogen of CI and CM chondrites is the upper end of its range, so including it lowers the water. With `vary_hydrogen = TRUE`, the same runs give 8.66 ± 3.72 wt. % with the comet and 5.67 ± 1.77 wt. % without it. The hydrogen of the comet stays fixed.
 - Uniform draws of the logarithm describe a lack of knowledge. The ranges are not measured probabilities, and a result should always be reported with its inputs.
 - The division within a reservoir ignores that some chondrite groups may have been more common than others.
 - The inputs apply to Jupiter. Another planet needs its own delivery, and possibly its own reservoirs.

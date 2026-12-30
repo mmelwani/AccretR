@@ -13,7 +13,7 @@ A data frame with one row for each material and quantity:
 \item{unit}{\verb{wt. \%}, \code{kg/m^3} or \verb{J/(kg K)}.}
 \item{uncertainty}{1 sigma, in the same unit. \code{NA} if it is unknown.}
 \item{source}{Where the value and its uncertainty come from.}
-\item{minimum, maximum}{Range of published values, in the same unit, for hydrogen in CO, CV and CK chondrites. \code{NA} for all other rows.}
+\item{minimum, maximum}{Range of published values, in the same unit, for hydrogen in CI, CM, CV, CO and CK chondrites. \code{NA} for all other rows. \code{\link[=AccretR]{AccretR()}} uses the range and not the uncertainty if a row has both.}
 }
 }
 \usage{

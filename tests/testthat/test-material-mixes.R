@@ -113,6 +113,7 @@ test_that("supply and delivery that cannot be used are rejected", {
   expect_error(make(supply = list(inner = 1, outer = -1)), "not negative")
   expect_error(make(supply = list(inner = 1, outer = c(3, 2))), "upper limit that is not smaller")
   expect_error(make(delivery = list(inner = 1, outer = c(0, 1))), "lower limit above zero")
+  expect_error(make(supply = list(inner = 1, outer = 0), delivery = list(inner = 0, outer = 1)), "both a supply and a delivery above zero")
 })
 
 test_that("missing values are found in mixes that differ between bodies", {

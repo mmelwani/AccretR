@@ -79,6 +79,9 @@ AccretR_supply_delivery <- function(reservoir, supply, delivery){
   reservoirs <- unique(reservoir)
   supply <- AccretR_reservoir_limits(supply, "supply", reservoirs)
   delivery <- AccretR_reservoir_limits(delivery, "delivery", reservoirs)
+  if (all(supply[2, ]*delivery[2, ] == 0)) {
+    stop("At least one reservoir must have both a supply and a delivery above zero.")
+  }
   index <- match(reservoir, reservoirs)
   draw_between <- function(limits) {
     position <- runif(ncol(limits))
