@@ -1,9 +1,11 @@
 # Mixes that differ between bodies
 
-Nobody knows how much of each meteorite group went into Europa. With fixed fractions in `material_prob`, all bodies of a run come from the same mix, so their spread says nothing about this. A function in `material_prob` gives every body its own mix. AccretR has two such functions, which answer different questions about Europa:
+Nobody knows how much of each meteorite group went into Europa. With fixed fractions in `material_prob`, all bodies of a run come from the same mix, so their spread says nothing about this. A function in `material_prob` gives every body its own mix. Two such functions are described here, which answer different questions about Europa:
 
-- `AccretR_distance_rule()`: how much could the water vary if the rule of Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, is right, but the distances in it are uncertain?
+- `AccretR_jupiter_distance_rule()`: how much could the water vary if the rule of Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, is right, but the distances in it are uncertain?
 - `AccretR_any_mix()`: how much could the water vary if nothing is known about the fractions?
+
+A third function, `AccretR_supply_delivery()`, is described in `supply-delivery-mixes.md`.
 
 ## Equations
 
@@ -56,6 +58,7 @@ This gives W = 2.753 wt. % and a standard deviation of 0.502 wt. % for a width o
 - The width is an assumption. Desch et al. (2018), https://doi.org/10.3847/1538-4365/aad95f, the source of the chondrite distances, give one modeled distance for each group, without an error (Tables 3 and 4). Without the chance variation from the number of particles, a width of 0.1 gives a standard deviation of 0.25 wt. %, 0.2 gives 0.51 wt. % and 0.4 gives 1.01 wt. %. A result should always be reported with its width.
 - The distances assume that Jupiter formed 3.0 AU from the Sun, while Desch et al. (2018) allow 2.9 to 3.2 AU. A different place for Jupiter would change all distances together, but the distance rule varies each one independently. This is also an assumption.
 - CI chondrites formed 15 AU from the Sun or farther, so their 12 AU from Jupiter is a lower limit. The 12 AU of the comet is the choice of the 2021 model and does not come from Desch et al. (2018).
+- The distance rule is only for the moons of Jupiter. `supply-delivery-mixes.md` explains why it cannot be moved to another planet.
 - The distance rule tests the distances and not the rule itself. Whether the fractions follow 1/d² is a separate question.
 - The range of any mix depends on the list of materials. Leaving out CI, the wettest chondrite, or adding a comet or ice would change it. "Equally likely" describes a lack of knowledge and is not a measured probability.
 - The spread also contains the chance variation from the number of particles. With 50 to 150 km particles this is about 0.1 wt. % or less, which hardly changes the standard deviations above. Runaway growth adds about 0.5 wt. % for the mix of the distance rule, so it hides the effect of the distances.
