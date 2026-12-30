@@ -46,11 +46,11 @@ All values are in wt. %.
 ## Limits
 
 - **CK hydrogen is unsettled.** The two CK chondrites that were seen to fall contain about 0.01 wt. %. The highest measurement, 0.114 wt. %, is from the rusted desert find Northwest Africa 4964, reported by [Altunayar-Unsalan and Unsalan (2022)](https://doi.org/10.1007/s10765-022-03064-3). Lodders (2021), Table 1, lists 0.48 wt. % without naming samples. In the seven-material mix of the 2021 recipe, with the current compositions, the maximal water is 2.75 wt. % with 0.013, 2.99 with 0.114 and 3.85 with 0.48. CK chondrites were heated in their parent body, so the material that formed them may have been wetter. `hydrogen-uncertainty.md` lists the measurements.
-- **CI hydrogen may include terrestrial water.** [Yokoyama et al. (2023)](https://doi.org/10.1126/science.abn7850) measured 0.94 ± 0.05 wt. % in samples returned from the asteroid Ryugu, and 1.59 ± 0.08 wt. % in the CI chondrite Ivuna. They suggest that Ryugu lost interlayer water to space, so 0.94 is a lower limit for CI material before that loss.
+- **CI hydrogen may include terrestrial water.** [Yokoyama et al. (2023)](https://doi.org/10.1126/science.abn7850) measured 0.94 ± 0.05 wt. % in samples returned from the asteroid Ryugu, and 1.59 ± 0.08 wt. % in the CI chondrite Ivuna. They suggest that Ryugu lost interlayer water to space, so 0.94 is a lower limit for CI material before that loss. Vacher et al. (2020) measured almost the same, 0.930 and 0.963 wt. %, in two CI chondrites after heating them to 120 °C. `hydrogen-uncertainty.md` compares the measurements.
 - **CR chlorine rests on two Antarctic finds.** Lodders (2021) gives no chlorine for CR.
 - **CM chlorine differs between sources.** Lodders (2021) gives 470 ppm, and Clay et al. (2017) give 190 ppm.
 - **CI chlorine differs between sources.** Clay et al. (2017) measured 115 ± 36 ppm in Orgueil, which Lodders and Fegley (2023) exclude from their average because it seems to be an analytical artifact.
-- Lodders (2021) gives no uncertainty for each element in CM, CV, CO, CK and CR, so those stay blank, except for the hydrogen of CM and CR. The paper states that typical uncertainties are below 10%, and considerably larger for elements such as C, N and the halogens.
+- Lodders (2021) gives no uncertainty for each element in CM, CV, CO, CK and CR, so those stay blank, except for the hydrogen of CR. The paper states that typical uncertainties are below 10%, and considerably larger for elements such as C, N and the halogens.
 - The CI nitrogen uncertainty is from Table 4 (970 ppm). The text of the same paper gives 447 ppm.
 - AccretR uses the uncertainties of hydrogen only, and only with `vary_hydrogen = TRUE`. `hydrogen-uncertainty.md` gives their sources and limits.
 

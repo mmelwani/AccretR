@@ -136,11 +136,11 @@ Hydrogen sets the maximal water, but the hydrogen of some meteorite groups is po
 result <- AccretR(body = "Europa", material_list = chondrites,
                   material_prob = 1/c(12, 0.76, 0.6, 0.72, 0.6, 0.84)^2,
                   vary_hydrogen = TRUE, bootstrap_n = 2000, seed = 2021)
-result[["2.5th percentile maximum H2O wt. %"]]  # 2.343607
-result[["97.5th percentile maximum H2O wt. %"]] # 3.567162
+result[["2.5th percentile maximum H2O wt. %"]]  # 2.175588
+result[["97.5th percentile maximum H2O wt. %"]] # 3.419946
 ```
 
-In this example, 95% of the bodies have 2.3 to 3.6 wt. % maximal water, compared with 2.6 to 2.9 wt. % if the hydrogen is fixed. CO and CV chondrites cause most of the difference. For CO, CV and CK, any value between a low and a high published one is taken as equally likely, which is an assumption. The other elements do not have an uncertainty of their own, because the source of five of the six chondrite groups gives none. `notes/hydrogen-uncertainty.md` gives the sources, the method and the limits, and `?hydrogen_uncertainty` explains how to give the uncertainty of another material.
+In this example, 95% of the bodies have 2.2 to 3.4 wt. % maximal water, compared with 2.6 to 2.9 wt. % if the hydrogen is fixed. CO and CV chondrites cause most of the difference. For all groups except CR, any value between a low and a high published one is taken as equally likely, which is an assumption. The other elements do not have an uncertainty of their own, because the source of five of the six chondrite groups gives none. `notes/hydrogen-uncertainty.md` gives the sources, the method and the limits, and `?hydrogen_uncertainty` explains how to give the uncertainty of another material.
 
 ### Material data
 
@@ -153,7 +153,7 @@ The data frame `AccretR_materials` has one row for each material and quantity, w
 - The chondrite heat capacities are a constant 500 J/(kg K), rounded from measurements between 77 and 300 K for CM, CV, CO and CR, and assumed for CI and CK. Heat capacity rises with temperature, so the constant value overestimates the surface temperature of bodies that become warmer than about 300 K, and underestimates that of colder bodies. `notes/chondrite-compositions.md` gives the sources. Ryugu and Bennu use the same 500 J/(kg K), although about 820 to 870 was measured near 300 K.
 - The other sources are those stated in v2.0.0 and have not yet been checked against the papers. "not confirmed" means that v2.0.0 stated no source.
 - Ni, Cr, Mn and P may be missing, as Ni is for comet 67P and all four are for the `_2021` rows. Other values may not.
-- The elements of CI, Ryugu and Bennu, the hydrogen of CM and CR, and the densities of the comet, Ryugu and Bennu have uncertainties in the file, given as 1 sigma. The hydrogen of CO, CV and CK has a range, in the columns `minimum` and `maximum`. AccretR uses only those of hydrogen, and only with `vary_hydrogen = TRUE`. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
+- The elements of CI, Ryugu and Bennu, the hydrogen of CR, and the densities of the comet, Ryugu and Bennu have uncertainties in the file, given as 1 sigma. The hydrogen of CI, CM, CV, CO and CK has a range, in the columns `minimum` and `maximum`. AccretR uses only those of hydrogen, and only with `vary_hydrogen = TRUE`. The large uncertainties of the comet elements are in `notes/comet-67p-composition.md`. Any other blank uncertainty is unknown.
 
 ### Materials without Ni, Cr, Mn or P
 
