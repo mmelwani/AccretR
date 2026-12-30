@@ -136,8 +136,8 @@ Hydrogen sets the maximal water, but the hydrogen of some meteorite groups is po
 result <- AccretR(body = "Europa", material_list = chondrites,
                   material_prob = 1/c(12, 0.76, 0.6, 0.72, 0.6, 0.84)^2,
                   vary_hydrogen = TRUE, bootstrap_n = 2000, seed = 2021)
-result[["2.5th percentile maximum H2O wt. %"]]  # 2.175588
-result[["97.5th percentile maximum H2O wt. %"]] # 3.419946
+result[["2.5th percentile maximum H2O wt. %"]]  # 2.163294
+result[["97.5th percentile maximum H2O wt. %"]] # 3.412844
 ```
 
 In this example, 95% of the bodies have 2.2 to 3.4 wt. % maximal water, compared with 2.6 to 2.9 wt. % if the hydrogen is fixed. CO and CV chondrites cause most of the difference. For all groups except CR, any value between a low and a high published one is taken as equally likely, which is an assumption. The other elements do not have an uncertainty of their own, because the source of five of the six chondrite groups gives none. `notes/hydrogen-uncertainty.md` gives the sources, the method and the limits, and `?hydrogen_uncertainty` explains how to give the uncertainty of another material.

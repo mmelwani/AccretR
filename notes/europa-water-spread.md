@@ -12,17 +12,17 @@ Maximal water in wt. %, for 2,000 bodies with the current compositions and seed 
 | Particles of 50 to 150 km | 2.75 ± 0.06 | 2.63 to 2.88 |
 | Particles from runaway growth | 2.77 ± 0.54 | 1.84 to 3.92 |
 | Distances | 2.74 ± 0.50 | 1.89 to 3.87 |
-| Hydrogen | 2.80 ± 0.33 | 2.17 to 3.43 |
-| Distances and hydrogen | 2.81 ± 0.53 | 1.84 to 3.92 |
-| Distances, hydrogen and runaway growth | 2.79 ± 0.74 | 1.50 to 4.38 |
+| Hydrogen | 2.78 ± 0.33 | 2.14 to 3.42 |
+| Distances and hydrogen | 2.79 ± 0.53 | 1.83 to 3.90 |
+| Distances, hydrogen and runaway growth | 2.77 ± 0.74 | 1.49 to 4.34 |
 | **Any mix of the six chondrites** | | |
 | Any mix | 5.71 ± 2.31 | 2.03 to 10.74 |
-| Any mix and hydrogen | 5.02 ± 1.81 | 2.12 to 9.10 |
-| Any mix, hydrogen and runaway growth | 5.07 ± 1.94 | 1.97 to 9.58 |
+| Any mix and hydrogen | 5.00 ± 1.80 | 2.11 to 9.10 |
+| Any mix, hydrogen and runaway growth | 5.04 ± 1.93 | 1.97 to 9.47 |
 
 - **The mix matters most.** If any mix of the chondrites is allowed, the standard deviation is more than four times that from the distances and about seven times that from the hydrogen, and the mean is about twice as high.
 - **With the 2021 rule, runaway growth and the distances matter more than the hydrogen.** Runaway growth and the distances each cause a standard deviation of about 0.5 wt. %, and the hydrogen causes 0.3 wt. %. Together they give 0.74 wt. %.
-- **If any mix is allowed, the uncertain hydrogen lowers the water and its spread.** The mean drops from 5.71 to 5.02 wt. % and the standard deviation from 2.31 to 1.81 wt. %. CI and CM, the wettest groups, are on average drier than their default values, because these are the highest of their ranges. The groups therefore differ less from each other.
+- **If any mix is allowed, the uncertain hydrogen lowers the water and its spread.** The mean drops from 5.71 to 5.00 wt. % and the standard deviation from 2.31 to 1.80 wt. %. CI and CM, the wettest groups, are on average drier than their default values, because these are the highest of their ranges. The groups therefore differ less from each other.
 
 The upper and the lower part of the table answer different questions. The upper part assumes that the fractions follow 1/(distance from Jupiter)², and the lower part assumes nothing about them. Their ranges must not be added together.
 
