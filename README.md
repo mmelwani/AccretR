@@ -142,6 +142,8 @@ result[["97.5th percentile maximum H2O wt. %"]] # 3.419946
 
 In this example, 95% of the bodies have 2.2 to 3.4 wt. % maximal water, compared with 2.6 to 2.9 wt. % if the hydrogen is fixed. CO and CV chondrites cause most of the difference. For all groups except CR, any value between a low and a high published one is taken as equally likely, which is an assumption. The other elements do not have an uncertainty of their own, because the source of five of the six chondrite groups gives none. `notes/hydrogen-uncertainty.md` gives the sources, the method and the limits, and `?hydrogen_uncertainty` explains how to give the uncertainty of another material.
 
+`notes/europa-water-spread.md` compares the spread from the particle size, the distances, the mix and the hydrogen.
+
 ### Material data
 
 The data frame `AccretR_materials` has one row for each material and quantity, with columns for the value, unit, uncertainty and source. The quantities are 17 elements, density and heat capacity. It is read from [`inst/extdata/AccretR_materials.csv`](inst/extdata/AccretR_materials.csv).
