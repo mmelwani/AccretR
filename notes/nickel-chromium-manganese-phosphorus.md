@@ -43,6 +43,6 @@ The values and their sources are in `chondrite-compositions.md` and `comet-67p-c
 
 These values were calculated independently of the code. The tests compare most of them with its results.
 
-- Maximal water of each material, from H × 8.93648, in wt. %: CI 16.559, CM 10.295, CV 2.511, CO 0.894, CK 2.547 and CR 3.762.
-- The seven-material 2021 mix with the current chondrites has Ni 1.359, Cr 0.355, Mn 0.157 and P 0.106 wt. %. `AccretR()` gives the same values.
+- Maximal water of each material, from H × 8.93648, in wt. %: CI 16.559, CM 10.295, CV 2.511, CO 0.894, CK 0.116 and CR 3.762.
+- The seven-material 2021 mix with the current chondrites has Ni 1.360, Cr 0.355, Mn 0.157 and P 0.106 wt. %. `AccretR()` gives the same values.
 - In a mix of CM with 17 elements and CI with 13, where a mean share S of the mass (in %) has no value, Ni is 1.252 × (1 - S/100). Cr, Mn and P follow in the same way.

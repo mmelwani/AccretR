@@ -79,6 +79,6 @@ These values were calculated independently of the code. The tests compare most o
 
 - The weight percentages of the dust are O 40.5, C 30.4, Si 13.1, Fe 7.4, H 2.5 and Mg 1.3. Fig. 10 of Bardyn et al. (2017) gives 41, 30, 13, 7.5, 2.5 and 1.3.
 - Maximal water of the pure comet is 37.265 wt. % at a ratio of 3 and 29.920 wt. % at a ratio of 7. Hydrogen sets the limit in both, because the oxygen would allow 57.4 and 51.5 wt. %. Oxygen sets the limit of 45.774 wt. % for `Comet_67P_2021`.
-- The seven-material 2021 mix with the current compositions gives 3.391 wt. % maximal water, 0.157 less than with the compositions of the recipe.
+- The seven-material 2021 mix with the current compositions gives 2.752 wt. % maximal water, 0.796 less than with the compositions of the recipe.
 
-`AccretR()` gives 3.40 ± 0.48 wt. % for that mix with 300 bodies and seed 2021.
+`AccretR()` gives 2.77 ± 0.55 wt. % for that mix with 300 bodies and seed 2021.

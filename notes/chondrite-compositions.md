@@ -17,7 +17,7 @@ A standard deviation is multiplied by the same factor, 100 / Σ c_j. The factor 
 | CI, all elements and 1-sigma uncertainties | [Lodders et al. (2025)](https://doi.org/10.1007/s11214-025-01146-w), Table 4. Its chlorine, 717 ± 110 ppm, comes from [Lodders and Fegley (2023)](https://arxiv.org/abs/2301.03674) |
 | CM, CV, CO, CK and CR, all elements except those below | [Lodders (2021)](https://doi.org/10.1007/s11214-021-00825-8), Table 1 |
 | CM and CR chlorine, 190 and 70 ppm | [Clay et al. (2017)](https://doi.org/10.1038/nature24625). Means of Murchison and Murray (CM), and of EET 92159 and GRA 06100 (CR), rounded |
-| CK hydrogen, 0.285 wt. % | The CV value of version 2.0.0, used because published CK values disagree. The other 16 elements add up to 99.715 wt. % |
+| CK hydrogen, 0.013 wt. % | [Vacher et al. (2020)](https://doi.org/10.1016/j.gca.2020.05.007), Table 1, the CK chondrite Karoonda. The other 16 elements add up to 99.987 wt. % |
 
 ## Values
 
@@ -25,34 +25,34 @@ All values are in wt. %.
 
 | Element | CI | CI, 1 sigma | CM | CV | CO | CK | CR |
 |---|---|---|---|---|---|---|---|
-| H | 1.853 | 0.171 | 1.152 | 0.281 | 0.100 | 0.285 | 0.421 |
-| C | 3.768 | 0.658 | 2.324 | 0.491 | 0.491 | 0.100 | 1.262 |
-| Mg | 9.525 | 0.299 | 11.922 | 14.729 | 14.527 | 14.655 | 13.691 |
-| Al | 0.844 | 0.048 | 1.142 | 1.693 | 1.403 | 1.536 | 1.192 |
-| Si | 10.621 | 0.399 | 13.224 | 15.932 | 15.830 | 15.860 | 15.023 |
-| S | 5.161 | 0.458 | 3.005 | 2.124 | 2.184 | 1.606 | 1.602 |
-| Ca | 0.911 | 0.055 | 1.202 | 1.804 | 1.573 | 1.636 | 1.342 |
-| Fe | 18.433 | 0.598 | 21.138 | 23.647 | 24.847 | 23.589 | 23.806 |
-| O | 46.401 | 0.797 | 42.487 | 36.853 | 36.489 | 38.404 | 39.329 |
-| Na | 0.494 | 0.051 | 0.401 | 0.341 | 0.406 | 0.321 | 0.250 |
+| H | 1.853 | 0.171 | 1.152 | 0.281 | 0.100 | 0.013 | 0.421 |
+| C | 3.768 | 0.658 | 2.324 | 0.491 | 0.491 | 0.101 | 1.262 |
+| Mg | 9.525 | 0.299 | 11.922 | 14.729 | 14.527 | 14.695 | 13.691 |
+| Al | 0.844 | 0.048 | 1.142 | 1.693 | 1.403 | 1.540 | 1.192 |
+| Si | 10.621 | 0.399 | 13.224 | 15.932 | 15.830 | 15.903 | 15.023 |
+| S | 5.161 | 0.458 | 3.005 | 2.124 | 2.184 | 1.610 | 1.602 |
+| Ca | 0.911 | 0.055 | 1.202 | 1.804 | 1.573 | 1.641 | 1.342 |
+| Fe | 18.433 | 0.598 | 21.138 | 23.647 | 24.847 | 23.653 | 23.806 |
+| O | 46.401 | 0.797 | 42.487 | 36.853 | 36.489 | 38.509 | 39.329 |
+| Na | 0.494 | 0.051 | 0.401 | 0.341 | 0.406 | 0.322 | 0.250 |
 | K | 0.054 | 0.004 | 0.041 | 0.031 | 0.036 | 0.035 | 0.031 |
 | Cl | 0.071 | 0.011 | 0.019 | 0.028 | 0.029 | 0.023 | 0.007 |
 | N | 0.196 | 0.097 | 0.112 | 0.026 | 0.037 | 0.006 | 0.060 |
-| Ni | 1.114 | 0.030 | 1.252 | 1.403 | 1.413 | 1.325 | 1.362 |
-| Cr | 0.261 | 0.012 | 0.310 | 0.361 | 0.356 | 0.363 | 0.365 |
+| Ni | 1.114 | 0.030 | 1.252 | 1.403 | 1.413 | 1.329 | 1.362 |
+| Cr | 0.261 | 0.012 | 0.310 | 0.361 | 0.356 | 0.364 | 0.365 |
 | Mn | 0.193 | 0.015 | 0.170 | 0.147 | 0.164 | 0.145 | 0.173 |
-| P | 0.099 | 0.009 | 0.098 | 0.110 | 0.115 | 0.110 | 0.084 |
+| P | 0.099 | 0.009 | 0.098 | 0.110 | 0.115 | 0.111 | 0.084 |
 
 ## Limits
 
-- **CK hydrogen is unsettled.** Published values range from 0.11 to 0.48 wt. %. The low value is from heating the find Northwest Africa 4964, reported by [Altunayar-Unsalan and Unsalan (2022)](https://doi.org/10.1007/s10765-022-03064-3). The high value is from Lodders (2021), Table 1. In the seven-material mix of the 2021 recipe, with the current compositions, this range changes the maximal water from 2.98 to 3.85 wt. %.
+- **CK hydrogen is unsettled.** The two CK chondrites that were seen to fall contain about 0.01 wt. %. The highest measurement, 0.114 wt. %, is from the rusted desert find Northwest Africa 4964, reported by [Altunayar-Unsalan and Unsalan (2022)](https://doi.org/10.1007/s10765-022-03064-3). Lodders (2021), Table 1, lists 0.48 wt. % without naming samples. In the seven-material mix of the 2021 recipe, with the current compositions, the maximal water is 2.75 wt. % with 0.013, 2.99 with 0.114 and 3.85 with 0.48. CK chondrites were heated in their parent body, so the material that formed them may have been wetter. `hydrogen-uncertainty.md` lists the measurements.
 - **CI hydrogen may include terrestrial water.** [Yokoyama et al. (2023)](https://doi.org/10.1126/science.abn7850) measured 0.94 ± 0.05 wt. % in samples returned from the asteroid Ryugu, and 1.59 ± 0.08 wt. % in the CI chondrite Ivuna. They suggest that Ryugu lost interlayer water to space, so 0.94 is a lower limit for CI material before that loss.
 - **CR chlorine rests on two Antarctic finds.** Lodders (2021) gives no chlorine for CR.
 - **CM chlorine differs between sources.** Lodders (2021) gives 470 ppm, and Clay et al. (2017) give 190 ppm.
 - **CI chlorine differs between sources.** Clay et al. (2017) measured 115 ± 36 ppm in Orgueil, which Lodders and Fegley (2023) exclude from their average because it seems to be an analytical artifact.
-- Lodders (2021) gives no uncertainty for each element in CM, CV, CO, CK and CR, so those stay blank. The paper states that typical uncertainties are below 10%, and considerably larger for elements such as C, N and the halogens.
+- Lodders (2021) gives no uncertainty for each element in CM, CV, CO, CK and CR, so those stay blank, except for the hydrogen of CM and CR. The paper states that typical uncertainties are below 10%, and considerably larger for elements such as C, N and the halogens.
 - The CI nitrogen uncertainty is from Table 4 (970 ppm). The text of the same paper gives 447 ppm.
-- AccretR does not use the uncertainties yet.
+- AccretR uses the uncertainties of hydrogen only, and only with `vary_hydrogen = TRUE`. `hydrogen-uncertainty.md` gives their sources and limits.
 
 ## Heat capacities
 
@@ -86,4 +86,4 @@ The six chondrite compositions of the 2021 model are in `AccretR_materials.csv` 
 
 ## Effect on Europa
 
-The seven-material mix of the 2021 recipe gives 3.55 ± 0.62 wt. % maximal water with the 2021 compositions, and 3.40 ± 0.48 wt. % with the current ones (300 bodies, seed 2021).
+The seven-material mix of the 2021 recipe gives 3.55 ± 0.62 wt. % maximal water with the 2021 compositions, and 2.77 ± 0.55 wt. % with the current ones (300 bodies, seed 2021).

@@ -44,9 +44,9 @@ test_that("the default chondrites match the published tables, scaled to 100 wt. 
     expected <- round(100*published[[name]]/sum(published[[name]]), 3)
     expect_equal(loaded_materials[[paste0(name, "_composition")]][elements], expected, tolerance = 1e-9, info = name)
   }
-  # CK hydrogen stays at 0.285 wt. %, and the other 16 elements fill the rest.
+  # CK hydrogen is 0.013 wt. %, from Vacher et al. (2020), and the other 16 elements fill the rest.
   CK <- c(1000, 146000, 15300, 158000, 16000, 16300, 235000, 382600, 3200, 350, 230, 60, 13200, 3620, 1440, 1100)
-  expect_equal(CK_composition[elements], c(0.285, round((100 - 0.285)*CK/sum(CK), 3)), tolerance = 1e-9)
+  expect_equal(CK_composition[elements], c(0.013, round((100 - 0.013)*CK/sum(CK), 3)), tolerance = 1e-9)
 
   CI_sd <- c(1719, 6600, 3000, 480, 4000, 4600, 554, 6000, 8000, 512, 41, 110, 970)
   expect_equal(data_file$uncertainty[data_file$material == "CI"], c(round(100*CI_sd/sum(published$CI), 3), NA, NA, round(100*c(300, 116, 153, 89)/sum(published$CI), 3)), tolerance = 1e-9)
@@ -101,10 +101,14 @@ test_that("the elements of each material add up to 100 wt. %", {
 })
 
 test_that("every row has a source, and an uncertainty is blank or positive", {
-  expect_named(data_file, c("material", "quantity", "value", "unit", "uncertainty", "source"))
+  expect_named(data_file, c("material", "quantity", "value", "unit", "uncertainty", "source", "minimum", "maximum"))
   expect_identical(nrow(data_file), 314L)
   expect_true(all(nzchar(data_file$source)))
   expect_true(all(is.na(data_file$uncertainty) | data_file$uncertainty > 0))
+  # Only hydrogen in three chondrite groups has a range, which includes its value.
+  ranges <- data_file[!is.na(data_file$minimum) | !is.na(data_file$maximum), ]
+  expect_identical(paste(ranges$material, ranges$quantity), c("CV H", "CO H", "CK H"))
+  expect_true(all(is.na(ranges$uncertainty) & ranges$minimum < ranges$maximum & ranges$minimum <= ranges$value & ranges$value <= ranges$maximum))
 })
 
 test_that("the package provides every material as it is in the data file", {

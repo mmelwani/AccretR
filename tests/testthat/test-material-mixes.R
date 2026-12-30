@@ -40,24 +40,24 @@ test_that("any mix has the mean and spread calculated by hand", {
   fractions <- replicate(n, AccretR_any_mix(6)())
   expect_equal(colSums(fractions), rep(1, n))
   water <- colSums(fractions*water_of(six_chondrites))
-  expect_lt(abs(mean(water) - 6.095), 4*2.099/sqrt(n))
-  expect_lt(abs(sd(water) - 2.099), 4*2.099/sqrt(2*n))
+  expect_lt(abs(mean(water) - 5.690), 4*2.221/sqrt(n))
+  expect_lt(abs(sd(water) - 2.221), 4*2.221/sqrt(2*n))
 })
 
 test_that("bodies from any mix have the mean and spread calculated by hand", {
   bodies <- 200
   result <- run_accretr(body = "Europa", material_list = six_chondrites, material_prob = AccretR_any_mix(6), material_prob_type = "mass", bootstrap_n = bodies, cores = 2, seed = 1)
-  expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 6.095), 4*2.099/sqrt(bodies))
-  expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - 2.099), 4*2.099/sqrt(2*bodies))
+  expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 5.690), 4*2.221/sqrt(bodies))
+  expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - 2.221), 4*2.221/sqrt(2*bodies))
 })
 
 test_that("bodies from the distance rule have the mean and spread calculated by hand", {
   bodies <- 200
   # The comet has no nickel.
   expect_warning(result <- run_accretr(body = "Europa", material_list = mix_2021, material_prob = AccretR_distance_rule(distance_2021, width = 0.2), bootstrap_n = bodies, cores = 2, seed = 1), "Ni: no value for Comet")
-  # The hand calculation is a first-order one. The second limit allows for the difference of 0.015 between it and 0.2 as the width.
-  expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 3.393), 4*0.425/sqrt(bodies) + 0.015)
-  expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - 0.425), 4*0.425/sqrt(2*bodies) + 0.02)
+  # Expected values from one million draws of the distances with the equations of the note, without AccretR.
+  expect_lt(abs(result[["Mean maximum H2O wt. %"]] - 2.774), 4*0.507/sqrt(bodies))
+  expect_lt(abs(result[["Standard deviation maximum H2O wt. %"]] - 0.507), 4*0.507/sqrt(2*bodies))
 })
 
 test_that("missing values are found in mixes that differ between bodies", {

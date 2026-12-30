@@ -12,7 +12,8 @@ A data frame with one row for each material and quantity:
 \item{value}{Value, or \code{NA} if there is none.}
 \item{unit}{\verb{wt. \%}, \code{kg/m^3} or \verb{J/(kg K)}.}
 \item{uncertainty}{1 sigma, in the same unit. \code{NA} if it is unknown.}
-\item{source}{Where the value comes from.}
+\item{source}{Where the value and its uncertainty come from.}
+\item{minimum, maximum}{Range of published values, in the same unit, for hydrogen in CO, CV and CK chondrites. \code{NA} for all other rows.}
 }
 }
 \usage{
@@ -22,6 +23,6 @@ AccretR_materials
 Composition, density and heat capacity of every material in AccretR, with units, uncertainties and sources. The installed file is \code{system.file("extdata", "AccretR_materials.csv", package = "AccretR")}.
 }
 \details{
-Names that end in \verb{_2021} are the chondrite and comet compositions of version 2.0.0, which the recipe \code{"Europa2021"} uses. AccretR does not use the uncertainties yet. The sources, scaling and limits are described in the \href{https://github.com/mmelwani/AccretR/tree/master/notes}{notes}.
+Names that end in \verb{_2021} are the chondrite and comet compositions of version 2.0.0, which the recipe \code{"Europa2021"} uses. \code{\link[=AccretR]{AccretR()}} uses only the uncertainties of hydrogen, and only with \code{vary_hydrogen = TRUE}, as described in \link{hydrogen_uncertainty}. The sources, scaling and limits are described in the \href{https://github.com/mmelwani/AccretR/tree/master/notes}{notes}.
 }
 \keyword{datasets}
