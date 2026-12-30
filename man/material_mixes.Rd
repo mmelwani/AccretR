@@ -4,11 +4,14 @@
 \alias{material_mixes}
 \alias{AccretR_distance_rule}
 \alias{AccretR_any_mix}
+\alias{AccretR_supply_delivery}
 \title{Mixes of materials that differ between bodies}
 \usage{
 AccretR_distance_rule(distance_AU, width)
 
 AccretR_any_mix(n_materials)
+
+AccretR_supply_delivery(reservoir, supply, delivery)
 }
 \arguments{
 \item{distance_AU}{Distance of each material from Jupiter in AU, in the order of \code{material_list}.}
@@ -16,24 +19,36 @@ AccretR_any_mix(n_materials)
 \item{width}{Standard deviation of the natural logarithm of each distance. 0 gives fixed fractions.}
 
 \item{n_materials}{Number of materials in \code{material_list}.}
+
+\item{reservoir}{Name of the reservoir of each material, in the order of \code{material_list}.}
+
+\item{supply, delivery}{Named lists with one entry for each reservoir, either a lower and an upper limit or a single fixed value. Only the ratios between reservoirs matter, so one reservoir can be set to 1.}
 }
 \value{
 A function without arguments that returns one set of fractions each time it is called.
 }
 \description{
-Functions for the argument \code{material_prob} of \code{\link[=AccretR]{AccretR()}} that give every body its own mix. They show how much the results depend on fractions that are poorly known. The two answer different questions, so their ranges should be reported separately and not added together.
+Functions for the argument \code{material_prob} of \code{\link[=AccretR]{AccretR()}} that give every body its own mix. They show how much the results depend on fractions that are poorly known. They answer different questions, so their ranges should be reported separately and not added together.
 }
 \details{
 \code{AccretR_distance_rule()} keeps the rule of Melwani Daswani et al. (2021), in which the fraction of a material is 1/d^2, where d is its distance from Jupiter. For every body, it multiplies each distance by exp(z), where z is a random number from a normal distribution with a mean of 0 and a standard deviation of \code{width}. With a width of 0.2, about two thirds of the distances are within a factor of 1.22 of the given value. The width is an assumption and has no default, because Desch et al. (2018), the source of the chondrite distances, give one modeled distance for each group, without an error. The 2021 model used the rule with \code{material_prob_type = "number"}.
 
 \code{AccretR_any_mix()} makes every set of mass fractions that adds up to 1 equally likely (a Dirichlet distribution with all parameters equal to 1). It needs \code{material_prob_type = "mass"}. It shows what the materials allow if nothing is known about their fractions. The result depends on which materials are in the list.
 
-The method, its limits and a check by hand are in the \href{https://github.com/mmelwani/AccretR/blob/master/notes/material-mixes.md}{note on material mixes}.
+\code{AccretR_supply_delivery()} groups the materials into reservoirs, such as the regions inside and outside 10 AU from the Sun. The mass fraction of a reservoir is proportional to its supply (the mass of the reservoir) multiplied by its delivery (the fraction of that mass that reached the disk in which the moon formed). For every body, the supply and the delivery are drawn between their limits, uniformly in the logarithm. The materials of a reservoir share its mass, and every division between them is equally likely. It needs \code{material_prob_type = "mass"}. The limits have no defaults, because they depend on the planet and are poorly known. The note on supply and delivery has values for Jupiter.
+
+The methods, their limits and checks by hand are in the \href{https://github.com/mmelwani/AccretR/blob/master/notes/material-mixes.md}{note on material mixes} and the \href{https://github.com/mmelwani/AccretR/blob/master/notes/supply-delivery-mixes.md}{note on supply and delivery}.
 }
 \examples{
 # Fractions for two bodies, from materials 0.6 and 0.76 AU from Jupiter
 fractions <- AccretR_distance_rule(c(0.6, 0.76), width = 0.2)
 fractions()
+fractions()
+
+# Two inner chondrites and one outer chondrite, with the values for Jupiter
+fractions <- AccretR_supply_delivery(c("outer", "inner", "inner"),
+                                     supply = list(inner = 1, outer = c(2, 5)),
+                                     delivery = list(inner = 1, outer = c(1/49, 1/3)))
 fractions()
 
 # Europa from any mix of three chondrites. The figures are saved in the working directory.

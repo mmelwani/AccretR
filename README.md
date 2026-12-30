@@ -103,10 +103,11 @@ The particle size affects how much the composition varies between bodies. With l
 
 ### Uncertain mixes
 
-The fractions of the materials that built a moon are poorly known. A function in `material_prob` draws new fractions for every body, so that the results show the effect. The package has two:
+The fractions of the materials that built a moon are poorly known. A function in `material_prob` draws new fractions for every body, so that the results show the effect. The package has three:
 
 - `AccretR_distance_rule()` keeps the rule of the 2021 model, in which the fraction of a material is 1/(distance from Jupiter)², and varies the distances. The user chooses how much, because the source of the chondrite distances gives one modeled distance for each group, without an error.
 - `AccretR_any_mix()` makes every mix of the materials equally likely.
+- `AccretR_supply_delivery()` groups the materials into reservoirs. The mass fraction of a reservoir is proportional to its mass (supply) and to the share of it that reached the disk in which the moon formed (delivery). Unlike the distance rule, it can be used for other planets, if values for them are known.
 
 ```r
 chondrites <- list(list("CI", CI_composition), list("CM", CM_composition), list("CV", CV_composition),
@@ -123,9 +124,18 @@ result <- AccretR(body = "Europa", material_list = chondrites,
                   bootstrap_n = 2000, seed = 2021)
 result[["2.5th percentile maximum H2O wt. %"]]  # 2.030435
 result[["97.5th percentile maximum H2O wt. %"]] # 10.73933
+
+# Supply and delivery, relative to the chondrites that formed inside 10 AU from the Sun. CI formed outside.
+result <- AccretR(body = "Europa", material_list = chondrites,
+                  material_prob = AccretR_supply_delivery(c("outer", rep("inner", 5)),
+                                                          supply = list(inner = 1, outer = c(2, 5)),
+                                                          delivery = list(inner = 1, outer = c(1/49, 1/3))),
+                  material_prob_type = "mass", bootstrap_n = 2000, seed = 2021)
+result[["2.5th percentile maximum H2O wt. %"]]  # 2.999251
+result[["97.5th percentile maximum H2O wt. %"]] # 10.95315
 ```
 
-With the distance rule, 95% of the bodies have 1.9 to 3.8 wt. % maximal water. With any mix, 95% have 2.0 to 10.7 wt. %. These ranges answer different questions and should be reported separately. `notes/material-mixes.md` gives the method and its limits.
+With the distance rule, 95% of the bodies have 1.9 to 3.8 wt. % maximal water. With any mix, 95% have 2.0 to 10.7 wt. %, and with supply and delivery 3.0 to 11.0 wt. %. Adding the ice-rich comet to the outer reservoir raises the last range to 3.6 to 18.0 wt. %. These ranges answer different questions and should be reported separately. `notes/material-mixes.md` and `notes/supply-delivery-mixes.md` give the methods and their limits. The values of supply and delivery for Jupiter are estimates, because no published simulation gives the delivery to its moons from both regions.
 
 ### Uncertain hydrogen
 

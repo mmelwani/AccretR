@@ -1,9 +1,11 @@
 # Mixes that differ between bodies
 
-Nobody knows how much of each meteorite group went into Europa. With fixed fractions in `material_prob`, all bodies of a run come from the same mix, so their spread says nothing about this. A function in `material_prob` gives every body its own mix. AccretR has two such functions, which answer different questions about Europa:
+Nobody knows how much of each meteorite group went into Europa. With fixed fractions in `material_prob`, all bodies of a run come from the same mix, so their spread says nothing about this. A function in `material_prob` gives every body its own mix. Two such functions are described here, which answer different questions about Europa:
 
 - `AccretR_distance_rule()`: how much could the water vary if the rule of Melwani Daswani et al. (2021), https://doi.org/10.1029/2021GL094143, is right, but the distances in it are uncertain?
 - `AccretR_any_mix()`: how much could the water vary if nothing is known about the fractions?
+
+A third function, `AccretR_supply_delivery()`, is described in `supply-delivery-mixes.md`.
 
 ## Equations
 

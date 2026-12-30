@@ -34,7 +34,7 @@ AccretR_statistics <- function(all_runs, percentiles = FALSE){
 #'
 #' @param body Name of the body to build, which sets its growth track and final radius: `"Europa"`, `"Titan"`, `"Enceladus"`, `"Ceres"`, `"OceanWorld"` or `"TelluricWorld"`. [AccretR_body_presets] has the values.
 #' @param material_list List of the materials to accrete, each as `list(name, composition)`. The composition is one of the [materials] of the package, such as `CI_composition`, or a vector of 15 numbers (H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl and N in wt. %, density in kg/m^3 and heat capacity in J/(kg K)), or 19 with Ni, Cr, Mn and P in wt. % last. `NA` marks a missing value of the last four.
-#' @param material_prob Fraction of each material in `material_list`, in the same order. The fractions need not add up to 1. A function without arguments that returns such fractions gives every body its own mix. [material_mixes] has two functions of this kind, and the result then also has the 2.5th and 97.5th percentiles of each quantity.
+#' @param material_prob Fraction of each material in `material_list`, in the same order. The fractions need not add up to 1. A function without arguments that returns such fractions gives every body its own mix. [material_mixes] has three functions of this kind, and the result then also has the 2.5th and 97.5th percentiles of each quantity.
 #' @param seed_radius_m Radius in meters of the body at the start.
 #' @param T_nebula Temperature in kelvin of the nebula or circumplanetary disk, used for the surface temperature.
 #' @param particle_radius_fn `function(total_body_radius, n)` that returns the radii of the next `n` particles in meters. A function without the argument `n` must return one radius, and is slower for small particles. See the section on particle size.
@@ -126,8 +126,8 @@ AccretR <- function(body = "OceanWorld",
   if (!(identical(material_prob_type, "number") || identical(material_prob_type, "mass"))) {
     stop("material_prob_type must be \"number\" or \"mass\".")
   }
-  if (inherits(material_prob, "AccretR_any_mix") && material_prob_type != "mass") {
-    stop("AccretR_any_mix() gives fractions of the mass, so it needs material_prob_type = \"mass\".")
+  if (inherits(material_prob, "AccretR_mass_fractions") && material_prob_type != "mass") {
+    stop("AccretR_any_mix() and AccretR_supply_delivery() give fractions of the mass, so material_prob needs material_prob_type = \"mass\".")
   }
   if (!is.null(seed) && !(is.numeric(seed) && length(seed) == 1 && is.finite(seed) && seed == round(seed) && abs(seed) <= .Machine$integer.max)) {
     stop("seed must be NULL or a single whole number.")

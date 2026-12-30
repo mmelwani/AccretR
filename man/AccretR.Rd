@@ -26,7 +26,7 @@ AccretR(
 
 \item{material_list}{List of the materials to accrete, each as \code{list(name, composition)}. The composition is one of the \link{materials} of the package, such as \code{CI_composition}, or a vector of 15 numbers (H, C, Mg, Al, Si, S, Ca, Fe, O, Na, K, Cl and N in wt. \%, density in kg/m^3 and heat capacity in J/(kg K)), or 19 with Ni, Cr, Mn and P in wt. \% last. \code{NA} marks a missing value of the last four.}
 
-\item{material_prob}{Fraction of each material in \code{material_list}, in the same order. The fractions need not add up to 1. A function without arguments that returns such fractions gives every body its own mix. \link{material_mixes} has two functions of this kind, and the result then also has the 2.5th and 97.5th percentiles of each quantity.}
+\item{material_prob}{Fraction of each material in \code{material_list}, in the same order. The fractions need not add up to 1. A function without arguments that returns such fractions gives every body its own mix. \link{material_mixes} has three functions of this kind, and the result then also has the 2.5th and 97.5th percentiles of each quantity.}
 
 \item{seed_radius_m}{Radius in meters of the body at the start.}
 
